@@ -1,0 +1,35 @@
+export const languages = [
+  {
+    key: 'ko', tag: 'ko', name: '한국어', back: '언어 다시 선택하기',
+    zoom: '이미지 확대', decrease: '축소', increase: '확대', close: '닫기',
+    pending: '안내서 이미지가 아직 등록되지 않았습니다.',
+    failed: '안내서 이미지를 불러오지 못했습니다. 다시 열기',
+  },
+  {
+    key: 'zh-cn', tag: 'zh-Hans', name: '简体中文', back: '重新选择语言',
+    zoom: '放大图片', decrease: '缩小', increase: '放大', close: '关闭',
+    pending: '使用指南图片尚未上传。', failed: '无法加载使用指南图片，请重新打开。',
+  },
+  {
+    key: 'ja', tag: 'ja', name: '日本語', back: '言語を選び直す',
+    zoom: '画像を拡大', decrease: '縮小', increase: '拡大', close: '閉じる',
+    pending: '案内画像はまだ登録されていません。',
+    failed: '案内画像を読み込めませんでした。もう一度開く',
+  },
+  {
+    key: 'en', tag: 'en', name: 'English', back: 'Choose another language',
+    zoom: 'Enlarge image', decrease: 'Zoom out', increase: 'Zoom in', close: 'Close',
+    pending: 'The guide image has not been added yet.',
+    failed: 'The guide image could not be loaded. Open it again',
+  },
+];
+
+export const appliances = [
+  {
+    route: 'ac', type: 'ac', label: '에어컨 · Air conditioner',
+    titles: {
+      ko: '에어컨 사용 안내', 'zh-cn': '空调使用指南',
+      ja: 'エアコンの使い方', en: 'Air conditioner guide',
+    },
+  },
+];
