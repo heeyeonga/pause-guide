@@ -32,4 +32,11 @@ export const appliances = [
       ja: 'エアコンの使い方', en: 'Air conditioner guide',
     },
   },
+  {
+    route: 'heating', type: 'heating', label: '온돌 · Heating',
+    titles: {
+      ko: '온돌·난방 사용 안내', 'zh-cn': '供暖系统使用指南',
+      ja: '暖房の操作方法', en: 'Heating controls',
+    },
+  },
 ];

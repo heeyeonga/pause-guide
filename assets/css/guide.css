@@ -60,6 +60,18 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
 .appliance-icon--ac::before { content: ''; position: absolute; inset: auto .28rem .28rem; height: .22rem; border-block: 1px solid var(--wood); }
 .appliance-icon--ac::after { content: ''; position: absolute; width: .18rem; height: .18rem; inset: .26rem .3rem auto auto; border-radius: 50%; background: var(--wood); }
 
+.appliance-icon--heating {
+  display: block;
+  position: relative;
+  width: 1.65rem;
+  height: 1.72rem;
+  margin: 0 auto .8rem;
+  border: 1px solid var(--wood);
+  border-radius: .25rem;
+}
+.appliance-icon--heating::before { content: ''; position: absolute; inset: .25rem .23rem auto; height: .48rem; border: 1px solid var(--wood); border-radius: .1rem; }
+.appliance-icon--heating::after { content: ''; position: absolute; inset: auto .56rem .31rem; height: .32rem; border-block: 1px solid var(--wood); }
+
 .language-list { display: grid; gap: .65rem; padding: 0; margin: 0; list-style: none; }
 .language-card {
   display: grid;
