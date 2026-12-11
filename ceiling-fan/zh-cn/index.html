@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF7F4">
+  <title>吊扇（带灯）使用指南 | PAUSE</title>
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script src="../../assets/js/viewer.js" defer></script>
+</head>
+<body>
+  <header class="brand brand--manual">
+    <div class="brand-logo-frame"><img class="brand-logo" src="../../assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE — INSPIRED KOREAN STAY"></div>
+  </header>
+  <main class="manual">
+    <a class="language-return" href="../">重新选择语言</a>
+    <h1>吊扇（带灯）使用指南</h1>
+    <a class="sheet" href="../images/zh-cn.png?v=03765ec93483" id="open-zoom">
+      <span class="zoom-label"><span aria-hidden="true" class="zoom-icon"></span>放大图片</span>
+      <img id="guide-image" src="../images/zh-cn.png?v=03765ec93483" width="1054" height="1492" alt="吊扇（带灯）使用指南" decoding="async" fetchpriority="high">
+    </a>
+    <p class="notice" id="image-error" hidden><a href="../images/zh-cn.png?v=03765ec93483">无法加载使用指南图片，请重新打开。</a></p>
+    <dialog class="zoom-dialog" id="zoom-dialog" aria-labelledby="zoom-title">
+      <div class="zoom-toolbar">
+        <h2 id="zoom-title">放大图片</h2>
+        <div class="zoom-controls">
+          <button type="button" id="zoom-out" aria-label="缩小">−</button>
+          <output id="zoom-percent" aria-live="polite">150%</output>
+          <button type="button" id="zoom-in" aria-label="放大">+</button>
+          <form method="dialog"><button type="submit" class="zoom-close" autofocus>关闭</button></form>
+        </div>
+      </div>
+      <div class="zoom-scroll" id="zoom-scroll" tabindex="0" aria-label="放大图片">
+        <img id="zoom-image" alt="吊扇（带灯）使用指南" decoding="async">
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

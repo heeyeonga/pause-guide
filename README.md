@@ -4,6 +4,7 @@ GitHub Pages용 정적 가이드입니다. 방문자는 각 QR을 스캔해 바�
 
 - 에어컨: `https://heeyeonga.github.io/pause-guide/ac/`
 - 온돌·난방: `https://heeyeonga.github.io/pause-guide/heating/`
+- 실링팬·조명: `https://heeyeonga.github.io/pause-guide/ceiling-fan/`
 
 ## 원본 이미지 등록 및 배포
 

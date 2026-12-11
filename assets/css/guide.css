@@ -72,6 +72,17 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
 .appliance-icon--heating::before { content: ''; position: absolute; inset: .25rem .23rem auto; height: .48rem; border: 1px solid var(--wood); border-radius: .1rem; }
 .appliance-icon--heating::after { content: ''; position: absolute; inset: auto .56rem .31rem; height: .32rem; border-block: 1px solid var(--wood); }
 
+.appliance-icon--ceiling-fan {
+  display: block;
+  position: relative;
+  width: 2.8rem;
+  height: 1.55rem;
+  margin: 0 auto .8rem;
+  background: linear-gradient(var(--wood), var(--wood)) center top / .9rem 1px no-repeat;
+}
+.appliance-icon--ceiling-fan::before { content: ''; position: absolute; inset: .67rem 0 auto; height: .31rem; border: 1px solid var(--wood); border-radius: 50%; }
+.appliance-icon--ceiling-fan::after { content: ''; position: absolute; inset: 0 calc(50% - .26rem) auto; height: 1.23rem; border: 1px solid var(--wood); border-radius: 0 0 .28rem .28rem; background: var(--paper); }
+
 .language-list { display: grid; gap: .65rem; padding: 0; margin: 0; list-style: none; }
 .language-card {
   display: grid;

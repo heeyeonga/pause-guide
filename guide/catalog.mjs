@@ -39,4 +39,11 @@ export const appliances = [
       ja: '暖房の操作方法', en: 'Heating controls',
     },
   },
+  {
+    route: 'ceiling-fan', type: 'ceiling-fan', label: '실링팬 · Ceiling fan',
+    titles: {
+      ko: '실링팬·조명 사용 안내', 'zh-cn': '吊扇（带灯）使用指南',
+      ja: 'シーリングファン（照明付き）操作ガイド', en: 'Ceiling fan & light controls',
+    },
+  },
 ];
