@@ -40,6 +40,13 @@ export const appliances = [
     },
   },
   {
+    route: 'heating/2f-room', type: 'heating', label: '2층 객실 난방 · 2F room heating',
+    titles: {
+      ko: '2층 객실 난방 사용 안내', 'zh-cn': '二楼客房地暖使用指南',
+      ja: '2階客室の床暖房ガイド', en: '2F room floor heating controls',
+    },
+  },
+  {
     route: 'ceiling-fan', type: 'ceiling-fan', label: '실링팬 · Ceiling fan',
     titles: {
       ko: '실링팬·조명 사용 안내', 'zh-cn': '吊扇（带灯）使用指南',
