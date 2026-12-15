@@ -62,9 +62,17 @@ export const appliances = [
   },
   {
     route: 'waste', type: 'waste', label: '객실 내 쓰레기 · Indoor waste',
+    nextRoute: 'waste/outdoor',
     titles: {
       ko: '객실 내 쓰레기 안내', 'zh-cn': '厨余垃圾处理指南',
       ja: '生ゴミの処理方法', en: 'Food waste guide',
+    },
+  },
+  {
+    route: 'waste/outdoor', type: 'waste', label: '외부 쓰레기 배출 · Outdoor waste',
+    titles: {
+      ko: '외부 쓰레기 배출 안내', 'zh-cn': '室外垃圾投放指南',
+      ja: '屋外でのゴミの出し方', en: 'Outdoor trash disposal',
     },
   },
 ];

@@ -139,6 +139,7 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
   text-decoration: none;
 }
 .sheet { display: block; text-decoration: none; text-align: end; }
+.next-guide { width: 100%; justify-content: center; margin-block-start: .8rem; }
 .sheet img { display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto; background: var(--card); outline: 1px solid var(--line); }
 .zoom-label { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; color: var(--wood); font-size: .9375rem; font-weight: 600; }
 .zoom-icon { width: .85em; height: .85em; border: 1.4px solid currentColor; border-radius: 50%; position: relative; }

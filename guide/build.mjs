@@ -141,18 +141,24 @@ if (missing.length && !preview) throw new Error(`Add the original images before 
 
 for (const appliance of appliances) {
   const base = '../'.repeat(appliance.route.split('/').length);
+  const manualBase = `../${base}`;
+  const nextGuide = appliances.find(({ route }) => route === appliance.nextRoute);
+  if (appliance.nextRoute && !nextGuide) throw new Error(`Missing next guide: ${appliance.nextRoute}`);
   await output(`${appliance.route}/index.html`, shell({
     lang: 'ko', base, title: appliance.label, body: picker(appliance), logo,
   }));
   for (const { language, image } of guides.filter((guide) => guide.appliance === appliance)) {
     const title = appliance.titles[language.key];
+    const nextLink = nextGuide
+      ? `\n    <a class="language-return next-guide" href="${manualBase}${nextGuide.route}/${language.key}/">${escape(nextGuide.titles[language.key])}</a>`
+      : '';
     const body = `  <main class="manual">
     <a class="language-return" href="../">${language.back}</a>
     <h1>${escape(title)}</h1>
-${imageViewer(title, language, image)}
+${imageViewer(title, language, image)}${nextLink}
   </main>`;
     await output(`${appliance.route}/${language.key}/index.html`, shell({
-      lang: language.tag, base: `../${base}`, title, body, logo, viewer: Boolean(image),
+      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image),
     }));
   }
 }
