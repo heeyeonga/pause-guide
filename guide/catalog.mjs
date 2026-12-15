@@ -75,4 +75,11 @@ export const appliances = [
       ja: '屋外でのゴミの出し方', en: 'Outdoor trash disposal',
     },
   },
+  {
+    route: 'washer', type: 'washer', label: '세탁기 · Washing machine',
+    titles: {
+      ko: '세탁기 사용 안내', 'zh-cn': '洗衣机使用指南',
+      ja: '洗濯機の使い方', en: 'Washing machine guide',
+    },
+  },
 ];
