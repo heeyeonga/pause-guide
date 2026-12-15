@@ -82,4 +82,11 @@ export const appliances = [
       ja: '洗濯機の使い方', en: 'Washing machine guide',
     },
   },
+  {
+    route: 'dryer', type: 'dryer', label: '건조기 · Dryer',
+    titles: {
+      ko: '건조기 사용 안내', 'zh-cn': '烘干机使用指南',
+      ja: '乾燥機の使い方', en: 'Dryer guide',
+    },
+  },
 ];
