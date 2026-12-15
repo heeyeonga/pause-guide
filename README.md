@@ -7,6 +7,7 @@ GitHub Pages용 정적 가이드입니다. 방문자는 각 QR을 스캔해 바�
 - 2층 객실 난방(TCM-300): `https://heeyeonga.github.io/pause-guide/heating/2f-room/`
 - 실링팬·조명: `https://heeyeonga.github.io/pause-guide/ceiling-fan/`
 - TV 리모컨: `https://heeyeonga.github.io/pause-guide/tv/`
+- 객실 내 쓰레기: `https://heeyeonga.github.io/pause-guide/waste/`
 
 ## 원본 이미지 등록 및 배포
 

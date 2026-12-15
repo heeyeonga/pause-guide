@@ -94,6 +94,18 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
 }
 .appliance-icon--tv::after { content: ''; position: absolute; inset: 100% 28% auto; height: .27rem; border-bottom: 1px solid var(--wood); background: linear-gradient(var(--wood), var(--wood)) center / 1px 100% no-repeat; }
 
+.appliance-icon--waste {
+  display: block;
+  position: relative;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: .4rem auto .8rem;
+  border: 1px solid var(--wood);
+  border-radius: 0 0 .2rem .2rem;
+}
+.appliance-icon--waste::before { content: ''; position: absolute; inset: -1px -.25rem auto; border-top: 1px solid var(--wood); }
+.appliance-icon--waste::after { content: ''; position: absolute; inset: -.33rem .34rem auto; height: .33rem; border: 1px solid var(--wood); border-bottom: 0; border-radius: .1rem .1rem 0 0; }
+
 .language-list { display: grid; gap: .65rem; padding: 0; margin: 0; list-style: none; }
 .language-card {
   display: grid;
