@@ -6,6 +6,7 @@ GitHub Pages용 정적 가이드입니다. 방문자는 각 QR을 스캔해 바�
 - 온돌·난방: `https://heeyeonga.github.io/pause-guide/heating/`
 - 2층 객실 난방(TCM-300): `https://heeyeonga.github.io/pause-guide/heating/2f-room/`
 - 실링팬·조명: `https://heeyeonga.github.io/pause-guide/ceiling-fan/`
+- TV 리모컨: `https://heeyeonga.github.io/pause-guide/tv/`
 
 ## 원본 이미지 등록 및 배포
 
@@ -17,4 +18,4 @@ GitHub Pages용 정적 가이드입니다. 방문자는 각 QR을 스캔해 바�
 
 ## 가이드 추가
 
-`guide/catalog.mjs`에 경로와 네 언어의 제목을 등록하고 해당 경로의 `images/`에 언어별 원본을 둡니다. 예약한 경로는 `washer`, `dryer`, `induction`, `tv`입니다. 층별 모델이 다르면 예를 들어 `ac/2f`와 같이 추가합니다. 이미 인쇄한 QR이 있다면 기존 경로를 처음 연결한 모델용으로 유지합니다. 전체 가이드는 준비되었을 때 저장소 루트에 `index.html`을 추가합니다.
+`guide/catalog.mjs`에 경로와 네 언어의 제목을 등록하고 해당 경로의 `images/`에 언어별 원본을 둡니다. 예약한 경로는 `washer`, `dryer`, `induction`입니다. 층별 모델이 다르면 예를 들어 `ac/2f`와 같이 추가합니다. 이미 인쇄한 QR이 있다면 기존 경로를 처음 연결한 모델용으로 유지합니다. 전체 가이드는 준비되었을 때 저장소 루트에 `index.html`을 추가합니다.

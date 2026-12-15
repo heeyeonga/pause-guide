@@ -53,4 +53,11 @@ export const appliances = [
       ja: 'シーリングファン（照明付き）操作ガイド', en: 'Ceiling fan & light controls',
     },
   },
+  {
+    route: 'tv', type: 'tv', label: 'TV 리모컨 · TV remote',
+    titles: {
+      ko: 'TV 리모컨 사용 안내', 'zh-cn': '电视遥控器使用指南',
+      ja: 'テレビリモコンの使い方', en: 'TV remote control guide',
+    },
+  },
 ];
