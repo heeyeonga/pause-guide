@@ -2,6 +2,7 @@ export const homeCopy = {
   ko: {
     title: 'PAUSE 숙소 가이드',
     heading: '파우제 숙소 안내',
+    location: '서울 · 용두동',
     photoAlt: '햇살이 드는 PAUSE의 1층 식사 공간',
     navigation: '빠른 안내',
     checkIn: '체크인',
@@ -43,6 +44,7 @@ export const homeCopy = {
   en: {
     title: 'PAUSE Guest Guide',
     heading: 'Your stay at PAUSE',
+    location: 'Yongdu-dong, Seoul',
     photoAlt: 'The sunlit dining room on the first floor of PAUSE',
     navigation: 'Quick links',
     checkIn: 'Check-in',
@@ -84,6 +86,7 @@ export const homeCopy = {
   'zh-cn': {
     title: 'PAUSE 住宿指南',
     heading: '住宿使用指南',
+    location: '首尔 · 龙头洞',
     photoAlt: '阳光洒进 PAUSE 一楼的用餐区',
     navigation: '快捷导航',
     checkIn: '入住',
@@ -125,6 +128,7 @@ export const homeCopy = {
   ja: {
     title: 'PAUSE 宿泊ガイド',
     heading: 'ご滞在案内',
+    location: 'ソウル・龍頭洞',
     photoAlt: '日差しが差し込む PAUSE 1階のダイニング',
     navigation: 'クイックリンク',
     checkIn: 'チェックイン',

@@ -3,6 +3,7 @@ import { homeCopy } from './home-content.mjs';
 const street = '서울시 동대문구 천호대로29가길 38-2';
 const lot = '서울시 동대문구 용두동 39-515';
 const mapUrl = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(street)}`;
+const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 
 export function homePath(key) {
   return `${key}.html`;
@@ -27,8 +28,9 @@ function pageHeader(title, lang, homeStyle) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f4ee">
+  <meta name="theme-color" content="#f8f5ee">
   <title>${title}</title>
+  <link rel="stylesheet" href="${pretendard}" crossorigin>
   <link rel="stylesheet" href="assets/css/home.css?v=${homeStyle}">
 </head>`;
 }
@@ -40,8 +42,8 @@ export function renderLanguagePicker({ languages, logo, homeStyle }) {
   <header class="site-header wrap">${homeBrand(logo)}</header>
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
-      ${roomPhoto(homeCopy.ko.photoAlt, '(max-width: 820px) calc(100vw - 2rem), 820px')}
-      <h1 id="page-title">PAUSE</h1>
+      ${roomPhoto(homeCopy.ko.photoAlt, '(max-width: 880px) calc(100vw - 2.5rem), 840px')}
+      <h1 id="page-title">숙소 가이드</h1>
     </section>
     <nav class="language-picker" aria-labelledby="language-title">
       <h2 id="language-title">언어 선택 <span lang="en">Choose a language</span></h2>
@@ -81,14 +83,15 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   </header>
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
-      <div class="welcome-content">
+      <div class="welcome-heading">
+        <p class="location">${copy.location}</p>
         <h1 id="page-title">${copy.heading}</h1>
-        <dl class="stay-times">
-          <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
-          <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
-        </dl>
       </div>
-      ${roomPhoto(copy.photoAlt, '(max-width: 660px) calc(100vw - 2rem), 410px')}
+      ${roomPhoto(copy.photoAlt, '(max-width: 700px) calc(100vw - 2.5rem), 520px')}
+      <dl class="stay-times">
+        <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
+        <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
+      </dl>
     </section>
     <nav class="quick-links" aria-label="${copy.navigation}">
       <div class="journey-links">
