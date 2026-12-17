@@ -222,7 +222,8 @@ export function renderLanguagePicker({ languages, logo, homeStyle, languageStyle
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
       ${roomPhoto(homeCopy.ko.photoAlt, '(max-width: 880px) calc(100vw - 2.5rem), 840px')}
-      <h1 id="page-title">숙소 가이드</h1>
+      <h1 id="page-title">${homeCopy.ko.brandMeaning}</h1>
+      <p class="hero-meaning" lang="en">${homeCopy.en.brandMeaning}</p>
     </section>
     <nav class="language-picker" aria-labelledby="language-title">
       <h2 id="language-title">언어 선택 <span lang="en">Choose a language</span></h2>
@@ -296,6 +297,7 @@ ${siteHeader(language, { languages, logo })}
       <div class="welcome-heading">
         <p class="location">${copy.heroLabel}</p>
         <h1 id="page-title">${copy.heading}</h1>
+        <p class="welcome-meaning">${escape(copy.brandMeaning)}</p>
         <p class="welcome-intro">${copy.intro}</p>
         <dl class="stay-times">
           <div><dt>${copy.checkIn}</dt><dd><a href="#check-in" aria-label="${escape(`${copy.checkIn} · ${copy.inTime}`)}"><time datetime="16:00">${copy.inTime}</time></a></dd></div>

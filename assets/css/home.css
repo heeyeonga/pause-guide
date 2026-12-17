@@ -100,6 +100,7 @@ html:has(.guest-page) {
   background: var(--tint);
 }
 .hero h1 { margin-top: 1.35rem; font-size: clamp(1.85rem, 4.4vw, 2.75rem); letter-spacing: -.04em; }
+.hero-meaning { margin-top: .22rem; color: var(--wood); font-size: .95rem; }
 .language-picker { margin: .8rem 0 3rem; }
 .language-picker h2 { margin-bottom: .7rem; font: inherit; color: var(--muted); }
 .language-picker h2 span { margin-inline-start: .35rem; }
@@ -171,8 +172,15 @@ html:has(.guest-page) {
 }
 .location { margin-bottom: .4rem; color: var(--wood); font-size: .84rem; font-weight: 620; letter-spacing: .015em; }
 .welcome h1 { font-size: clamp(2.3rem, 5vw, 3.65rem); letter-spacing: -.026em; line-height: 1.12; }
+.welcome-meaning {
+  margin-top: .45rem;
+  color: var(--wood);
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
 .welcome-intro {
-  margin-top: .5rem;
+  margin-top: .25rem;
   color: var(--muted);
   font-size: .95rem;
   word-break: keep-all;
