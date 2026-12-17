@@ -676,7 +676,19 @@ html:has(.guest-page) {
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
 }
-.travel-card.walking-route { margin-top: .7rem; padding-block: .25rem; }
+.travel-card.walking-route { margin-top: .7rem; padding: 0; overflow: hidden; }
+.fold.walking-route > summary {
+  padding: .8rem clamp(.95rem, 3vw, 1.3rem);
+  border-radius: var(--card-radius);
+  -webkit-tap-highlight-color: transparent;
+}
+.fold.walking-route[open] > summary {
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  background: var(--tint);
+}
+.walking-route-body { padding: .85rem clamp(.95rem, 3vw, 1.3rem) 1rem; }
+.walking-route-body > .arrival-exit-notice { margin-top: 0; }
 .travel-card h3 { margin-bottom: .35rem; font-size: 1.15rem; }
 .airport-routes {
   display: grid;

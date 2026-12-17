@@ -65,9 +65,10 @@ export function renderWalkingRoute(key, { exitNotice, standardWalk }, escape) {
   const { label, steps } = walkingRoute[key];
   return `              <details class="fold travel-card walking-route" id="walking-route">
                 <summary>${escape(label)}</summary>
-                <p class="arrival-exit-notice">${escape(exitNotice)}</p>
-                <p class="arrival-intro">${escape(standardWalk)}</p>
-                <ol class="walking-steps" id="walking-steps">
+                <div class="walking-route-body">
+                  <p class="arrival-exit-notice">${escape(exitNotice)}</p>
+                  <p class="arrival-intro">${escape(standardWalk)}</p>
+                  <ol class="walking-steps" id="walking-steps">
 ${steps.map((step, index) => {
     // The photos are evenly spaced in the original 900 × 7950 guide.
     const portrait = index === 0 || index === steps.length - 1;
@@ -83,6 +84,7 @@ ${steps.map((step, index) => {
                     </div>
                   </li>`;
   }).join('\n')}
-                </ol>
+                  </ol>
+                </div>
               </details>`;
 }
