@@ -45,7 +45,12 @@ h3 { font-size: 1.05rem; line-height: 1.4; font-weight: 640; }
   min-height: 5.3rem;
   border-bottom: 1px solid var(--line);
 }
-.start .site-header { justify-content: center; border-bottom: 0; }
+.start .site-header {
+  justify-content: center;
+  min-height: 0;
+  padding-top: clamp(2.8rem, 11vh, 7rem);
+  border-bottom: 0;
+}
 .brand { flex: none; text-decoration: none; }
 .brand-image {
   width: 4.5rem;
@@ -99,24 +104,18 @@ html:has(.guest-page) {
   object-position: center 57%;
   background: var(--tint);
 }
-.start-welcome {
-  margin-top: .85rem;
-  padding: clamp(1rem, 3vw, 1.55rem);
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--surface);
+.language-landing {
+  max-width: 30rem;
+  padding-top: 1rem;
 }
-.start-welcome h1 { font-size: clamp(1.22rem, 3vw, 1.65rem); word-break: keep-all; }
-.start-welcome p { max-width: 62ch; margin-top: .5rem; color: var(--muted); font-size: .95rem; }
-.start-welcome p:lang(ko) { word-break: keep-all; }
-.start-welcome p:lang(en) { font-size: .88rem; }
-.language-picker { margin: 1rem 0 3rem; }
-.language-picker h2 { margin-bottom: .7rem; font: inherit; color: var(--muted); }
-.language-picker h2 span { margin-inline-start: .35rem; }
+.language-landing h1 { font-size: clamp(2rem, 6vw, 2.75rem); text-align: center; }
+.language-picker { margin: 1.25rem 0 3rem; }
+.language-picker h2 { margin-bottom: 1rem; font: inherit; color: var(--muted); text-align: center; }
+.language-picker h2 span { display: block; font-size: .85rem; }
 .language-picker ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1.25rem;
+  gap: .6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -127,12 +126,14 @@ html:has(.guest-page) {
   align-items: center;
   gap: .5rem;
   min-height: 3.3rem;
-  padding: .5rem .18rem;
-  border-top: 1px solid var(--line);
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
   font-weight: 620;
   text-decoration: none;
 }
-.language-picker a:hover { color: var(--wood); }
+.language-picker a:hover { border-color: var(--wood); color: var(--wood); }
 .language-picker a span:nth-child(2) { flex: 1; }
 .language-picker a span:last-child { color: var(--wood); font-size: 1.3rem; }
 

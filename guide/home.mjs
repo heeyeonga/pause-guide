@@ -222,18 +222,10 @@ export function renderLanguagePicker({ languages, logo, homeStyle, languageStyle
   return `${pageHeader('PAUSE · 숙소 가이드 / Guest guide', 'ko', homeStyle, languageStyle)}
 <body class="start">
   <header class="site-header wrap">${homeBrand(logo)}</header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="page-title">
-      ${roomPhoto(homeCopy.ko.photoAlt, '(max-width: 880px) calc(100vw - 2.5rem), 840px')}
-      <div class="start-welcome">
-        <h1 id="page-title">파우제에 오신 것을 환영합니다.</h1>
-        <p>파우제(PAUSE)는 ‘잠시 멈춤’을 뜻해요.</p>
-        <p>동대문 한복판에서 골목 안으로 들어서면, 햇살이 식탁까지 드는 집이 있어요. 여행 중 한숨 돌리고 싶을 때, 이곳에서 느긋하게 머물다 가세요.</p>
-        <p lang="en">Welcome to PAUSE. Our name is an invitation to slow down and settle into a sunlit home tucked away in Dongdaemun, Seoul.</p>
-      </div>
-    </section>
+  <main class="wrap language-landing">
+    <h1>${homeCopy.ko.heading}</h1>
     <nav class="language-picker" aria-labelledby="language-title">
-      <h2 id="language-title">언어 선택 <span lang="en">Choose a language</span></h2>
+      <h2 id="language-title">언어를 선택해 주세요 <span lang="en">Choose a language</span></h2>
       <ul>
 ${links}
       </ul>
@@ -304,7 +296,7 @@ ${siteHeader(language, { languages, logo })}
       <div class="welcome-heading">
         <p class="location">${copy.heroLabel}</p>
         <h1 id="page-title">${copy.heading}</h1>
-        <p class="welcome-intro">${copy.intro}</p>
+        <p class="welcome-intro">${escape(copy.intro)}</p>
         <dl class="stay-times">
           <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
           <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
