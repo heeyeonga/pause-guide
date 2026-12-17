@@ -7,30 +7,17 @@ import { conciergeCopy } from './concierge-content.mjs';
 import { renderWalkingRoute } from './walking-route.mjs';
 
 const lot = '서울시 동대문구 용두동 39-515';
-const mapUrl = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(street)}`;
+const mapQuery = encodeURIComponent(street);
+const naverMapUrl = `https://map.naver.com/p/search/${mapQuery}`;
+const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
 const shortcutIcons = {
-  address: 'M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z',
   checkin: 'M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4',
-  luggage: 'M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M6 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M9 10v7 M15 10v7',
-  wifi: 'M3 8.5a14 14 0 0 1 18 0 M6 12a9.5 9.5 0 0 1 12 0 M9 15.5a4.8 4.8 0 0 1 6 0 M12 19h.01',
   checkout: 'M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4',
-  airport: 'M12 3c-.9 0-1.5.9-1.5 2v5L4 14v2l6.5-2v4l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-4l6.5 2v-2l-6.5-4V5c0-1.1-.6-2-1.5-2Z',
   taxi: 'M5 17v2m14-2v2M4 11l2-5h12l2 5M4 11h16v6H4zM7 14h1m8 0h1M10 6V4h4v2',
   delivery: 'M5 8h14l1 12H4L5 8ZM9 10V6a3 3 0 0 1 6 0v4',
 };
-
-function frequentGuides(copy, concierge) {
-  return [
-    { icon: 'address', href: '#arrival', title: concierge.directions, hint: concierge.directionsHint, keywords: '주소 길찾기 지도 오시는길 약도 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 address map directions 住宿地址 地图 路线 龙头站 1号出口 住所 地図 龍頭駅 1番出口' },
-    { icon: 'luggage', href: '#luggage', title: concierge.luggage, hint: concierge.luggageHint, keywords: '짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
-    { icon: 'wifi', href: '#wifi', title: concierge.wifi, hint: concierge.wifiHint, keywords: '와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード' },
-    { icon: 'airport', href: '#airport', title: concierge.airport, hint: concierge.airportHint, keywords: '인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港' },
-    { icon: 'taxi', href: '#taxi-apps', title: copy.taxi, hint: copy.taxiService, keywords: '택시 우버 카카오 택시호출 taxi cab 打车 出租车 タクシー 配車' },
-    { icon: 'delivery', href: '#delivery-apps', title: copy.delivery, hint: copy.deliveryService, keywords: '음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー' },
-  ];
-}
 
 function shortcutIcon(icon) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="${shortcutIcons[icon]}"/></svg>`;
@@ -52,19 +39,10 @@ ${stages.map(([id, icon, title, hint]) => `        <li>
       </ul>`;
 }
 
-function renderFrequentGuides(title, links, escape) {
-  return `      <div class="frequent-guides">
-        <h3>${escape(title)}</h3>
-        <ul class="frequent-guide-grid" role="list">
-${links.map(({ icon, href, title, hint }) => `          <li>
-            <a class="frequent-guide-link" href="${href}">
-              <span class="frequent-guide-icon">${shortcutIcon(icon)}</span>
-              <strong>${escape(title)}</strong>
-              <span class="frequent-guide-hint">${escape(hint)}</span>
-            </a>
-          </li>`).join('\n')}
-        </ul>
-      </div>`;
+function renderServiceLinks(links, escape) {
+  return `      <ul class="service-links" role="list">
+${links.map(({ icon, href, title }) => `        <li><a href="${href}">${shortcutIcon(icon)}<span>${escape(title)}</span></a></li>`).join('\n')}
+      </ul>`;
 }
 
 function renderGuideSearch(copy, links, escape) {
@@ -173,9 +151,16 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
   const wasteGuides = appliances.filter(({ type }) => type === 'waste');
-  const shortcuts = frequentGuides(copy, concierge);
+  const services = [
+    { icon: 'taxi', href: '#taxi-apps', title: copy.taxi, hint: copy.taxiService, keywords: '택시 우버 카카오 택시호출 taxi cab 打车 出租车 タクシー 配車' },
+    { icon: 'delivery', href: '#delivery-apps', title: copy.delivery, hint: copy.deliveryService, keywords: '음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー' },
+  ];
   const searchLinks = [
-    ...shortcuts,
+    { href: '#arrival', title: concierge.directions, hint: concierge.directionsHint, keywords: '주소 길찾기 지도 네이버맵 구글맵 오시는길 약도 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 address Naver Google map directions 住宿地址 地图 路线 龙头站 1号出口 住所 地図 龍頭駅 1番出口' },
+    { href: '#luggage', title: concierge.luggage, hint: concierge.luggageHint, keywords: '짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
+    { href: '#wifi', title: concierge.wifi, hint: concierge.wifiHint, keywords: '와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード' },
+    { href: '#airport', title: concierge.airport, hint: concierge.airportHint, keywords: '인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港' },
+    ...services,
     { href: '#check-in', title: copy.checkIn, hint: concierge.checkinHint, keywords: '입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード' },
     { href: '#checkout', title: copy.checkOut, hint: concierge.checkoutHint, keywords: '퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室' },
     { href: '#door-locks', title: copy.door, hint: copy.doorAnswer, keywords: '입구 자물쇠 keypad door lock 门锁 开门 ドアロック' },
@@ -237,7 +222,7 @@ ${siteHeader(language, { languages, logo })}
       <p class="quick-links-intro">${escape(concierge.intro)}</p>
 ${renderGuideSearch(concierge, searchLinks, escape)}
 ${renderStayStages(copy, concierge, escape)}
-${renderFrequentGuides(concierge.frequent, shortcuts, escape)}
+${renderServiceLinks(services, escape)}
     </nav>
 ${renderAppPanels(key)}
     <section class="section room-tour" id="tour" aria-labelledby="tour-title">
@@ -259,7 +244,10 @@ ${renderAppPanels(key)}
             <p class="lot" lang="ko">${lot}</p>
             <p class="floor">${copy.floor}</p>
           </div>
-          <a class="map-link" href="${mapUrl}">${copy.map}<span aria-hidden="true">↗</span></a>
+          <div class="map-links" role="group" aria-label="${escape(copy.map)}">
+            <a class="map-link" href="${escape(naverMapUrl)}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
+            <a class="map-link" href="${escape(googleMapsUrl)}">${escape(concierge.googleMaps)} <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
 ${renderWalkingRoute(key, escape)}
       </section>
@@ -301,7 +289,7 @@ ${renderWalkingRoute(key, escape)}
           <a class="place-link" href="#walking-steps">${escape(concierge.walkLink)} <span aria-hidden="true">↑</span></a>
           <a class="place-link" href="${concierge.railUrl}">${escape(concierge.railLink)} <span aria-hidden="true">↗</span></a>
           <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)} <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="${mapUrl}">${copy.map} <span aria-hidden="true">↗</span></a>
+          <a class="place-link" href="#stay-address">${copy.map} <span aria-hidden="true">↑</span></a>
         </div>
       </section>
     </section>
@@ -326,6 +314,7 @@ ${manualLinks(wasteGuides)}
       <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
         <h3 id="checkout-title">${copy.checkOut}</h3>
         <p>${copy.checkoutNote}</p>
+        <a class="place-link" href="#luggage">${escape(concierge.luggageAfterCheckout)} <span aria-hidden="true">↑</span></a>
       </section>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">
