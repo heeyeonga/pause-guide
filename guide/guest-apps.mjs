@@ -23,11 +23,13 @@ const downloads = {
   delivery: [
     {
       name: 'Shuttle Delivery',
+      icon: 'assets/brand/shuttle-icon.jpg',
       ios: 'https://apps.apple.com/us/app/shuttle-food-delivery-korea/id1220751968',
       android: 'https://play.google.com/store/apps/details?id=com.goshuttle',
     },
     {
       name: 'Baemin',
+      icon: 'assets/brand/baemin-icon.jpg',
       ios: 'https://apps.apple.com/kr/app/id378084485',
       android: 'https://play.google.com/store/apps/details?id=com.sampleapp',
     },

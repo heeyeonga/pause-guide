@@ -436,13 +436,13 @@ html:has(.guest-page) {
   border-block-start: 1px solid var(--line);
 }
 .app-downloads li:last-child { border-block-end: 1px solid var(--line); }
-#taxi-apps .app-downloads {
+.app-panel .app-downloads {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(.8rem, 3vw, 1.5rem);
   border-block: 1px solid var(--line);
 }
-#taxi-apps .app-downloads > li {
+.app-panel .app-downloads > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
@@ -453,7 +453,7 @@ html:has(.guest-page) {
 }
 .app-icon { display: block; object-fit: contain; border-radius: .85rem; }
 .store-links { display: flex; flex-wrap: wrap; gap: .4rem; }
-#taxi-apps .store-links a { flex-grow: 1; }
+.app-panel .store-links a { flex-grow: 1; }
 .store-links a, .copy-button:not([hidden]) {
   display: inline-flex;
   align-items: center;
