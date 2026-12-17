@@ -365,7 +365,6 @@ ${renderAppPanels(key)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('checkin', concierge.selfCheckin, copy.door, escape)}
         <div class="arrival-topic-body" id="check-in">
-          ${renderCheckinSchedule(concierge, escape)}
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
               <div class="door-copy"><h4>${copy.gate}</h4><p>${copy.gateSteps}</p></div>

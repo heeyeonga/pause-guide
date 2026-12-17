@@ -808,7 +808,7 @@ html:has(.guest-page) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .75rem;
-  margin: .85rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
