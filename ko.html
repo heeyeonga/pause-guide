@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=fdc941282f4e">
+  <link rel="stylesheet" href="assets/css/home.css?v=f4fb54817b87">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
+  <script type="module" src="assets/js/arrival.js?v=eae39680f770"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -225,15 +226,33 @@
         <span class="room-tour-caption"><strong>파우제 1층 다이닝</strong><span>사진 크게 보기 <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 안내 메뉴</a>
       <h2 id="before-stay-title">체크인 전</h2>
-      <section class="stay-part" id="arrival" aria-labelledby="arrival-title">
-        <h3 id="arrival-title">찾아오는 길</h3>
-        <p class="arrival-intro">2호선 용두역 1번 출구에서 파우제까지 걸어서 약 8분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
-        <div class="address-panel" id="stay-address">
-          <div class="arrival-address">
-            <h4>숙소 주소</h4>
-            <div class="copy-fields" data-copied="주소를 복사했어요." data-copy-manual="주소를 선택했어요. 기기의 복사 메뉴를 이용해 주세요.">
+      <div class="arrival-overview">
+        <dl class="arrival-facts">
+          <div>
+            <dt>셀프 체크인</dt>
+            <dd><time datetime="16:00">오후 4시부터</time></dd>
+          </div>
+          <div>
+            <dt>숙소 주소</dt>
+            <dd><a href="#stay-address" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층 <span aria-hidden="true">↓</span></a></dd>
+          </div>
+        </dl>
+        <p class="arrival-entrance"><a href="#door-locks">1. 주택 현관 <span aria-hidden="true">→</span> 2. PAUSE 1층 현관문</a></p>
+      </div>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></span>
+          <span class="arrival-topic-label"><strong>찾아오는 길</strong><span>용두역 1번 출구</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="arrival">
+          <p class="arrival-intro">2호선 용두역 1번 출구에서 파우제까지 걸어서 약 8분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
+          <div class="address-panel" id="stay-address">
+            <div class="arrival-address">
+              <h4>숙소 주소</h4>
+              <div class="copy-fields" data-copied="주소를 복사했어요." data-copy-manual="주소를 선택했어요. 기기의 복사 메뉴를 이용해 주세요.">
           <div class="copy-field">
             <div>
               <p class="copy-label">한글 주소</p>
@@ -250,14 +269,14 @@
           </div>
           <p class="copy-status" role="status"></p>
         </div>
-            <p class="lot" lang="ko">서울시 동대문구 용두동 39-515</p>
-            <p class="floor">단독주택 1층</p>
+              <p class="lot" lang="ko">서울시 동대문구 용두동 39-515</p>
+              <p class="floor">단독주택 1층</p>
+            </div>
+            <div class="map-links" role="group" aria-label="지도에서 보기">
+              <a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">구글 지도 <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="map-links" role="group" aria-label="지도에서 보기">
-            <a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">네이버 지도 <span aria-hidden="true">↗</span></a>
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">구글 지도 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
         <details class="fold walking-route" id="walking-route">
           <summary>사진으로 보는 용두역 도보 안내</summary>
           <ol class="walking-steps" id="walking-steps">
@@ -323,57 +342,70 @@
             </li>
           </ol>
         </details>
-      </section>
-      <section class="stay-part arrival-part" id="check-in" aria-labelledby="check-in-title">
-        <h3 id="check-in-title">체크인</h3>
-        <p>오후 4시부터 셀프 체크인하실 수 있어요. 아래에서 두 현관의 도어락 사용법을 확인해 주세요.</p>
-        <details class="fold door-fold" id="door-locks" open>
-          <summary>도어락</summary>
-          <div class="door-grid">
-            <article class="door-card">
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4"/></svg></span>
+          <span class="arrival-topic-label"><strong>셀프 체크인</strong><span>도어락</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="check-in">
+          <p>오후 4시부터 셀프 체크인하실 수 있어요. 아래에서 두 현관의 도어락 사용법을 확인해 주세요.</p>
+          <ol class="door-grid" id="door-locks" role="list">
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">1.</span> 1. 주택 현관</h4><p>커버를 위로 올리고 비밀번호를 입력한 뒤, 커버를 내려주세요.</p></div>
               <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>1. 주택 현관</h4><p>커버를 위로 올리고 비밀번호를 입력한 뒤, 커버를 내려주세요.</p></div>
-            </article>
-            <article class="door-card">
+            </li>
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">2.</span> 2. PAUSE 1층 현관문</h4><p>화면을 터치해 숫자 키패드가 켜지면, 비밀번호를 입력해 주세요.</p></div>
               <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>2. PAUSE 1층 현관문</h4><p>화면을 터치해 숫자 키패드가 켜지면, 비밀번호를 입력해 주세요.</p></div>
-            </article>
+            </li>
+          </ol>
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
+          <span class="arrival-topic-label"><strong>교통·주차</strong><span>인천·김포공항 · 공영주차장</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="transport">
+          <p>숙소 내 주차는 불가해요. 차량으로 오시는 경우 인근 공영주차장을 이용해 주세요.</p>
+          <div class="place-links">
+            <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">용두유수지 공영주차장 <span aria-hidden="true">↗</span></a>
           </div>
-        </details>
-      </section>
-      <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
-        <h3 id="luggage-title">짐 보관</h3>
-        <p>체크인 전이나 체크아웃 후에 짐 보관이 필요하시면 예약하신 플랫폼의 메시지로 호스트에게 미리 문의해 주세요.</p>
-      </section>
-      <section class="stay-part arrival-part" id="transport" aria-labelledby="transport-title">
-        <h3 id="transport-title">교통·주차</h3>
-        <p>숙소 내 주차는 불가해요. 차량으로 오시는 경우 인근 공영주차장을 이용해 주세요.</p>
-        <div class="place-links">
-          <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">용두유수지 공영주차장 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#arrival">찾아오는 길 <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="#airport">공항 교통편 <span aria-hidden="true">↓</span></a>
+          <details class="fold airport-fold">
+            <summary>공항 교통편</summary>
+            <div id="airport">
+              <div class="airport-routes">
+                <article id="incheon-airport">
+                  <h4>인천공항 <span>ICN</span></h4>
+                  <p>1·2터미널에서 서울역행 공항철도를 타세요. 일반열차와 직통열차 모두 서울역에 도착해요.</p>
+                </article>
+                <article id="gimpo-airport">
+                  <h4>김포공항 <span>GMP</span></h4>
+                  <p>김포공항역에서 서울역행 공항철도 일반열차를 타세요.</p>
+                </article>
+              </div>
+              <p>서울역에서 지하철 1호선 청량리 방면 열차를 타세요. 신설동역에서 2호선 성수지선으로 갈아타고 다음 역인 용두역에서 내려 1번 출구로 나오세요.</p>
+              <div class="place-links">
+                <a class="place-link" href="#walking-steps">용두역에서 걷는 길 <span aria-hidden="true">↑</span></a>
+                <a class="place-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내 <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도 <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="#stay-address">지도에서 보기 <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </details>
         </div>
-      </section>
-      <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
-        <h3 id="airport-title">공항 교통편</h3>
-        <div class="airport-routes">
-          <article id="incheon-airport">
-            <h4>인천공항 <span>ICN</span></h4>
-            <p>1·2터미널에서 서울역행 공항철도를 타세요. 일반열차와 직통열차 모두 서울역에 도착해요.</p>
-          </article>
-          <article id="gimpo-airport">
-            <h4>김포공항 <span>GMP</span></h4>
-            <p>김포공항역에서 서울역행 공항철도 일반열차를 타세요.</p>
-          </article>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M6 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M9 10v7 M15 10v7"/></svg></span>
+          <span class="arrival-topic-label"><strong>짐 보관</strong><span>호스트에게 문의</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="luggage">
+          <p>체크인 전이나 체크아웃 후에 짐 보관이 필요하시면 예약하신 플랫폼의 메시지로 호스트에게 미리 문의해 주세요.</p>
         </div>
-        <p>서울역에서 지하철 1호선 청량리 방면 열차를 타세요. 신설동역에서 2호선 성수지선으로 갈아타고 다음 역인 용두역에서 내려 1번 출구로 나오세요.</p>
-        <div class="place-links">
-          <a class="place-link" href="#walking-steps">용두역에서 걷는 길 <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#stay-address">지도에서 보기 <span aria-hidden="true">↑</span></a>
-        </div>
-      </section>
+      </details>
     </section>
     <section class="section stay" id="stay" aria-labelledby="stay-title">
       <h2 id="stay-title">체크인 후</h2>

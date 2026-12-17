@@ -1,4 +1,5 @@
 export const street = '서울특별시 동대문구 천호대로29가길 38-2';
+export const shortEnglishAddress = '1F, 38-2 Cheonho-daero 29ga-gil';
 const addresses = [
   { lang: 'ko', value: `${street}, 1층` },
   { lang: 'en', value: '1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea' },

@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=fdc941282f4e">
+  <link rel="stylesheet" href="assets/css/home.css?v=f4fb54817b87">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
+  <script type="module" src="assets/js/arrival.js?v=eae39680f770"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -225,15 +226,33 @@
         <span class="room-tour-caption"><strong>PAUSE 一楼用餐区</strong><span>查看大图 <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 住宿指南</a>
       <h2 id="before-stay-title">入住前</h2>
-      <section class="stay-part" id="arrival" aria-labelledby="arrival-title">
-        <h3 id="arrival-title">如何到达</h3>
-        <p class="arrival-intro">从地铁 2 号线龙头站 1 号出口步行约 8 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
-        <div class="address-panel" id="stay-address">
-          <div class="arrival-address">
-            <h4>住宿地址</h4>
-            <div class="copy-fields" data-copied="地址已复制。" data-copy-manual="已选中地址，请使用设备的复制菜单。">
+      <div class="arrival-overview">
+        <dl class="arrival-facts">
+          <div>
+            <dt>自助入住</dt>
+            <dd><time datetime="16:00">下午 4:00 起</time></dd>
+          </div>
+          <div>
+            <dt>住宿地址</dt>
+            <dd><a href="#stay-address" lang="en">1F, 38-2 Cheonho-daero 29ga-gil <span aria-hidden="true">↓</span></a></dd>
+          </div>
+        </dl>
+        <p class="arrival-entrance"><a href="#door-locks">1. 住宅大门 <span aria-hidden="true">→</span> 2. PAUSE 一楼入口</a></p>
+      </div>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></span>
+          <span class="arrival-topic-label"><strong>如何到达</strong><span>龙头站 1 号出口</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="arrival">
+          <p class="arrival-intro">从地铁 2 号线龙头站 1 号出口步行约 8 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
+          <div class="address-panel" id="stay-address">
+            <div class="arrival-address">
+              <h4>住宿地址</h4>
+              <div class="copy-fields" data-copied="地址已复制。" data-copy-manual="已选中地址，请使用设备的复制菜单。">
           <div class="copy-field">
             <div>
               <p class="copy-label">韩文地址</p>
@@ -250,14 +269,14 @@
           </div>
           <p class="copy-status" role="status"></p>
         </div>
-            <p class="lot" lang="ko">서울시 동대문구 용두동 39-515</p>
-            <p class="floor">独栋住宅一楼</p>
+              <p class="lot" lang="ko">서울시 동대문구 용두동 39-515</p>
+              <p class="floor">独栋住宅一楼</p>
+            </div>
+            <div class="map-links" role="group" aria-label="在地图中查看">
+              <a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">NAVER 地图 <span aria-hidden="true">↗</span></a>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">谷歌地图 <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="map-links" role="group" aria-label="在地图中查看">
-            <a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">NAVER 地图 <span aria-hidden="true">↗</span></a>
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">谷歌地图 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
         <details class="fold walking-route" id="walking-route">
           <summary>龙头站步行图解</summary>
           <ol class="walking-steps" id="walking-steps">
@@ -323,57 +342,70 @@
             </li>
           </ol>
         </details>
-      </section>
-      <section class="stay-part arrival-part" id="check-in" aria-labelledby="check-in-title">
-        <h3 id="check-in-title">入住</h3>
-        <p>下午 4:00 起可自助入住。两扇门的开锁方法请参阅下方说明。</p>
-        <details class="fold door-fold" id="door-locks" open>
-          <summary>门锁</summary>
-          <div class="door-grid">
-            <article class="door-card">
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4"/></svg></span>
+          <span class="arrival-topic-label"><strong>自助入住</strong><span>门锁</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="check-in">
+          <p>下午 4:00 起可自助入住。两扇门的开锁方法请参阅下方说明。</p>
+          <ol class="door-grid" id="door-locks" role="list">
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">1.</span> 1. 住宅大门</h4><p>向上滑开盖板，输入密码后，再向下关闭盖板。</p></div>
               <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>1. 住宅大门</h4><p>向上滑开盖板，输入密码后，再向下关闭盖板。</p></div>
-            </article>
-            <article class="door-card">
+            </li>
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">2.</span> 2. PAUSE 一楼入口</h4><p>轻触屏幕唤醒数字键盘，然后输入密码。</p></div>
               <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>2. PAUSE 一楼入口</h4><p>轻触屏幕唤醒数字键盘，然后输入密码。</p></div>
-            </article>
+            </li>
+          </ol>
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
+          <span class="arrival-topic-label"><strong>交通与停车</strong><span>仁川与金浦机场 · 公共停车场</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="transport">
+          <p>住宿内无法停车。自驾前来的客人请使用附近的公共停车场。</p>
+          <div class="place-links">
+            <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">龙头蓄水池公共停车场 <span aria-hidden="true">↗</span></a>
           </div>
-        </details>
-      </section>
-      <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
-        <h3 id="luggage-title">行李寄存</h3>
-        <p>如需在入住前或退房后寄存行李，请提前通过预订平台给房东发消息，确认是否可以寄存。</p>
-      </section>
-      <section class="stay-part arrival-part" id="transport" aria-labelledby="transport-title">
-        <h3 id="transport-title">交通与停车</h3>
-        <p>住宿内无法停车。自驾前来的客人请使用附近的公共停车场。</p>
-        <div class="place-links">
-          <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">龙头蓄水池公共停车场 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#arrival">如何到达 <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="#airport">机场交通 <span aria-hidden="true">↓</span></a>
+          <details class="fold airport-fold">
+            <summary>机场交通</summary>
+            <div id="airport">
+              <div class="airport-routes">
+                <article id="incheon-airport">
+                  <h4>仁川机场 <span>ICN</span></h4>
+                  <p>从 1 号或 2 号航站楼乘坐开往首尔站的机场铁路（AREX）。普通列车和直达列车都可到达首尔站。</p>
+                </article>
+                <article id="gimpo-airport">
+                  <h4>金浦机场 <span>GMP</span></h4>
+                  <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
+                </article>
+              </div>
+              <p>在首尔站乘坐往清凉里方向的地铁 1 号线，在新设洞站换乘 2 号线圣水支线。下一站是龙头站，请从 1 号出口出站。</p>
+              <div class="place-links">
+                <a class="place-link" href="#walking-steps">从龙头站步行前往 <span aria-hidden="true">↑</span></a>
+                <a class="place-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南 <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图 <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="#stay-address">在地图中查看 <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </details>
         </div>
-      </section>
-      <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
-        <h3 id="airport-title">机场交通</h3>
-        <div class="airport-routes">
-          <article id="incheon-airport">
-            <h4>仁川机场 <span>ICN</span></h4>
-            <p>从 1 号或 2 号航站楼乘坐开往首尔站的机场铁路（AREX）。普通列车和直达列车都可到达首尔站。</p>
-          </article>
-          <article id="gimpo-airport">
-            <h4>金浦机场 <span>GMP</span></h4>
-            <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
-          </article>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M6 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M9 10v7 M15 10v7"/></svg></span>
+          <span class="arrival-topic-label"><strong>行李寄存</strong><span>请咨询房东</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="luggage">
+          <p>如需在入住前或退房后寄存行李，请提前通过预订平台给房东发消息，确认是否可以寄存。</p>
         </div>
-        <p>在首尔站乘坐往清凉里方向的地铁 1 号线，在新设洞站换乘 2 号线圣水支线。下一站是龙头站，请从 1 号出口出站。</p>
-        <div class="place-links">
-          <a class="place-link" href="#walking-steps">从龙头站步行前往 <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#stay-address">在地图中查看 <span aria-hidden="true">↑</span></a>
-        </div>
-      </section>
+      </details>
     </section>
     <section class="section stay" id="stay" aria-labelledby="stay-title">
       <h2 id="stay-title">入住后</h2>

@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=fdc941282f4e">
+  <link rel="stylesheet" href="assets/css/home.css?v=f4fb54817b87">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
+  <script type="module" src="assets/js/arrival.js?v=eae39680f770"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -225,15 +226,33 @@
         <span class="room-tour-caption"><strong>PAUSE 1階のダイニング</strong><span>写真を拡大 <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 宿泊ガイド</a>
       <h2 id="before-stay-title">チェックイン前</h2>
-      <section class="stay-part" id="arrival" aria-labelledby="arrival-title">
-        <h3 id="arrival-title">アクセス</h3>
-        <p class="arrival-intro">地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約8分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
-        <div class="address-panel" id="stay-address">
-          <div class="arrival-address">
-            <h4>宿泊先の住所</h4>
-            <div class="copy-fields" data-copied="住所をコピーしました。" data-copy-manual="住所を選択しました。端末のコピー機能をお使いください。">
+      <div class="arrival-overview">
+        <dl class="arrival-facts">
+          <div>
+            <dt>セルフチェックイン</dt>
+            <dd><time datetime="16:00">午後4時から</time></dd>
+          </div>
+          <div>
+            <dt>宿泊先の住所</dt>
+            <dd><a href="#stay-address" lang="en">1F, 38-2 Cheonho-daero 29ga-gil <span aria-hidden="true">↓</span></a></dd>
+          </div>
+        </dl>
+        <p class="arrival-entrance"><a href="#door-locks">1. 住宅の正門 <span aria-hidden="true">→</span> 2. PAUSE 1階の玄関ドア</a></p>
+      </div>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></span>
+          <span class="arrival-topic-label"><strong>アクセス</strong><span>龍頭駅1番出口</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="arrival">
+          <p class="arrival-intro">地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約8分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
+          <div class="address-panel" id="stay-address">
+            <div class="arrival-address">
+              <h4>宿泊先の住所</h4>
+              <div class="copy-fields" data-copied="住所をコピーしました。" data-copy-manual="住所を選択しました。端末のコピー機能をお使いください。">
           <div class="copy-field">
             <div>
               <p class="copy-label">韓国語の住所</p>
@@ -250,14 +269,14 @@
           </div>
           <p class="copy-status" role="status"></p>
         </div>
-            <p class="lot" lang="ko">서울시 동대문구 용두동 39-515</p>
-            <p class="floor">一戸建ての1階</p>
+              <p class="lot" lang="ko">서울시 동대문구 용두동 39-515</p>
+              <p class="floor">一戸建ての1階</p>
+            </div>
+            <div class="map-links" role="group" aria-label="地図で見る">
+              <a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">NAVERマップ <span aria-hidden="true">↗</span></a>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">Googleマップ <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="map-links" role="group" aria-label="地図で見る">
-            <a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">NAVERマップ <span aria-hidden="true">↗</span></a>
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">Googleマップ <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
         <details class="fold walking-route" id="walking-route">
           <summary>写真で見る龍頭駅からの徒歩ルート</summary>
           <ol class="walking-steps" id="walking-steps">
@@ -323,57 +342,70 @@
             </li>
           </ol>
         </details>
-      </section>
-      <section class="stay-part arrival-part" id="check-in" aria-labelledby="check-in-title">
-        <h3 id="check-in-title">チェックイン</h3>
-        <p>午後4時からセルフチェックインが可能です。2か所の玄関の開け方は下記をご覧ください。</p>
-        <details class="fold door-fold" id="door-locks" open>
-          <summary>ドアロック</summary>
-          <div class="door-grid">
-            <article class="door-card">
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4"/></svg></span>
+          <span class="arrival-topic-label"><strong>セルフチェックイン</strong><span>ドアロック</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="check-in">
+          <p>午後4時からセルフチェックインが可能です。2か所の玄関の開け方は下記をご覧ください。</p>
+          <ol class="door-grid" id="door-locks" role="list">
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">1.</span> 1. 住宅の正門</h4><p>カバーを上にスライドして暗証番号を入力し、カバーを下に戻してください。</p></div>
               <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>1. 住宅の正門</h4><p>カバーを上にスライドして暗証番号を入力し、カバーを下に戻してください。</p></div>
-            </article>
-            <article class="door-card">
+            </li>
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">2.</span> 2. PAUSE 1階の玄関ドア</h4><p>画面をタッチして数字キーが点灯したら、暗証番号を入力してください。</p></div>
               <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>2. PAUSE 1階の玄関ドア</h4><p>画面をタッチして数字キーが点灯したら、暗証番号を入力してください。</p></div>
-            </article>
+            </li>
+          </ol>
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
+          <span class="arrival-topic-label"><strong>交通・駐車場</strong><span>仁川・金浦空港と公共駐車場</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="transport">
+          <p>宿泊施設の敷地内には駐車できません。お車でお越しの際は、近隣の公共駐車場をご利用ください。</p>
+          <div class="place-links">
+            <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">龍頭遊水地 公共駐車場 <span aria-hidden="true">↗</span></a>
           </div>
-        </details>
-      </section>
-      <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
-        <h3 id="luggage-title">荷物預かり</h3>
-        <p>チェックイン前やチェックアウト後に荷物を預けたい場合は、予約サイトのメッセージ機能から事前にホストへご確認ください。</p>
-      </section>
-      <section class="stay-part arrival-part" id="transport" aria-labelledby="transport-title">
-        <h3 id="transport-title">交通・駐車場</h3>
-        <p>宿泊施設の敷地内には駐車できません。お車でお越しの際は、近隣の公共駐車場をご利用ください。</p>
-        <div class="place-links">
-          <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">龍頭遊水地 公共駐車場 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#arrival">アクセス <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="#airport">空港からの交通 <span aria-hidden="true">↓</span></a>
+          <details class="fold airport-fold">
+            <summary>空港からの交通</summary>
+            <div id="airport">
+              <div class="airport-routes">
+                <article id="incheon-airport">
+                  <h4>仁川空港 <span>ICN</span></h4>
+                  <p>第1・第2ターミナルからソウル駅行きの空港鉄道（AREX）に乗車します。一般列車・直通列車ともにソウル駅に到着します。</p>
+                </article>
+                <article id="gimpo-airport">
+                  <h4>金浦空港 <span>GMP</span></h4>
+                  <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
+                </article>
+              </div>
+              <p>ソウル駅で地下鉄1号線の清涼里方面に乗り、新設洞駅で2号線の聖水支線に乗り換えます。次の龍頭駅で降り、1番出口をご利用ください。</p>
+              <div class="place-links">
+                <a class="place-link" href="#walking-steps">龍頭駅からの徒歩ルート <span aria-hidden="true">↑</span></a>
+                <a class="place-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内 <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図 <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="#stay-address">地図で見る <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </details>
         </div>
-      </section>
-      <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
-        <h3 id="airport-title">空港からの交通</h3>
-        <div class="airport-routes">
-          <article id="incheon-airport">
-            <h4>仁川空港 <span>ICN</span></h4>
-            <p>第1・第2ターミナルからソウル駅行きの空港鉄道（AREX）に乗車します。一般列車・直通列車ともにソウル駅に到着します。</p>
-          </article>
-          <article id="gimpo-airport">
-            <h4>金浦空港 <span>GMP</span></h4>
-            <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
-          </article>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        <summary>
+          <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M6 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M9 10v7 M15 10v7"/></svg></span>
+          <span class="arrival-topic-label"><strong>荷物預かり</strong><span>ホストへ確認</span></span>
+        </summary>
+        <div class="arrival-topic-body" id="luggage">
+          <p>チェックイン前やチェックアウト後に荷物を預けたい場合は、予約サイトのメッセージ機能から事前にホストへご確認ください。</p>
         </div>
-        <p>ソウル駅で地下鉄1号線の清涼里方面に乗り、新設洞駅で2号線の聖水支線に乗り換えます。次の龍頭駅で降り、1番出口をご利用ください。</p>
-        <div class="place-links">
-          <a class="place-link" href="#walking-steps">龍頭駅からの徒歩ルート <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図 <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#stay-address">地図で見る <span aria-hidden="true">↑</span></a>
-        </div>
-      </section>
+      </details>
     </section>
     <section class="section stay" id="stay" aria-labelledby="stay-title">
       <h2 id="stay-title">チェックイン後</h2>

@@ -2,7 +2,7 @@ import { homeCopy } from './home-content.mjs';
 import { renderLanguageMenu } from './language-menu.mjs';
 import { nearbyCopy, places } from './nearby-content.mjs';
 import { winterCopy, winterPlaces } from './winter-content.mjs';
-import { renderAppPanels, renderCopyAddresses, renderCopyFields, street } from './guest-apps.mjs';
+import { renderAppPanels, renderCopyAddresses, renderCopyFields, shortEnglishAddress, street } from './guest-apps.mjs';
 import { conciergeCopy } from './concierge-content.mjs';
 import { renderWalkingRoute } from './walking-route.mjs';
 
@@ -15,6 +15,8 @@ const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
 const shortcutIcons = {
   checkin: 'M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4',
   checkout: 'M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4',
+  directions: 'M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z',
+  luggage: 'M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M6 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M9 10v7 M15 10v7',
   wifi: 'M3 8.5a14 14 0 0 1 18 0 M6 12a9.5 9.5 0 0 1 12 0 M9 15.5a4.8 4.8 0 0 1 6 0 M12 19h.01',
   transport: 'M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1',
   taxi: 'M5 17v2m14-2v2M4 11l2-5h12l2 5M4 11h16v6H4zM7 14h1m8 0h1M10 6V4h4v2',
@@ -24,6 +26,13 @@ const shortcutIcons = {
 
 function shortcutIcon(icon) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="${shortcutIcons[icon]}"/></svg>`;
+}
+
+function arrivalSummary(icon, title, hint, escape) {
+  return `<summary>
+          <span class="arrival-topic-icon">${shortcutIcon(icon)}</span>
+          <span class="arrival-topic-label"><strong>${escape(title)}</strong><span>${escape(hint)}</span></span>
+        </summary>`;
 }
 
 function renderStayStages(copy, concierge, escape) {
@@ -146,10 +155,11 @@ ${links}
 `;
 }
 
-export function renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle, weatherScript, addressScript, searchScript }) {
+export function renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle, weatherScript, addressScript, searchScript, arrivalScript }) {
   const key = language.key;
   const copy = homeCopy[key];
   const concierge = conciergeCopy[key];
+  const summaryAddress = key === 'ko' ? `${street}, 1층` : shortEnglishAddress;
   const winter = winterCopy[key];
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
@@ -189,7 +199,7 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     { label: concierge.wifiPassword, value: 'IUJ18@4371' },
   ];
 
-  return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle, [['weather', weatherScript], ['address', addressScript], ['guide-search', searchScript]])}
+  return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle, [['weather', weatherScript], ['address', addressScript], ['guide-search', searchScript], ['arrival', arrivalScript]])}
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true">${roomPhoto('', '100vw')}</div>
 ${siteHeader(language, { languages, logo })}
@@ -242,75 +252,94 @@ ${renderAppPanels(key)}
         <span class="room-tour-caption"><strong>${copy.tourCaption}</strong><span>${copy.viewPhoto} <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> ${escape(concierge.backToGuide)}</a>
       <h2 id="before-stay-title">${escape(concierge.before)}</h2>
-      <section class="stay-part" id="arrival" aria-labelledby="arrival-title">
-        <h3 id="arrival-title">${escape(concierge.directions)}</h3>
-        <p class="arrival-intro">${escape(concierge.directionsNote)}</p>
-        <div class="address-panel" id="stay-address">
-          <div class="arrival-address">
-            <h4>${copy.address}</h4>
-            ${renderCopyAddresses(key)}
-            <p class="lot" lang="ko">${lot}</p>
-            <p class="floor">${copy.floor}</p>
+      <div class="arrival-overview">
+        <dl class="arrival-facts">
+          <div>
+            <dt>${escape(concierge.selfCheckin)}</dt>
+            <dd><time datetime="16:00">${escape(concierge.checkinHint)}</time></dd>
           </div>
-          <div class="map-links" role="group" aria-label="${escape(copy.map)}">
-            <a class="map-link" href="${escape(naverMapUrl)}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
-            <a class="map-link" href="${escape(googleMapsUrl)}">${escape(concierge.googleMaps)} <span aria-hidden="true">↗</span></a>
+          <div>
+            <dt>${copy.address}</dt>
+            <dd><a href="#stay-address" lang="${key === 'ko' ? 'ko' : 'en'}">${escape(summaryAddress)} <span aria-hidden="true">↓</span></a></dd>
           </div>
-        </div>
+        </dl>
+        <p class="arrival-entrance"><a href="#door-locks">${copy.gate} <span aria-hidden="true">→</span> ${copy.room}</a></p>
+      </div>
+      <details class="fold arrival-topic" name="arrival-topics">
+        ${arrivalSummary('directions', concierge.directions, concierge.directionsHint, escape)}
+        <div class="arrival-topic-body" id="arrival">
+          <p class="arrival-intro">${escape(concierge.directionsNote)}</p>
+          <div class="address-panel" id="stay-address">
+            <div class="arrival-address">
+              <h4>${copy.address}</h4>
+              ${renderCopyAddresses(key)}
+              <p class="lot" lang="ko">${lot}</p>
+              <p class="floor">${copy.floor}</p>
+            </div>
+            <div class="map-links" role="group" aria-label="${escape(copy.map)}">
+              <a class="map-link" href="${escape(naverMapUrl)}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
+              <a class="map-link" href="${escape(googleMapsUrl)}">${escape(concierge.googleMaps)} <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
 ${renderWalkingRoute(key, escape)}
-      </section>
-      <section class="stay-part arrival-part" id="check-in" aria-labelledby="check-in-title">
-        <h3 id="check-in-title">${copy.checkIn}</h3>
-        <p>${escape(concierge.checkin)}</p>
-        <details class="fold door-fold" id="door-locks" open>
-          <summary>${copy.door}</summary>
-          <div class="door-grid">
-            <article class="door-card">
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        ${arrivalSummary('checkin', concierge.selfCheckin, copy.door, escape)}
+        <div class="arrival-topic-body" id="check-in">
+          <p>${escape(concierge.checkin)}</p>
+          <ol class="door-grid" id="door-locks" role="list">
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">1.</span> ${copy.gate}</h4><p>${copy.gateSteps}</p></div>
               <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>${copy.gate}</h4><p>${copy.gateSteps}</p></div>
-            </article>
-            <article class="door-card">
+            </li>
+            <li class="door-card">
+              <div class="door-copy"><h4><span aria-hidden="true">2.</span> ${copy.room}</h4><p>${copy.roomSteps}</p></div>
               <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
-              <div class="door-copy"><h4>${copy.room}</h4><p>${copy.roomSteps}</p></div>
-            </article>
+            </li>
+          </ol>
+        </div>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        ${arrivalSummary('transport', concierge.transport, concierge.transportHint, escape)}
+        <div class="arrival-topic-body" id="transport">
+          <p>${escape(concierge.parkingNote)}</p>
+          <div class="place-links">
+            <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">${escape(concierge.publicParking)} <span aria-hidden="true">↗</span></a>
           </div>
-        </details>
-      </section>
-      <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
-        <h3 id="luggage-title">${escape(concierge.luggage)}</h3>
-        <p>${escape(concierge.luggageNote)}</p>
-      </section>
-      <section class="stay-part arrival-part" id="transport" aria-labelledby="transport-title">
-        <h3 id="transport-title">${escape(concierge.transport)}</h3>
-        <p>${escape(concierge.parkingNote)}</p>
-        <div class="place-links">
-          <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">${escape(concierge.publicParking)} <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#arrival">${escape(concierge.directions)} <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="#airport">${escape(concierge.airport)} <span aria-hidden="true">↓</span></a>
+          <details class="fold airport-fold">
+            <summary>${escape(concierge.airport)}</summary>
+            <div id="airport">
+              <div class="airport-routes">
+                <article id="incheon-airport">
+                  <h4>${escape(concierge.incheon)} <span>ICN</span></h4>
+                  <p>${escape(concierge.incheonRoute)}</p>
+                </article>
+                <article id="gimpo-airport">
+                  <h4>${escape(concierge.gimpo)} <span>GMP</span></h4>
+                  <p>${escape(concierge.gimpoRoute)}</p>
+                </article>
+              </div>
+              <p>${escape(concierge.transfer)}</p>
+              <div class="place-links">
+                <a class="place-link" href="#walking-steps">${escape(concierge.walkLink)} <span aria-hidden="true">↑</span></a>
+                <a class="place-link" href="${concierge.railUrl}">${escape(concierge.railLink)} <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)} <span aria-hidden="true">↗</span></a>
+                <a class="place-link" href="#stay-address">${copy.map} <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </details>
         </div>
-      </section>
-      <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
-        <h3 id="airport-title">${escape(concierge.airport)}</h3>
-        <div class="airport-routes">
-          <article id="incheon-airport">
-            <h4>${escape(concierge.incheon)} <span>ICN</span></h4>
-            <p>${escape(concierge.incheonRoute)}</p>
-          </article>
-          <article id="gimpo-airport">
-            <h4>${escape(concierge.gimpo)} <span>GMP</span></h4>
-            <p>${escape(concierge.gimpoRoute)}</p>
-          </article>
+      </details>
+      <details class="fold arrival-topic" name="arrival-topics">
+        ${arrivalSummary('luggage', concierge.luggage, concierge.luggageHint, escape)}
+        <div class="arrival-topic-body" id="luggage">
+          <p>${escape(concierge.luggageNote)}</p>
         </div>
-        <p>${escape(concierge.transfer)}</p>
-        <div class="place-links">
-          <a class="place-link" href="#walking-steps">${escape(concierge.walkLink)} <span aria-hidden="true">↑</span></a>
-          <a class="place-link" href="${concierge.railUrl}">${escape(concierge.railLink)} <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)} <span aria-hidden="true">↗</span></a>
-          <a class="place-link" href="#stay-address">${copy.map} <span aria-hidden="true">↑</span></a>
-        </div>
-      </section>
+      </details>
     </section>
     <section class="section stay" id="stay" aria-labelledby="stay-title">
       <h2 id="stay-title">${copy.during}</h2>
