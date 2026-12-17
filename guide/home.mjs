@@ -7,6 +7,13 @@ const street = '서울시 동대문구 천호대로29가길 38-2';
 const lot = '서울시 동대문구 용두동 39-515';
 const mapUrl = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(street)}`;
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
+const taxiUrls = {
+  ko: 'https://www.kakaomobility.com/service-kakaot/taxi',
+  en: 'https://kride.kakaomobility.com/',
+  'zh-cn': 'https://kride.kakaomobility.com/?lang=zh_CN',
+  ja: 'https://kride.kakaomobility.com/?lang=ja',
+};
 
 export function homePath(key) {
   return `${key}.html`;
@@ -23,10 +30,10 @@ function homeBrand(logo) {
   return `<a class="brand" href="./">${brand}</a>`;
 }
 
-function roomPhoto(photoAlt, sizes) {
+function roomPhoto(photoAlt, sizes, loading = 'fetchpriority="high"') {
   return `<img class="hero-photo" src="assets/home/pause-room-800.webp"
-        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
-        sizes="${sizes}" width="1600" height="1200" alt="${photoAlt}" fetchpriority="high">`;
+        srcset="assets/home/pause-room-800.webp 800w, ${fullRoomPhoto} 1600w"
+        sizes="${sizes}" width="1600" height="1200" alt="${photoAlt}" ${loading}>`;
 }
 
 function pageHeader(title, lang, homeStyle, languageStyle, weatherScript) {
@@ -107,16 +114,20 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   ];
 
   return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle, weatherScript)}
-<body class="guest-page" id="top">
+<body class="guest-page home-page" id="top">
 ${siteHeader(language, { languages, logo })}
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
+      <div class="welcome-photo">${roomPhoto(copy.photoAlt, '100vw')}</div>
       <div class="welcome-heading">
         <p class="location">${copy.heroLabel}</p>
         <h1 id="page-title">${copy.heading}</h1>
         <p class="welcome-intro">${copy.intro}</p>
+        <dl class="stay-times">
+          <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
+          <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
+        </dl>
       </div>
-      ${roomPhoto(copy.photoAlt, '(max-width: 700px) calc(100vw - 2.5rem), 520px')}
       <section class="seoul-weather" aria-label="${copy.weatherTitle}" data-language="${key}">
         <time class="seoul-date" hidden></time>
         <div class="weather-strip">
@@ -133,18 +144,15 @@ ${siteHeader(language, { languages, logo })}
           <a class="weather-source" href="https://wttr.in/Seoul" aria-label="${copy.weatherLink} (wttr.in)" hidden>↗</a>
         </div>
       </section>
-      <section class="winter-card" aria-labelledby="winter-card-title">
-        <p class="winter-season">${winter.season}</p>
-        <h2 id="winter-card-title">${winter.title}</h2>
-        <p class="winter-intro">${winter.intro}</p>
-        <a class="winter-link" href="${nearbyPath(key)}#winter">${winter.link} <span aria-hidden="true">→</span></a>
-      </section>
-      <dl class="stay-times">
-        <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
-        <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
-      </dl>
     </section>
-    <nav class="quick-links" aria-label="${copy.navigation}">
+    <section class="winter-card" aria-labelledby="winter-card-title">
+      <p class="winter-season">${winter.season}</p>
+      <h2 id="winter-card-title">${winter.title}</h2>
+      <p class="winter-intro">${winter.intro}</p>
+      <a class="winter-link" href="${nearbyPath(key)}#winter">${winter.link} <span aria-hidden="true">→</span></a>
+    </section>
+    <nav class="quick-links" aria-labelledby="quick-links-title">
+      <h2 id="quick-links-title">${copy.navigation}</h2>
       <div class="journey-links">
         <a class="journey-card journey-card--arrival" href="#arrival">
           <strong>${copy.before}</strong>
@@ -154,6 +162,14 @@ ${siteHeader(language, { languages, logo })}
           <strong>${copy.during}</strong>
           <span>${copy.duringSummary}</span>
         </a>
+        <a class="journey-card journey-card--service" href="${taxiUrls[key]}">
+          <strong>${copy.taxi}</strong>
+          <span>${copy.taxiService}</span>
+        </a>
+        <a class="journey-card journey-card--service" href="https://www.shuttledelivery.co.kr/${key === 'ko' ? 'ko' : 'en'}/home/main">
+          <strong>${copy.delivery}</strong>
+          <span>${copy.deliveryService}</span>
+        </a>
       </div>
       <div class="quick-pills">
         <a href="#door-locks">${copy.door}</a>
@@ -162,6 +178,13 @@ ${siteHeader(language, { languages, logo })}
         <a href="#checkout">${copy.checkOut}</a>
       </div>
     </nav>
+    <section class="section room-tour" id="tour" aria-labelledby="tour-title">
+      <h2 id="tour-title">${copy.tour}</h2>
+      <a class="room-tour-link" href="${fullRoomPhoto}">
+        ${roomPhoto(copy.photoAlt, '(max-width: 880px) calc(100vw - 2.5rem), 840px', 'loading="lazy"')}
+        <span class="room-tour-caption"><strong>${copy.tourCaption}</strong><span>${copy.viewPhoto} <span aria-hidden="true">↗</span></span></span>
+      </a>
+    </section>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">${copy.arrival}</h2>
       <div class="address-panel">

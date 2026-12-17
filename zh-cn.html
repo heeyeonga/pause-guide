@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=3aba43ac4735">
+  <link rel="stylesheet" href="assets/css/home.css?v=54b432cd6ee6">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
 </head>
-<body class="guest-page" id="top">
+<body class="guest-page home-page" id="top">
   <header class="site-header wrap">
     <a class="brand" href="./"><span class="brand-image"><img src="assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE"></span></a>
     <details class="language-menu">
@@ -40,14 +40,18 @@
   </header>
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
+      <div class="welcome-photo"><img class="hero-photo" src="assets/home/pause-room-800.webp"
+        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
+        sizes="100vw" width="1600" height="1200" alt="阳光洒进 PAUSE 一楼的用餐区" fetchpriority="high"></div>
       <div class="welcome-heading">
         <p class="location">东大门 · 私密住宿</p>
         <h1 id="page-title">PAUSE</h1>
         <p class="welcome-intro">位于东大门中心，阳光洒进独栋住宅的一楼。</p>
+        <dl class="stay-times">
+          <div><dt>入住</dt><dd><time datetime="16:00">下午 4:00</time></dd></div>
+          <div><dt>退房</dt><dd><time datetime="11:00">上午 11:00</time></dd></div>
+        </dl>
       </div>
-      <img class="hero-photo" src="assets/home/pause-room-800.webp"
-        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
-        sizes="(max-width: 700px) calc(100vw - 2.5rem), 520px" width="1600" height="1200" alt="阳光洒进 PAUSE 一楼的用餐区" fetchpriority="high">
       <section class="seoul-weather" aria-label="首尔当前天气" data-language="zh-cn">
         <time class="seoul-date" hidden></time>
         <div class="weather-strip">
@@ -64,26 +68,31 @@
           <a class="weather-source" href="https://wttr.in/Seoul" aria-label="查看首尔天气 (wttr.in)" hidden>↗</a>
         </div>
       </section>
-      <section class="winter-card" aria-labelledby="winter-card-title">
-        <p class="winter-season">2026 冬季 · 圣诞</p>
-        <h2 id="winter-card-title">首尔冬日圣诞</h2>
-        <p class="winter-intro">从东大门设计广场的光影秀到明洞圣诞夜景，精选五处从 PAUSE 出发方便到达的去处。</p>
-        <a class="winter-link" href="nearby-zh-cn.html#winter">查看 5 个去处 <span aria-hidden="true">→</span></a>
-      </section>
-      <dl class="stay-times">
-        <div><dt>入住</dt><dd><time datetime="16:00">下午 4:00</time></dd></div>
-        <div><dt>退房</dt><dd><time datetime="11:00">上午 11:00</time></dd></div>
-      </dl>
     </section>
-    <nav class="quick-links" aria-label="快捷导航">
+    <section class="winter-card" aria-labelledby="winter-card-title">
+      <p class="winter-season">2026 冬季 · 圣诞</p>
+      <h2 id="winter-card-title">首尔冬日圣诞</h2>
+      <p class="winter-intro">从东大门设计广场的光影秀到明洞圣诞夜景，精选五处从 PAUSE 出发方便到达的去处。</p>
+      <a class="winter-link" href="nearby-zh-cn.html#winter">查看 5 个去处 <span aria-hidden="true">→</span></a>
+    </section>
+    <nav class="quick-links" aria-labelledby="quick-links-title">
+      <h2 id="quick-links-title">现在需要什么帮助？</h2>
       <div class="journey-links">
         <a class="journey-card journey-card--arrival" href="#arrival">
           <strong>入住前</strong>
-          <span>住宿地址与开门方法</span>
+          <span>抵达路线与自助入住</span>
         </a>
         <a class="journey-card" href="#stay">
           <strong>入住后</strong>
-          <span>Wi-Fi、设备使用与垃圾投放</span>
+          <span>Wi-Fi、设备使用与退房</span>
+        </a>
+        <a class="journey-card journey-card--service" href="https://kride.kakaomobility.com/?lang=zh_CN">
+          <strong>打车出行</strong>
+          <span>k.ride</span>
+        </a>
+        <a class="journey-card journey-card--service" href="https://www.shuttledelivery.co.kr/en/home/main">
+          <strong>餐饮外卖</strong>
+          <span>Shuttle Delivery</span>
         </a>
       </div>
       <div class="quick-pills">
@@ -93,6 +102,15 @@
         <a href="#checkout">退房</a>
       </div>
     </nav>
+    <section class="section room-tour" id="tour" aria-labelledby="tour-title">
+      <h2 id="tour-title">看看房间</h2>
+      <a class="room-tour-link" href="assets/home/pause-room-1600.webp">
+        <img class="hero-photo" src="assets/home/pause-room-800.webp"
+        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
+        sizes="(max-width: 880px) calc(100vw - 2.5rem), 840px" width="1600" height="1200" alt="阳光洒进 PAUSE 一楼的用餐区" loading="lazy">
+        <span class="room-tour-caption"><strong>PAUSE 一楼用餐区</strong><span>查看大图 <span aria-hidden="true">↗</span></span></span>
+      </a>
+    </section>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">抵达指南</h2>
       <div class="address-panel">

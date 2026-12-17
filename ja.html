@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=3aba43ac4735">
+  <link rel="stylesheet" href="assets/css/home.css?v=54b432cd6ee6">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
 </head>
-<body class="guest-page" id="top">
+<body class="guest-page home-page" id="top">
   <header class="site-header wrap">
     <a class="brand" href="./"><span class="brand-image"><img src="assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE"></span></a>
     <details class="language-menu">
@@ -40,14 +40,18 @@
   </header>
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
+      <div class="welcome-photo"><img class="hero-photo" src="assets/home/pause-room-800.webp"
+        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
+        sizes="100vw" width="1600" height="1200" alt="日差しが差し込む PAUSE 1階のダイニング" fetchpriority="high"></div>
       <div class="welcome-heading">
         <p class="location">東大門・プライベートハウス</p>
         <h1 id="page-title">PAUSE</h1>
         <p class="welcome-intro">東大門の中心にある、陽だまりの一戸建ての1階。</p>
+        <dl class="stay-times">
+          <div><dt>チェックイン</dt><dd><time datetime="16:00">午後4時</time></dd></div>
+          <div><dt>チェックアウト</dt><dd><time datetime="11:00">午前11時</time></dd></div>
+        </dl>
       </div>
-      <img class="hero-photo" src="assets/home/pause-room-800.webp"
-        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
-        sizes="(max-width: 700px) calc(100vw - 2.5rem), 520px" width="1600" height="1200" alt="日差しが差し込む PAUSE 1階のダイニング" fetchpriority="high">
       <section class="seoul-weather" aria-label="ソウルの現在の天気" data-language="ja">
         <time class="seoul-date" hidden></time>
         <div class="weather-strip">
@@ -64,26 +68,31 @@
           <a class="weather-source" href="https://wttr.in/Seoul" aria-label="ソウルの天気を見る (wttr.in)" hidden>↗</a>
         </div>
       </section>
-      <section class="winter-card" aria-labelledby="winter-card-title">
-        <p class="winter-season">2026 冬・クリスマス</p>
-        <h2 id="winter-card-title">ソウルの冬とクリスマス</h2>
-        <p class="winter-intro">東大門DDPの光のショーから明洞のクリスマスイルミネーションまで。PAUSEから足を運びやすい5か所。</p>
-        <a class="winter-link" href="nearby-ja.html#winter">5か所を見る <span aria-hidden="true">→</span></a>
-      </section>
-      <dl class="stay-times">
-        <div><dt>チェックイン</dt><dd><time datetime="16:00">午後4時</time></dd></div>
-        <div><dt>チェックアウト</dt><dd><time datetime="11:00">午前11時</time></dd></div>
-      </dl>
     </section>
-    <nav class="quick-links" aria-label="クイックリンク">
+    <section class="winter-card" aria-labelledby="winter-card-title">
+      <p class="winter-season">2026 冬・クリスマス</p>
+      <h2 id="winter-card-title">ソウルの冬とクリスマス</h2>
+      <p class="winter-intro">東大門DDPの光のショーから明洞のクリスマスイルミネーションまで。PAUSEから足を運びやすい5か所。</p>
+      <a class="winter-link" href="nearby-ja.html#winter">5か所を見る <span aria-hidden="true">→</span></a>
+    </section>
+    <nav class="quick-links" aria-labelledby="quick-links-title">
+      <h2 id="quick-links-title">今、何をお探しですか？</h2>
       <div class="journey-links">
         <a class="journey-card journey-card--arrival" href="#arrival">
           <strong>チェックイン前</strong>
-          <span>住所・玄関ドアの開け方</span>
+          <span>アクセス・セルフチェックイン</span>
         </a>
         <a class="journey-card" href="#stay">
           <strong>チェックイン後</strong>
-          <span>Wi-Fi・設備・ゴミの出し方</span>
+          <span>Wi-Fi・設備・チェックアウト</span>
+        </a>
+        <a class="journey-card journey-card--service" href="https://kride.kakaomobility.com/?lang=ja">
+          <strong>タクシー・移動</strong>
+          <span>k.ride</span>
+        </a>
+        <a class="journey-card journey-card--service" href="https://www.shuttledelivery.co.kr/en/home/main">
+          <strong>フードデリバリー</strong>
+          <span>Shuttle Delivery</span>
         </a>
       </div>
       <div class="quick-pills">
@@ -93,6 +102,15 @@
         <a href="#checkout">チェックアウト</a>
       </div>
     </nav>
+    <section class="section room-tour" id="tour" aria-labelledby="tour-title">
+      <h2 id="tour-title">館内を見る</h2>
+      <a class="room-tour-link" href="assets/home/pause-room-1600.webp">
+        <img class="hero-photo" src="assets/home/pause-room-800.webp"
+        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
+        sizes="(max-width: 880px) calc(100vw - 2.5rem), 840px" width="1600" height="1200" alt="日差しが差し込む PAUSE 1階のダイニング" loading="lazy">
+        <span class="room-tour-caption"><strong>PAUSE 1階のダイニング</strong><span>写真を拡大 <span aria-hidden="true">↗</span></span></span>
+      </a>
+    </section>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">到着時のご案内</h2>
       <div class="address-panel">

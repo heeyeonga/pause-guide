@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=3aba43ac4735">
+  <link rel="stylesheet" href="assets/css/home.css?v=54b432cd6ee6">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
 </head>
-<body class="guest-page" id="top">
+<body class="guest-page home-page" id="top">
   <header class="site-header wrap">
     <a class="brand" href="./"><span class="brand-image"><img src="assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE"></span></a>
     <details class="language-menu">
@@ -40,14 +40,18 @@
   </header>
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
+      <div class="welcome-photo"><img class="hero-photo" src="assets/home/pause-room-800.webp"
+        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
+        sizes="100vw" width="1600" height="1200" alt="The sunlit dining room on the first floor of PAUSE" fetchpriority="high"></div>
       <div class="welcome-heading">
         <p class="location">Dongdaemun · Private House</p>
         <h1 id="page-title">PAUSE</h1>
         <p class="welcome-intro">A sunlit first-floor stay in a detached house in the heart of Dongdaemun.</p>
+        <dl class="stay-times">
+          <div><dt>Check-in</dt><dd><time datetime="16:00">4:00 PM</time></dd></div>
+          <div><dt>Check-out</dt><dd><time datetime="11:00">11:00 AM</time></dd></div>
+        </dl>
       </div>
-      <img class="hero-photo" src="assets/home/pause-room-800.webp"
-        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
-        sizes="(max-width: 700px) calc(100vw - 2.5rem), 520px" width="1600" height="1200" alt="The sunlit dining room on the first floor of PAUSE" fetchpriority="high">
       <section class="seoul-weather" aria-label="Current weather in Seoul" data-language="en">
         <time class="seoul-date" hidden></time>
         <div class="weather-strip">
@@ -64,26 +68,31 @@
           <a class="weather-source" href="https://wttr.in/Seoul" aria-label="See Seoul weather (wttr.in)" hidden>↗</a>
         </div>
       </section>
-      <section class="winter-card" aria-labelledby="winter-card-title">
-        <p class="winter-season">Winter & Christmas 2026</p>
-        <h2 id="winter-card-title">Christmas in Seoul</h2>
-        <p class="winter-intro">Five stops within easy reach of PAUSE, from the light show at Dongdaemun DDP to the Christmas lights in Myeong-dong.</p>
-        <a class="winter-link" href="nearby-en.html#winter">See all 5 places <span aria-hidden="true">→</span></a>
-      </section>
-      <dl class="stay-times">
-        <div><dt>Check-in</dt><dd><time datetime="16:00">4:00 PM</time></dd></div>
-        <div><dt>Check-out</dt><dd><time datetime="11:00">11:00 AM</time></dd></div>
-      </dl>
     </section>
-    <nav class="quick-links" aria-label="Quick links">
+    <section class="winter-card" aria-labelledby="winter-card-title">
+      <p class="winter-season">Winter & Christmas 2026</p>
+      <h2 id="winter-card-title">Christmas in Seoul</h2>
+      <p class="winter-intro">Five stops within easy reach of PAUSE, from the light show at Dongdaemun DDP to the Christmas lights in Myeong-dong.</p>
+      <a class="winter-link" href="nearby-en.html#winter">See all 5 places <span aria-hidden="true">→</span></a>
+    </section>
+    <nav class="quick-links" aria-labelledby="quick-links-title">
+      <h2 id="quick-links-title">What do you need right now?</h2>
       <div class="journey-links">
         <a class="journey-card journey-card--arrival" href="#arrival">
           <strong>Before check-in</strong>
-          <span>Address and how to open both doors</span>
+          <span>Directions and self check-in</span>
         </a>
         <a class="journey-card" href="#stay">
           <strong>After check-in</strong>
-          <span>Wi-Fi, equipment and waste disposal</span>
+          <span>Wi-Fi, equipment and check-out</span>
+        </a>
+        <a class="journey-card journey-card--service" href="https://kride.kakaomobility.com/">
+          <strong>Taxi & transport</strong>
+          <span>k.ride</span>
+        </a>
+        <a class="journey-card journey-card--service" href="https://www.shuttledelivery.co.kr/en/home/main">
+          <strong>Food delivery</strong>
+          <span>Shuttle Delivery</span>
         </a>
       </div>
       <div class="quick-pills">
@@ -93,6 +102,15 @@
         <a href="#checkout">Check-out</a>
       </div>
     </nav>
+    <section class="section room-tour" id="tour" aria-labelledby="tour-title">
+      <h2 id="tour-title">A look inside PAUSE</h2>
+      <a class="room-tour-link" href="assets/home/pause-room-1600.webp">
+        <img class="hero-photo" src="assets/home/pause-room-800.webp"
+        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
+        sizes="(max-width: 880px) calc(100vw - 2.5rem), 840px" width="1600" height="1200" alt="The sunlit dining room on the first floor of PAUSE" loading="lazy">
+        <span class="room-tour-caption"><strong>First-floor dining area</strong><span>View full photo <span aria-hidden="true">↗</span></span></span>
+      </a>
+    </section>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">Arrival</h2>
       <div class="address-panel">
