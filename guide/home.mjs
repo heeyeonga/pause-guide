@@ -348,9 +348,6 @@ ${renderAppPanels(key)}
           <p>${copy.address}</p>
           <p lang="${key === 'ko' ? 'ko' : 'en'}">${escape(summaryAddress)}</p>
         </div>
-        <div class="map-links">
-          <a class="map-link" href="#stay-address">${escape(concierge.addressMapLink)}</a>
-        </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('directions', concierge.directions, `${concierge.naverMap} · ${concierge.googleMaps}`, escape)}
