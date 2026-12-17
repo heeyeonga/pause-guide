@@ -10,8 +10,10 @@ const lot = '서울시 동대문구 용두동 39-515';
 const mapQuery = encodeURIComponent(street);
 const naverMapUrl = `https://map.naver.com/p/search/${mapQuery}`;
 const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-const publicParkingAddress = '서울 동대문구 청계천로 525';
-const publicParkingMapUrl = 'https://map.naver.com/p/entry/place/4417598249';
+const parkingLocations = [
+  { key: 'districtOffice', address: '서울 동대문구 천호대로 145', placeId: '36003346' },
+  { key: 'majangMarket', address: '서울 성동구 살곶이길 18', placeId: '1700591572' },
+];
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
 const shortcutIcons = {
@@ -308,14 +310,24 @@ ${renderWalkingRoute(key, escape)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('transport', concierge.transport, concierge.transportHint, escape)}
         <div class="arrival-topic-body" id="transport">
-          <p><strong>${escape(concierge.parkingRestriction)}</strong> ${escape(concierge.parkingNote)}</p>
-          <article class="parking-card">
+          <div class="parking-notice">
+            <p><strong>${escape(concierge.parkingRestriction)}</strong> ${escape(concierge.parkingNote)}</p>
+            <p>${escape(concierge.reservedParking)}</p>
+          </div>
+${parkingLocations.map(({ key, address, placeId }) => {
+    const { name, hours, fee } = concierge.parkingLots[key];
+    return `          <article class="parking-card">
             <div>
-              <h4>${escape(concierge.publicParking)}</h4>
-              <p lang="ko">${escape(publicParkingAddress)}</p>
+              <h4>${escape(name)}</h4>
+              <p lang="ko">${escape(address)}</p>
             </div>
-            <a class="map-link" href="${publicParkingMapUrl}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
-          </article>
+            <dl class="parking-facts">
+              <div><dt>${escape(concierge.parkingHours)}</dt><dd>${escape(hours)}</dd></div>
+              <div><dt>${escape(concierge.parkingFee)}</dt><dd>${escape(fee)}</dd></div>
+            </dl>
+            <a class="map-link" href="https://map.naver.com/p/entry/place/${placeId}" aria-label="${escape(`${name} · ${concierge.naverMap}`)}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
+          </article>`;
+  }).join('\n')}
           <details class="fold airport-fold">
             <summary>${escape(concierge.airport)}</summary>
             <div id="airport">

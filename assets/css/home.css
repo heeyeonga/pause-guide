@@ -603,13 +603,17 @@ html:has(.guest-page) {
 }
 .arrival-topic-body, #airport { scroll-margin-top: 5.3rem; }
 .arrival-topic .address-panel { border-radius: .32rem; }
-.arrival-topic-body > p > strong { color: var(--ink); }
+.parking-notice {
+  border-inline-start: 2px solid var(--wood);
+  padding-inline-start: .75rem;
+  color: var(--muted);
+}
+.parking-notice p + p { margin-top: .4rem; }
+.parking-notice strong { color: var(--ink); }
 .parking-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .6rem 1rem;
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
   margin-block: .85rem;
   padding: .8rem .9rem;
   border: 1px solid var(--line);
@@ -618,6 +622,9 @@ html:has(.guest-page) {
 }
 .parking-card h4 { margin: 0 0 .18rem; font-size: 1rem; }
 .parking-card p { color: var(--muted); font-size: .9rem; }
+.parking-facts { display: grid; gap: .2rem; font-size: .9rem; }
+.parking-facts > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem; }
+.parking-facts dt { color: var(--wood); font-weight: 630; }
 
 .fold { border-top: 1px solid var(--line); }
 .fold summary {
