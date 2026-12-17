@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=5febd1dc2062">
+  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -366,57 +365,77 @@
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
           <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
-          <span class="arrival-topic-label"><strong>교통·주차</strong><span>인천·김포공항 · 공영주차장</span></span>
+          <span class="arrival-topic-label"><strong>교통·주차</strong><span>지하철 · 공항 교통편 · 공영주차장</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <div class="parking-notice">
-            <p><strong>숙소 내 주차는 불가합니다.</strong> 차량으로 오시는 경우 아래 주차장을 이용해 주세요.</p>
-            <p>숙소 바로 앞은 거주자 전용 지정 주차구역이고, 옆 고가도로 앞은 거주자우선주차구역입니다. 두 곳 모두 주차하지 마세요. 무단 주차 차량은 견인될 수 있습니다.</p>
-          </div>
-          <article class="parking-card">
-            <div>
-              <h4>동대문구청 주차장</h4>
-              <p lang="ko">서울 동대문구 천호대로 145</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>운영시간</dt><dd>평일 09:00–18:00</dd></div>
-              <div><dt>요금</dt><dd>최초 30분 무료 · 30분 초과~1시간 1,000원 · 이후 10분당 500원</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="동대문구청 주차장 · 네이버 지도">네이버 지도 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="parking-card">
-            <div>
-              <h4>마장축산물시장 공영주차장</h4>
-              <p lang="ko">서울 성동구 살곶이길 18</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>운영시간</dt><dd>매일 24시간</dd></div>
-              <div><dt>요금</dt><dd>5분당 250원</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="마장축산물시장 공영주차장 · 네이버 지도">네이버 지도 <span aria-hidden="true">↗</span></a>
-          </article>
-          <details class="fold airport-fold">
-            <summary>공항 교통편</summary>
-            <div id="airport">
-              <div class="airport-routes">
-                <article id="incheon-airport">
-                  <h4>인천공항 <span>ICN</span></h4>
-                  <p>1·2터미널에서 서울역행 공항철도를 타세요. 일반열차와 직통열차 모두 서울역에 도착해요.</p>
-                </article>
-                <article id="gimpo-airport">
-                  <h4>김포공항 <span>GMP</span></h4>
-                  <p>김포공항역에서 서울역행 공항철도 일반열차를 타세요.</p>
-                </article>
-              </div>
-              <p>서울역에서 지하철 1호선 청량리 방면 열차를 타세요. 신설동역에서 2호선 성수지선으로 갈아타고 다음 역인 용두역에서 내려 1번 출구로 나오세요.</p>
+          <nav class="transport-jumps" aria-label="교통·주차">
+            <a href="#travel">
+              <strong>교통편</strong>
+              <span>용두역 · 인천·김포공항</span>
+            </a>
+            <a href="#parking">
+              <strong>주차 안내</strong>
+              <span>숙소 내 주차 불가 · 인근 주차장</span>
+            </a>
+          </nav>
+          <div class="transport-columns">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
+              <h3 id="travel-title">교통편</h3>
+              <h4>용두역 1번 출구</h4>
+              <p>2호선 용두역 1번 출구에서 파우제까지 걸어서 약 8분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">용두역에서 걷는 길 <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내 <span aria-hidden="true">↗</span></a>
-                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도 <span aria-hidden="true">↗</span></a>
                 <a class="place-link" href="#stay-address">지도에서 보기 <span aria-hidden="true">↑</span></a>
               </div>
-            </div>
-          </details>
+              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+                <h4 id="airport-title">공항 교통편</h4>
+                <div class="airport-routes">
+                  <article id="incheon-airport">
+                    <h5>인천공항 <span>ICN</span></h5>
+                    <p>1·2터미널에서 서울역행 공항철도를 타세요. 일반열차와 직통열차 모두 서울역에 도착해요.</p>
+                  </article>
+                  <article id="gimpo-airport">
+                    <h5>김포공항 <span>GMP</span></h5>
+                    <p>김포공항역에서 서울역행 공항철도 일반열차를 타세요.</p>
+                  </article>
+                </div>
+                <p>서울역에서 지하철 1호선 청량리 방면 열차를 타세요. 신설동역에서 2호선 성수지선으로 갈아타고 다음 역인 용두역에서 내려 1번 출구로 나오세요.</p>
+                <div class="place-links">
+                  <a class="place-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내 <span aria-hidden="true">↗</span></a>
+                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도 <span aria-hidden="true">↗</span></a>
+                </div>
+              </section>
+            </section>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
+              <h3 id="parking-title">주차 안내</h3>
+              <div class="parking-notice">
+                <p><strong>숙소 내 주차는 불가합니다.</strong> 차량으로 오시는 경우 아래 주차장을 이용해 주세요.</p>
+                <p>숙소 바로 앞은 거주자 전용 지정 주차구역이고, 옆 고가도로 앞은 거주자우선주차구역입니다. 두 곳 모두 주차하지 마세요. 무단 주차 차량은 견인될 수 있습니다.</p>
+              </div>
+              <article class="parking-card">
+                <div>
+                  <h4>동대문구청 주차장</h4>
+                  <p lang="ko">서울 동대문구 천호대로 145</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>운영시간</dt><dd>평일 09:00–18:00</dd></div>
+                  <div><dt>요금</dt><dd>최초 30분 무료 · 30분 초과~1시간 1,000원 · 이후 10분당 500원</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="동대문구청 주차장 · 네이버 지도">네이버 지도 <span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="parking-card">
+                <div>
+                  <h4>마장축산물시장 공영주차장</h4>
+                  <p lang="ko">서울 성동구 살곶이길 18</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>운영시간</dt><dd>매일 24시간</dd></div>
+                  <div><dt>요금</dt><dd>5분당 250원</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="마장축산물시장 공영주차장 · 네이버 지도">네이버 지도 <span aria-hidden="true">↗</span></a>
+              </article>
+            </section>
+          </div>
         </div>
       </details>
       <details class="fold arrival-topic" name="arrival-topics">

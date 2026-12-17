@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=5febd1dc2062">
+  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -366,57 +365,77 @@
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
           <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
-          <span class="arrival-topic-label"><strong>Transport &amp; parking</strong><span>Incheon and Gimpo airports · Public parking</span></span>
+          <span class="arrival-topic-label"><strong>Transport &amp; parking</strong><span>Subway · Airport transport · Public parking</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <div class="parking-notice">
-            <p><strong>On-site parking is unavailable.</strong> If you are driving, please use one of the car parks below.</p>
-            <p>The spaces directly in front of PAUSE are assigned to residents. The road next to the overpass has resident-priority parking. Please avoid parking in either area. Unauthorized vehicles may be towed.</p>
-          </div>
-          <article class="parking-card">
-            <div>
-              <h4>Dongdaemun-gu Office Parking</h4>
-              <p lang="ko">서울 동대문구 천호대로 145</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>Hours</dt><dd>Weekdays 09:00–18:00</dd></div>
-              <div><dt>Rates</dt><dd>First 30 min free · ₩1,000 for 31–60 min · then ₩500 per 10 min</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="Dongdaemun-gu Office Parking · NAVER Map">NAVER Map <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="parking-card">
-            <div>
-              <h4>Majang Livestock Market Public Parking</h4>
-              <p lang="ko">서울 성동구 살곶이길 18</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>Hours</dt><dd>24 hours daily</dd></div>
-              <div><dt>Rates</dt><dd>₩250 per 5 min</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="Majang Livestock Market Public Parking · NAVER Map">NAVER Map <span aria-hidden="true">↗</span></a>
-          </article>
-          <details class="fold airport-fold">
-            <summary>Airport transport</summary>
-            <div id="airport">
-              <div class="airport-routes">
-                <article id="incheon-airport">
-                  <h4>Incheon Airport <span>ICN</span></h4>
-                  <p>From Terminal 1 or 2, take an AREX train toward Seoul Station. Both the All-stop and Express trains reach Seoul Station.</p>
-                </article>
-                <article id="gimpo-airport">
-                  <h4>Gimpo Airport <span>GMP</span></h4>
-                  <p>At Gimpo Airport Station, take the AREX All-stop train toward Seoul Station.</p>
-                </article>
-              </div>
-              <p>At Seoul Station, take Subway Line 1 toward Cheongnyangni. Change at Sinseol-dong to the Line 2 Seongsu branch. Get off at the next stop, Yongdu, and use Exit 1.</p>
+          <nav class="transport-jumps" aria-label="Transport &amp; parking">
+            <a href="#travel">
+              <strong>Transport</strong>
+              <span>Yongdu Station · Airport routes</span>
+            </a>
+            <a href="#parking">
+              <strong>Parking</strong>
+              <span>Off-site parking options</span>
+            </a>
+          </nav>
+          <div class="transport-columns">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
+              <h3 id="travel-title">Transport</h3>
+              <h4>Yongdu Station, Exit 1</h4>
+              <p>PAUSE is about an 8-minute walk from Exit 1 of Yongdu Station on Subway Line 2. If you take a taxi, show the driver the Korean address.</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">Walking directions from Yongdu Station <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="https://english.visitseoul.net/airport-to-seoul">Airport Railroad guide <span aria-hidden="true">↗</span></a>
-                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">Seoul subway map <span aria-hidden="true">↗</span></a>
                 <a class="place-link" href="#stay-address">Open in Maps <span aria-hidden="true">↑</span></a>
               </div>
-            </div>
-          </details>
+              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+                <h4 id="airport-title">Airport transport</h4>
+                <div class="airport-routes">
+                  <article id="incheon-airport">
+                    <h5>Incheon Airport <span>ICN</span></h5>
+                    <p>From Terminal 1 or 2, take an AREX train toward Seoul Station. Both the All-stop and Express trains reach Seoul Station.</p>
+                  </article>
+                  <article id="gimpo-airport">
+                    <h5>Gimpo Airport <span>GMP</span></h5>
+                    <p>At Gimpo Airport Station, take the AREX All-stop train toward Seoul Station.</p>
+                  </article>
+                </div>
+                <p>At Seoul Station, take Subway Line 1 toward Cheongnyangni. Change at Sinseol-dong to the Line 2 Seongsu branch. Get off at the next stop, Yongdu, and use Exit 1.</p>
+                <div class="place-links">
+                  <a class="place-link" href="https://english.visitseoul.net/airport-to-seoul">Airport Railroad guide <span aria-hidden="true">↗</span></a>
+                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">Seoul subway map <span aria-hidden="true">↗</span></a>
+                </div>
+              </section>
+            </section>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
+              <h3 id="parking-title">Parking</h3>
+              <div class="parking-notice">
+                <p><strong>On-site parking is unavailable.</strong> If you are driving, please use one of the car parks below.</p>
+                <p>The spaces directly in front of PAUSE are assigned to residents. The road next to the overpass has resident-priority parking. Please avoid parking in either area. Unauthorized vehicles may be towed.</p>
+              </div>
+              <article class="parking-card">
+                <div>
+                  <h4>Dongdaemun-gu Office Parking</h4>
+                  <p lang="ko">서울 동대문구 천호대로 145</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>Hours</dt><dd>Weekdays 09:00–18:00</dd></div>
+                  <div><dt>Rates</dt><dd>First 30 min free · ₩1,000 for 31–60 min · then ₩500 per 10 min</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="Dongdaemun-gu Office Parking · NAVER Map">NAVER Map <span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="parking-card">
+                <div>
+                  <h4>Majang Livestock Market Public Parking</h4>
+                  <p lang="ko">서울 성동구 살곶이길 18</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>Hours</dt><dd>24 hours daily</dd></div>
+                  <div><dt>Rates</dt><dd>₩250 per 5 min</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="Majang Livestock Market Public Parking · NAVER Map">NAVER Map <span aria-hidden="true">↗</span></a>
+              </article>
+            </section>
+          </div>
         </div>
       </details>
       <details class="fold arrival-topic" name="arrival-topics">

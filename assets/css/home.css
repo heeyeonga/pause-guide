@@ -16,8 +16,8 @@
   --line: #d8cec0;
   --tint: #eee6d9;
   --heading-font: "Maru Buri", AppleMyungjo, Batang, Georgia, serif;
-  font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  line-height: 1.65;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "PingFang SC", "Noto Sans SC", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
   background: var(--paper);
   color: var(--ink);
 }
@@ -38,7 +38,8 @@ a { color: inherit; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
 img { display: block; max-width: 100%; }
 p, h1, h2, h3, dl, dd { margin: 0; }
-h1, h2 { font-family: var(--heading-font); font-weight: 400; line-height: 1.25; }
+h1, .winter-card h2 { font-family: var(--heading-font); font-weight: 400; line-height: 1.25; }
+h2 { font-weight: 680; line-height: 1.35; }
 h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
 .wrap { width: min(100% - 3.5rem, 52.5rem); margin-inline: auto; }
 
@@ -494,17 +495,17 @@ html:has(.guest-page) {
   max-width: none;
   height: auto;
 }
-.arrival-topic-body > p, #airport > p, .airport-routes p { color: var(--muted); }
-.airport-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-block: .55rem .9rem; }
+.arrival-topic-body > p, .transport-panel p { color: var(--muted); }
+.airport-guide { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .6rem; }
+.airport-routes { display: grid; gap: .55rem; margin-block: .5rem .8rem; }
 .airport-routes article {
-  padding: .8rem;
+  padding: .65rem .75rem;
   border: 1px solid var(--line);
   border-radius: .4rem;
-  background: var(--surface);
-  scroll-margin-top: 1.15rem;
+  background: var(--paper);
 }
-.airport-routes h4, .door-copy h4 { margin: 0 0 .32rem; font-size: 1rem; }
-.airport-routes h4 span { color: var(--wood); font-size: .78rem; }
+.airport-routes h5, .door-copy h4 { margin: 0 0 .32rem; font-size: 1rem; }
+.airport-routes h5 span { color: var(--wood); font-size: .78rem; }
 
 .section { margin-top: clamp(2.9rem, 7vw, 5rem); }
 .section, .stay-part, .door-grid, .quick-links, .address-panel { scroll-margin-top: 1.15rem; }
@@ -601,8 +602,42 @@ html:has(.guest-page) {
   padding: .85rem clamp(.95rem, 3.4vw, 1.35rem) 1rem;
   border-top: 1px solid var(--line);
 }
-.arrival-topic-body, #airport { scroll-margin-top: 5.3rem; }
+.arrival-topic-body { scroll-margin-top: 5.3rem; }
 .arrival-topic .address-panel { border-radius: .32rem; }
+.transport-jumps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-bottom: .85rem;
+}
+.transport-jumps a {
+  display: grid;
+  align-content: center;
+  gap: .12rem;
+  min-height: 3.8rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--tint);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.transport-jumps a:hover { border-color: #b49c86; }
+.transport-jumps span { color: var(--muted); font-size: .79rem; }
+.transport-columns {
+  display: grid;
+  gap: .75rem;
+  align-items: start;
+}
+.transport-panel {
+  min-width: 0;
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+}
+.transport-panel, .airport-guide, .airport-routes article { scroll-margin-top: 1.15rem; }
+.transport-panel h3 { margin-bottom: .65rem; }
+.transport-panel h4 { margin: 0 0 .25rem; font-size: .98rem; }
 .parking-notice {
   border-inline-start: 2px solid var(--wood);
   padding-inline-start: .75rem;
@@ -614,7 +649,7 @@ html:has(.guest-page) {
   display: grid;
   justify-items: start;
   gap: .65rem;
-  margin-block: .85rem;
+  margin-top: .75rem;
   padding: .8rem .9rem;
   border: 1px solid var(--line);
   border-radius: .55rem;
@@ -727,6 +762,9 @@ html:has(.guest-page) {
   text-underline-offset: .27em;
 }
 
+@media (min-width: 800px) {
+  .transport-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 2.5rem); }
   .site-header { min-height: 4.45rem; }
@@ -736,7 +774,7 @@ html:has(.guest-page) {
   .welcome h1 { font-size: clamp(2.5rem, 10vw, 3.8rem); }
   .welcome-photo .hero-photo { object-position: 62% 56%; }
   .room-tour-link .hero-photo { aspect-ratio: 1.65; }
-  .door-grid, .manual-links, .airport-routes { grid-template-columns: minmax(0, 1fr); }
+  .door-grid, .manual-links { grid-template-columns: minmax(0, 1fr); }
   .site-tabs a { font-size: .84rem; }
 }
 @media (max-width: 480px) {

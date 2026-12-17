@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=5febd1dc2062">
+  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -366,57 +365,77 @@
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
           <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
-          <span class="arrival-topic-label"><strong>交通・駐車場</strong><span>仁川・金浦空港と公共駐車場</span></span>
+          <span class="arrival-topic-label"><strong>交通・駐車場</strong><span>地下鉄・空港からの交通・公共駐車場</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <div class="parking-notice">
-            <p><strong>宿泊施設の敷地内には駐車できません。</strong> お車でお越しの際は、下記の駐車場をご利用ください。</p>
-            <p>宿泊施設の正面は住民専用の指定駐車区画で、隣の高架橋手前は住民優先の駐車区画です。どちらにも駐車しないでください。無断駐車はレッカー移動される場合があります。</p>
-          </div>
-          <article class="parking-card">
-            <div>
-              <h4>東大門区庁 駐車場</h4>
-              <p lang="ko">서울 동대문구 천호대로 145</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>営業時間</dt><dd>平日 09:00–18:00</dd></div>
-              <div><dt>駐車料金</dt><dd>最初の30分無料 · 30分超〜1時間は1,000ウォン · 以降10分ごとに500ウォン</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="東大門区庁 駐車場 · NAVERマップ">NAVERマップ <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="parking-card">
-            <div>
-              <h4>馬場畜産物市場 公共駐車場</h4>
-              <p lang="ko">서울 성동구 살곶이길 18</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>営業時間</dt><dd>毎日24時間</dd></div>
-              <div><dt>駐車料金</dt><dd>5分ごとに250ウォン</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="馬場畜産物市場 公共駐車場 · NAVERマップ">NAVERマップ <span aria-hidden="true">↗</span></a>
-          </article>
-          <details class="fold airport-fold">
-            <summary>空港からの交通</summary>
-            <div id="airport">
-              <div class="airport-routes">
-                <article id="incheon-airport">
-                  <h4>仁川空港 <span>ICN</span></h4>
-                  <p>第1・第2ターミナルからソウル駅行きの空港鉄道（AREX）に乗車します。一般列車・直通列車ともにソウル駅に到着します。</p>
-                </article>
-                <article id="gimpo-airport">
-                  <h4>金浦空港 <span>GMP</span></h4>
-                  <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
-                </article>
-              </div>
-              <p>ソウル駅で地下鉄1号線の清涼里方面に乗り、新設洞駅で2号線の聖水支線に乗り換えます。次の龍頭駅で降り、1番出口をご利用ください。</p>
+          <nav class="transport-jumps" aria-label="交通・駐車場">
+            <a href="#travel">
+              <strong>交通案内</strong>
+              <span>龍頭駅・仁川と金浦空港</span>
+            </a>
+            <a href="#parking">
+              <strong>駐車場案内</strong>
+              <span>敷地内駐車不可・近隣の駐車場</span>
+            </a>
+          </nav>
+          <div class="transport-columns">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
+              <h3 id="travel-title">交通案内</h3>
+              <h4>龍頭駅1番出口</h4>
+              <p>地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約8分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">龍頭駅からの徒歩ルート <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内 <span aria-hidden="true">↗</span></a>
-                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図 <span aria-hidden="true">↗</span></a>
                 <a class="place-link" href="#stay-address">地図で見る <span aria-hidden="true">↑</span></a>
               </div>
-            </div>
-          </details>
+              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+                <h4 id="airport-title">空港からの交通</h4>
+                <div class="airport-routes">
+                  <article id="incheon-airport">
+                    <h5>仁川空港 <span>ICN</span></h5>
+                    <p>第1・第2ターミナルからソウル駅行きの空港鉄道（AREX）に乗車します。一般列車・直通列車ともにソウル駅に到着します。</p>
+                  </article>
+                  <article id="gimpo-airport">
+                    <h5>金浦空港 <span>GMP</span></h5>
+                    <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
+                  </article>
+                </div>
+                <p>ソウル駅で地下鉄1号線の清涼里方面に乗り、新設洞駅で2号線の聖水支線に乗り換えます。次の龍頭駅で降り、1番出口をご利用ください。</p>
+                <div class="place-links">
+                  <a class="place-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内 <span aria-hidden="true">↗</span></a>
+                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図 <span aria-hidden="true">↗</span></a>
+                </div>
+              </section>
+            </section>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
+              <h3 id="parking-title">駐車場案内</h3>
+              <div class="parking-notice">
+                <p><strong>宿泊施設の敷地内には駐車できません。</strong> お車でお越しの際は、下記の駐車場をご利用ください。</p>
+                <p>宿泊施設の正面は住民専用の指定駐車区画で、隣の高架橋手前は住民優先の駐車区画です。どちらにも駐車しないでください。無断駐車はレッカー移動される場合があります。</p>
+              </div>
+              <article class="parking-card">
+                <div>
+                  <h4>東大門区庁 駐車場</h4>
+                  <p lang="ko">서울 동대문구 천호대로 145</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>営業時間</dt><dd>平日 09:00–18:00</dd></div>
+                  <div><dt>駐車料金</dt><dd>最初の30分無料 · 30分超〜1時間は1,000ウォン · 以降10分ごとに500ウォン</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="東大門区庁 駐車場 · NAVERマップ">NAVERマップ <span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="parking-card">
+                <div>
+                  <h4>馬場畜産物市場 公共駐車場</h4>
+                  <p lang="ko">서울 성동구 살곶이길 18</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>営業時間</dt><dd>毎日24時間</dd></div>
+                  <div><dt>駐車料金</dt><dd>5分ごとに250ウォン</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="馬場畜産物市場 公共駐車場 · NAVERマップ">NAVERマップ <span aria-hidden="true">↗</span></a>
+              </article>
+            </section>
+          </div>
         </div>
       </details>
       <details class="fold arrival-topic" name="arrival-topics">

@@ -14,7 +14,6 @@ const parkingLocations = [
   { key: 'districtOffice', address: '서울 동대문구 천호대로 145', placeId: '36003346' },
   { key: 'majangMarket', address: '서울 성동구 살곶이길 18', placeId: '1700591572' },
 ];
-const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
 const shortcutIcons = {
   checkin: 'M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4',
@@ -103,7 +102,6 @@ function pageHeader(title, lang, homeStyle, languageStyle, scripts = []) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>${title}</title>
-  <link rel="stylesheet" href="${pretendard}" crossorigin>
   <link rel="stylesheet" href="assets/css/home.css?v=${homeStyle}">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=${languageStyle}">${scripts.map(([file, version]) => `\n  <script type="module" src="assets/js/${file}.js?v=${version}"></script>`).join('')}
 </head>`;
@@ -310,46 +308,66 @@ ${renderWalkingRoute(key, escape)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('transport', concierge.transport, concierge.transportHint, escape)}
         <div class="arrival-topic-body" id="transport">
-          <div class="parking-notice">
-            <p><strong>${escape(concierge.parkingRestriction)}</strong> ${escape(concierge.parkingNote)}</p>
-            <p>${escape(concierge.reservedParking)}</p>
-          </div>
-${parkingLocations.map(({ key, address, placeId }) => {
-    const { name, hours, fee } = concierge.parkingLots[key];
-    return `          <article class="parking-card">
-            <div>
-              <h4>${escape(name)}</h4>
-              <p lang="ko">${escape(address)}</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>${escape(concierge.parkingHours)}</dt><dd>${escape(hours)}</dd></div>
-              <div><dt>${escape(concierge.parkingFee)}</dt><dd>${escape(fee)}</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/${placeId}" aria-label="${escape(`${name} · ${concierge.naverMap}`)}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
-          </article>`;
-  }).join('\n')}
-          <details class="fold airport-fold">
-            <summary>${escape(concierge.airport)}</summary>
-            <div id="airport">
-              <div class="airport-routes">
-                <article id="incheon-airport">
-                  <h4>${escape(concierge.incheon)} <span>ICN</span></h4>
-                  <p>${escape(concierge.incheonRoute)}</p>
-                </article>
-                <article id="gimpo-airport">
-                  <h4>${escape(concierge.gimpo)} <span>GMP</span></h4>
-                  <p>${escape(concierge.gimpoRoute)}</p>
-                </article>
-              </div>
-              <p>${escape(concierge.transfer)}</p>
+          <nav class="transport-jumps" aria-label="${escape(concierge.transport)}">
+            <a href="#travel">
+              <strong>${escape(concierge.travelHeading)}</strong>
+              <span>${escape(concierge.travelHint)}</span>
+            </a>
+            <a href="#parking">
+              <strong>${escape(concierge.parkingHeading)}</strong>
+              <span>${escape(concierge.parkingHint)}</span>
+            </a>
+          </nav>
+          <div class="transport-columns">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
+              <h3 id="travel-title">${escape(concierge.travelHeading)}</h3>
+              <h4>${escape(concierge.directionsHint)}</h4>
+              <p>${escape(concierge.directionsNote)}</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">${escape(concierge.walkLink)} <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="${concierge.railUrl}">${escape(concierge.railLink)} <span aria-hidden="true">↗</span></a>
-                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)} <span aria-hidden="true">↗</span></a>
                 <a class="place-link" href="#stay-address">${copy.map} <span aria-hidden="true">↑</span></a>
               </div>
-            </div>
-          </details>
+              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+                <h4 id="airport-title">${escape(concierge.airport)}</h4>
+                <div class="airport-routes">
+                  <article id="incheon-airport">
+                    <h5>${escape(concierge.incheon)} <span>ICN</span></h5>
+                    <p>${escape(concierge.incheonRoute)}</p>
+                  </article>
+                  <article id="gimpo-airport">
+                    <h5>${escape(concierge.gimpo)} <span>GMP</span></h5>
+                    <p>${escape(concierge.gimpoRoute)}</p>
+                  </article>
+                </div>
+                <p>${escape(concierge.transfer)}</p>
+                <div class="place-links">
+                  <a class="place-link" href="${concierge.railUrl}">${escape(concierge.railLink)} <span aria-hidden="true">↗</span></a>
+                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)} <span aria-hidden="true">↗</span></a>
+                </div>
+              </section>
+            </section>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
+              <h3 id="parking-title">${escape(concierge.parkingHeading)}</h3>
+              <div class="parking-notice">
+                <p><strong>${escape(concierge.parkingRestriction)}</strong> ${escape(concierge.parkingNote)}</p>
+                <p>${escape(concierge.reservedParking)}</p>
+              </div>
+${parkingLocations.map(({ key, address, placeId }) => {
+    const { name, hours, fee } = concierge.parkingLots[key];
+    return `              <article class="parking-card">
+                <div>
+                  <h4>${escape(name)}</h4>
+                  <p lang="ko">${escape(address)}</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>${escape(concierge.parkingHours)}</dt><dd>${escape(hours)}</dd></div>
+                  <div><dt>${escape(concierge.parkingFee)}</dt><dd>${escape(fee)}</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/${placeId}" aria-label="${escape(`${name} · ${concierge.naverMap}`)}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
+              </article>`;
+  }).join('\n')}
+            </section>
+          </div>
         </div>
       </details>
       <details class="fold arrival-topic" name="arrival-topics">

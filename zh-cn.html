@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=5febd1dc2062">
+  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -366,57 +365,77 @@
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
           <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
-          <span class="arrival-topic-label"><strong>交通与停车</strong><span>仁川与金浦机场 · 公共停车场</span></span>
+          <span class="arrival-topic-label"><strong>交通与停车</strong><span>地铁 · 机场交通 · 公共停车场</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <div class="parking-notice">
-            <p><strong>住宿内无法停车。</strong> 自驾前来的客人请使用下方的停车场。</p>
-            <p>住宿正门前是分配给居民的专用车位，旁边高架桥前的道路是居民优先停车区。请勿在这两处停车，违规车辆可能被拖走。</p>
-          </div>
-          <article class="parking-card">
-            <div>
-              <h4>东大门区厅停车场</h4>
-              <p lang="ko">서울 동대문구 천호대로 145</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>开放时间</dt><dd>工作日 09:00–18:00</dd></div>
-              <div><dt>停车费</dt><dd>前 30 分钟免费 · 超过 30 分钟至 1 小时 1,000 韩元 · 之后每 10 分钟 500 韩元</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="东大门区厅停车场 · NAVER 地图">NAVER 地图 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="parking-card">
-            <div>
-              <h4>马场畜产品市场公共停车场</h4>
-              <p lang="ko">서울 성동구 살곶이길 18</p>
-            </div>
-            <dl class="parking-facts">
-              <div><dt>开放时间</dt><dd>每天 24 小时</dd></div>
-              <div><dt>停车费</dt><dd>每 5 分钟 250 韩元</dd></div>
-            </dl>
-            <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="马场畜产品市场公共停车场 · NAVER 地图">NAVER 地图 <span aria-hidden="true">↗</span></a>
-          </article>
-          <details class="fold airport-fold">
-            <summary>机场交通</summary>
-            <div id="airport">
-              <div class="airport-routes">
-                <article id="incheon-airport">
-                  <h4>仁川机场 <span>ICN</span></h4>
-                  <p>从 1 号或 2 号航站楼乘坐开往首尔站的机场铁路（AREX）。普通列车和直达列车都可到达首尔站。</p>
-                </article>
-                <article id="gimpo-airport">
-                  <h4>金浦机场 <span>GMP</span></h4>
-                  <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
-                </article>
-              </div>
-              <p>在首尔站乘坐往清凉里方向的地铁 1 号线，在新设洞站换乘 2 号线圣水支线。下一站是龙头站，请从 1 号出口出站。</p>
+          <nav class="transport-jumps" aria-label="交通与停车">
+            <a href="#travel">
+              <strong>交通路线</strong>
+              <span>龙头站 · 仁川与金浦机场</span>
+            </a>
+            <a href="#parking">
+              <strong>停车指南</strong>
+              <span>住宿内无法停车 · 附近停车场</span>
+            </a>
+          </nav>
+          <div class="transport-columns">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
+              <h3 id="travel-title">交通路线</h3>
+              <h4>龙头站 1 号出口</h4>
+              <p>从地铁 2 号线龙头站 1 号出口步行约 8 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">从龙头站步行前往 <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南 <span aria-hidden="true">↗</span></a>
-                <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图 <span aria-hidden="true">↗</span></a>
                 <a class="place-link" href="#stay-address">在地图中查看 <span aria-hidden="true">↑</span></a>
               </div>
-            </div>
-          </details>
+              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+                <h4 id="airport-title">机场交通</h4>
+                <div class="airport-routes">
+                  <article id="incheon-airport">
+                    <h5>仁川机场 <span>ICN</span></h5>
+                    <p>从 1 号或 2 号航站楼乘坐开往首尔站的机场铁路（AREX）。普通列车和直达列车都可到达首尔站。</p>
+                  </article>
+                  <article id="gimpo-airport">
+                    <h5>金浦机场 <span>GMP</span></h5>
+                    <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
+                  </article>
+                </div>
+                <p>在首尔站乘坐往清凉里方向的地铁 1 号线，在新设洞站换乘 2 号线圣水支线。下一站是龙头站，请从 1 号出口出站。</p>
+                <div class="place-links">
+                  <a class="place-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南 <span aria-hidden="true">↗</span></a>
+                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图 <span aria-hidden="true">↗</span></a>
+                </div>
+              </section>
+            </section>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
+              <h3 id="parking-title">停车指南</h3>
+              <div class="parking-notice">
+                <p><strong>住宿内无法停车。</strong> 自驾前来的客人请使用下方的停车场。</p>
+                <p>住宿正门前是分配给居民的专用车位，旁边高架桥前的道路是居民优先停车区。请勿在这两处停车，违规车辆可能被拖走。</p>
+              </div>
+              <article class="parking-card">
+                <div>
+                  <h4>东大门区厅停车场</h4>
+                  <p lang="ko">서울 동대문구 천호대로 145</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>开放时间</dt><dd>工作日 09:00–18:00</dd></div>
+                  <div><dt>停车费</dt><dd>前 30 分钟免费 · 超过 30 分钟至 1 小时 1,000 韩元 · 之后每 10 分钟 500 韩元</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/36003346" aria-label="东大门区厅停车场 · NAVER 地图">NAVER 地图 <span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="parking-card">
+                <div>
+                  <h4>马场畜产品市场公共停车场</h4>
+                  <p lang="ko">서울 성동구 살곶이길 18</p>
+                </div>
+                <dl class="parking-facts">
+                  <div><dt>开放时间</dt><dd>每天 24 小时</dd></div>
+                  <div><dt>停车费</dt><dd>每 5 分钟 250 韩元</dd></div>
+                </dl>
+                <a class="map-link" href="https://map.naver.com/p/entry/place/1700591572" aria-label="马场畜产品市场公共停车场 · NAVER 地图">NAVER 地图 <span aria-hidden="true">↗</span></a>
+              </article>
+            </section>
+          </div>
         </div>
       </details>
       <details class="fold arrival-topic" name="arrival-topics">
