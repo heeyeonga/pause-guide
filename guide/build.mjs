@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appliances, languages } from './catalog.mjs';
+import { homePath, renderHome, renderLanguagePicker } from './home.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
@@ -162,4 +163,9 @@ ${imageViewer(title, language, image)}${nextLink}
     }));
   }
 }
-console.log(`${check ? 'Checked' : 'Generated'} ${appliances.length + guides.length} pages${preview ? ' (preview)' : ''}.`);
+await output('index.html', renderLanguagePicker({ languages, logo }));
+for (const language of languages) {
+  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape }));
+}
+
+console.log(`${check ? 'Checked' : 'Generated'} ${appliances.length + guides.length + languages.length + 1} pages${preview ? ' (preview)' : ''}.`);
