@@ -1,7 +1,13 @@
 const arrivalGuide = document.getElementById('before-stay');
 
 function revealArrivalSection() {
-  const target = document.getElementById(location.hash.slice(1));
+  const id = location.hash.slice(1);
+  if (id === arrivalGuide.id) {
+    for (const panel of arrivalGuide.querySelectorAll('details[open]')) panel.open = false;
+    return;
+  }
+
+  const target = document.getElementById(id);
   if (!target || !arrivalGuide.contains(target)) return;
 
   const panels = [];
