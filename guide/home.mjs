@@ -83,6 +83,40 @@ ${lockerRates.map(({ dimensions, fees }, index) => `                <tr>
           </div>`;
 }
 
+function renderAirportRoute(route, concierge, key, escape) {
+  const stops = [
+    {
+      color: 'arex',
+      station: route.start,
+      signage: route.signage,
+      line: concierge.airportRail,
+      direction: concierge.airportDirection,
+      instruction: route.ride,
+    },
+    { color: 'line-1', signage: '서울역', ...concierge.seoulTransfer },
+    { color: 'line-2', signage: '신설동역', ...concierge.sinseolTransfer },
+  ];
+  const stationSign = (name) => key === 'ko' ? '' : ` <span class="airport-station-sign" lang="ko">${escape(name)}</span>`;
+  return `                  <article id="${route.id}">
+                    <h4>${escape(route.title)} <span>${route.code}</span></h4>
+                    <ol class="airport-route-diagram" role="list">
+${stops.map(({ color, station, signage, line, direction, instruction }) => `                      <li class="airport-stop airport-stop--${color}">
+                        <strong class="airport-station">${escape(station)}</strong>${stationSign(signage)}
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">${escape(line)}</span>
+                          <strong>${escape(direction)}</strong>
+                        </div>
+                        <p>${escape(instruction)}</p>
+                      </li>`).join('\n')}
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">${escape(concierge.directionsHint)}</strong>${stationSign('용두역 1번 출구')}
+                        <p>${escape(concierge.exitNotice)}</p>
+                        <a class="map-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
+                      </li>
+                    </ol>
+                  </article>`;
+}
+
 function renderStayStages(copy, concierge, escape) {
   const stages = [
     ['before-stay', 'checkin', concierge.before, concierge.beforeHint],
@@ -242,10 +276,9 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     [copy.heatingQuestion, copy.heatingAnswer],
   ];
   const airportRoutes = [
-    { id: 'incheon-airport', title: concierge.incheon, code: 'ICN', ride: concierge.incheonRoute },
-    { id: 'gimpo-airport', title: concierge.gimpo, code: 'GMP', ride: concierge.gimpoRoute },
+    { id: 'incheon-airport', title: concierge.incheon, code: 'ICN', start: concierge.incheonStart, signage: '인천공항 1·2터미널', ride: concierge.incheonRoute },
+    { id: 'gimpo-airport', title: concierge.gimpo, code: 'GMP', start: concierge.gimpoStart, signage: '김포공항역', ride: concierge.gimpoRoute },
   ];
-  const airportTransfers = [...concierge.transferSteps, [concierge.directionsHint, concierge.exitNotice]];
   const wifiFields = [
     { label: '5 GHz', value: 'SK_WiFiGIGA4D44_5G' },
     { label: '2.4 GHz', value: 'SK_WiFiGIGA4D44_2.4G' },
@@ -376,17 +409,7 @@ ${renderWalkingRoute(key, escape)}
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">${escape(concierge.airport)}</h3>
                 <div class="airport-routes">
-${airportRoutes.map(({ id, title, code, ride }) => `                  <article id="${id}">
-                    <h4>${escape(title)} <span>${code}</span></h4>
-                    <ol class="airport-transfer">
-${[[concierge.airportRail, ride], ...airportTransfers].map(([station, instruction]) => `                      <li><strong>${escape(station)}</strong><p>${escape(instruction)}</p></li>`).join('\n')}
-                    </ol>
-                  </article>`).join('\n')}
-                </div>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
-                  <a class="map-link" href="${concierge.railUrl}">${escape(concierge.railLink)}</a>
-                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)}</a>
+${airportRoutes.map((route) => renderAirportRoute(route, concierge, key, escape)).join('\n')}
                 </div>
               </section>
             </section>

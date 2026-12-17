@@ -650,26 +650,70 @@ html:has(.guest-page) {
 .travel-card h3 { margin-bottom: .35rem; font-size: 1.15rem; }
 .airport-routes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: .55rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: .7rem;
   margin-top: .75rem;
 }
 .airport-routes article {
-  padding: .75rem .8rem;
-  border-radius: var(--control-radius);
+  min-width: 0;
+  padding: clamp(.8rem, 2.5vw, 1.15rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
   background: var(--paper);
 }
 .airport-routes h4, .door-copy h4 { margin: 0 0 .25rem; font-size: 1rem; }
 .airport-routes h4 span { color: var(--wood); font-size: .78rem; }
-.airport-transfer {
-  margin: .45rem 0 0;
-  padding-inline-start: 1.3rem;
+.airport-route-diagram {
+  margin: .85rem 0 0;
+  padding: 0;
+  list-style: none;
 }
-.airport-transfer li {
-  padding: .5rem 0 .5rem .15rem;
-  border-top: 1px solid var(--line);
+.airport-stop--arex { --rail-color: #35a1cb; }
+.airport-stop--line-1 { --rail-color: #17528e; }
+.airport-stop--line-2 { --rail-color: #00854b; }
+.airport-stop {
+  position: relative;
+  padding-inline-start: 1.75rem;
 }
-.airport-transfer li::marker { color: var(--wood); font-weight: 650; }
+.airport-stop:not(:last-child) { padding-bottom: .95rem; }
+.airport-stop:not(:last-child)::before {
+  position: absolute;
+  inset: .8rem auto -.8rem .39rem;
+  width: .24rem;
+  background: var(--rail-color);
+  content: "";
+}
+.airport-stop::after {
+  position: absolute;
+  inset: .3rem auto auto 0;
+  width: 1rem;
+  height: 1rem;
+  border: .2rem solid var(--rail-color);
+  border-radius: 50%;
+  background: var(--surface);
+  box-sizing: border-box;
+  content: "";
+}
+.airport-stop--destination::after { background: var(--rail-color); box-shadow: inset 0 0 0 2px var(--surface); }
+.airport-station { font-size: 1.02rem; }
+.airport-station-sign { color: var(--muted); font-size: .76rem; }
+.airport-boarding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .5rem;
+  margin-block: .22rem;
+  font-size: .84rem;
+}
+.airport-line-label {
+  padding: .12rem .44rem;
+  border-radius: .3rem;
+  background: var(--tint);
+  background: color-mix(in srgb, var(--rail-color) 15%, var(--surface));
+  font-weight: 650;
+}
+.airport-stop p { font-size: .9rem; line-height: 1.6; }
+.airport-stop--destination .map-link { margin-top: .5rem; }
 .parking-notice {
   border-inline-start: 2px solid var(--wood);
   padding-inline-start: .75rem;

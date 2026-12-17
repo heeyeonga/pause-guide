@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=16d8fa1770c5">
+  <link rel="stylesheet" href="assets/css/home.css?v=42e1b31266ac">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -412,27 +412,72 @@
                 <div class="airport-routes">
                   <article id="incheon-airport">
                     <h4>从仁川机场到龙头站 <span>ICN</span></h4>
-                    <ol class="airport-transfer">
-                      <li><strong>机场铁路（AREX）</strong><p>从 1 号或 2 号航站楼乘坐开往首尔站的普通列车或直达列车，在首尔站下车。</p></li>
-                      <li><strong>首尔站</strong><p>换乘往清凉里方向的地铁 1 号线，在新设洞站下车。</p></li>
-                      <li><strong>新设洞站</strong><p>换乘地铁 2 号线圣水支线（往圣水方向），在下一站龙头站下车。</p></li>
-                      <li><strong>龙头站 1 号出口</strong><p>龙头站 3 号出口正在施工，请从 1 号出口出站。</p></li>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">仁川机场 1 号或 2 号航站楼</strong> <span class="airport-station-sign" lang="ko">인천공항 1·2터미널</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">浅蓝色 · 机场铁路 AREX</span>
+                          <strong>开往首尔站</strong>
+                        </div>
+                        <p>乘坐普通列车或直达列车，在首尔站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">首尔站</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">深蓝色 · 地铁 1 号线</span>
+                          <strong>市厅、清凉里方向</strong>
+                        </div>
+                        <p>换乘停靠新设洞站的 1 号线列车，乘坐 7 站后在新设洞站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">新设洞站</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">绿色 · 地铁 2 号线圣水支线</span>
+                          <strong>开往圣水</strong>
+                        </div>
+                        <p>换乘开往圣水的列车，在下一站龙头站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">龙头站 1 号出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                        <p>龙头站 3 号出口正在施工，请从 1 号出口出站。</p>
+                        <a class="map-link" href="#walking-steps">步行图解</a>
+                      </li>
                     </ol>
                   </article>
                   <article id="gimpo-airport">
                     <h4>从金浦机场到龙头站 <span>GMP</span></h4>
-                    <ol class="airport-transfer">
-                      <li><strong>机场铁路（AREX）</strong><p>从金浦机场站乘坐开往首尔站的普通列车，在首尔站下车。</p></li>
-                      <li><strong>首尔站</strong><p>换乘往清凉里方向的地铁 1 号线，在新设洞站下车。</p></li>
-                      <li><strong>新设洞站</strong><p>换乘地铁 2 号线圣水支线（往圣水方向），在下一站龙头站下车。</p></li>
-                      <li><strong>龙头站 1 号出口</strong><p>龙头站 3 号出口正在施工，请从 1 号出口出站。</p></li>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">金浦机场站</strong> <span class="airport-station-sign" lang="ko">김포공항역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">浅蓝色 · 机场铁路 AREX</span>
+                          <strong>开往首尔站</strong>
+                        </div>
+                        <p>乘坐普通列车，在首尔站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">首尔站</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">深蓝色 · 地铁 1 号线</span>
+                          <strong>市厅、清凉里方向</strong>
+                        </div>
+                        <p>换乘停靠新设洞站的 1 号线列车，乘坐 7 站后在新设洞站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">新设洞站</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">绿色 · 地铁 2 号线圣水支线</span>
+                          <strong>开往圣水</strong>
+                        </div>
+                        <p>换乘开往圣水的列车，在下一站龙头站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">龙头站 1 号出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                        <p>龙头站 3 号出口正在施工，请从 1 号出口出站。</p>
+                        <a class="map-link" href="#walking-steps">步行图解</a>
+                      </li>
                     </ol>
                   </article>
-                </div>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">步行图解</a>
-                  <a class="map-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南</a>
-                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图</a>
                 </div>
               </section>
             </section>

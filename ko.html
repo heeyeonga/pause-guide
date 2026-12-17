@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=16d8fa1770c5">
+  <link rel="stylesheet" href="assets/css/home.css?v=42e1b31266ac">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -412,27 +412,72 @@
                 <div class="airport-routes">
                   <article id="incheon-airport">
                     <h4>인천공항에서 용두역까지 <span>ICN</span></h4>
-                    <ol class="airport-transfer">
-                      <li><strong>공항철도 (AREX)</strong><p>1·2터미널에서 서울역행 일반열차 또는 직통열차를 타고 서울역에서 내리세요.</p></li>
-                      <li><strong>서울역</strong><p>1호선 청량리 방면으로 갈아타고 신설동역에서 내리세요.</p></li>
-                      <li><strong>신설동역</strong><p>2호선 성수행(성수지선)으로 갈아타고 한 정거장 뒤 용두역에서 내리세요.</p></li>
-                      <li><strong>용두역 1번 출구</strong><p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p></li>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">인천공항 1·2터미널</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">하늘색 · 공항철도 AREX</span>
+                          <strong>서울역행</strong>
+                        </div>
+                        <p>일반열차 또는 직통열차를 타고 서울역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">서울역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">남색 · 1호선</span>
+                          <strong>시청·청량리 방면</strong>
+                        </div>
+                        <p>1호선으로 갈아타세요. 신설동역에 정차하는 열차를 타고 7정거장 뒤 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">신설동역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">초록색 · 2호선 성수지선</span>
+                          <strong>성수행</strong>
+                        </div>
+                        <p>2호선 성수행으로 갈아타고 바로 다음 역인 용두역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">용두역 1번 출구</strong>
+                        <p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
+                        <a class="map-link" href="#walking-steps">도보 사진 안내</a>
+                      </li>
                     </ol>
                   </article>
                   <article id="gimpo-airport">
                     <h4>김포공항에서 용두역까지 <span>GMP</span></h4>
-                    <ol class="airport-transfer">
-                      <li><strong>공항철도 (AREX)</strong><p>김포공항역에서 서울역행 일반열차를 타고 서울역에서 내리세요.</p></li>
-                      <li><strong>서울역</strong><p>1호선 청량리 방면으로 갈아타고 신설동역에서 내리세요.</p></li>
-                      <li><strong>신설동역</strong><p>2호선 성수행(성수지선)으로 갈아타고 한 정거장 뒤 용두역에서 내리세요.</p></li>
-                      <li><strong>용두역 1번 출구</strong><p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p></li>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">김포공항역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">하늘색 · 공항철도 AREX</span>
+                          <strong>서울역행</strong>
+                        </div>
+                        <p>일반열차를 타고 서울역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">서울역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">남색 · 1호선</span>
+                          <strong>시청·청량리 방면</strong>
+                        </div>
+                        <p>1호선으로 갈아타세요. 신설동역에 정차하는 열차를 타고 7정거장 뒤 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">신설동역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">초록색 · 2호선 성수지선</span>
+                          <strong>성수행</strong>
+                        </div>
+                        <p>2호선 성수행으로 갈아타고 바로 다음 역인 용두역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">용두역 1번 출구</strong>
+                        <p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
+                        <a class="map-link" href="#walking-steps">도보 사진 안내</a>
+                      </li>
                     </ol>
                   </article>
-                </div>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">도보 사진 안내</a>
-                  <a class="map-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내</a>
-                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도</a>
                 </div>
               </section>
             </section>

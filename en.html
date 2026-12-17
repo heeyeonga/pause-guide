@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=16d8fa1770c5">
+  <link rel="stylesheet" href="assets/css/home.css?v=42e1b31266ac">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -412,27 +412,72 @@
                 <div class="airport-routes">
                   <article id="incheon-airport">
                     <h4>Incheon Airport to Yongdu Station <span>ICN</span></h4>
-                    <ol class="airport-transfer">
-                      <li><strong>Airport Railroad (AREX)</strong><p>From Terminal 1 or 2, take a Seoul-bound All-stop or Express train and get off at Seoul Station.</p></li>
-                      <li><strong>Seoul Station</strong><p>Change to Line 1 toward Cheongnyangni and get off at Sinseol-dong.</p></li>
-                      <li><strong>Sinseol-dong</strong><p>Change to Line 2 toward Seongsu on the Seongsu branch. Yongdu is the next stop.</p></li>
-                      <li><strong>Yongdu Station, Exit 1</strong><p>Exit 3 at Yongdu Station is currently under construction. Please use Exit 1.</p></li>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">Incheon Airport Terminals 1 &amp; 2</strong> <span class="airport-station-sign" lang="ko">인천공항 1·2터미널</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">Light blue · AREX</span>
+                          <strong>Seoul Station-bound</strong>
+                        </div>
+                        <p>Take the All-stop or Express train. Get off at Seoul Station.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">Seoul Station</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">Dark blue · Line 1</span>
+                          <strong>Toward City Hall and Cheongnyangni</strong>
+                        </div>
+                        <p>Change to a Line 1 train that stops at Sinseol-dong. Get off there after 7 stops.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">Sinseol-dong</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">Green · Line 2 Seongsu branch</span>
+                          <strong>Seongsu-bound</strong>
+                        </div>
+                        <p>Change to the Seongsu-bound train. Get off at Yongdu, the very next stop.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">Yongdu Station, Exit 1</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                        <p>Exit 3 at Yongdu Station is currently under construction. Please use Exit 1.</p>
+                        <a class="map-link" href="#walking-steps">Photo walking guide</a>
+                      </li>
                     </ol>
                   </article>
                   <article id="gimpo-airport">
                     <h4>Gimpo Airport to Yongdu Station <span>GMP</span></h4>
-                    <ol class="airport-transfer">
-                      <li><strong>Airport Railroad (AREX)</strong><p>From Gimpo Airport Station, take a Seoul-bound All-stop train and get off at Seoul Station.</p></li>
-                      <li><strong>Seoul Station</strong><p>Change to Line 1 toward Cheongnyangni and get off at Sinseol-dong.</p></li>
-                      <li><strong>Sinseol-dong</strong><p>Change to Line 2 toward Seongsu on the Seongsu branch. Yongdu is the next stop.</p></li>
-                      <li><strong>Yongdu Station, Exit 1</strong><p>Exit 3 at Yongdu Station is currently under construction. Please use Exit 1.</p></li>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">Gimpo Airport Station</strong> <span class="airport-station-sign" lang="ko">김포공항역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">Light blue · AREX</span>
+                          <strong>Seoul Station-bound</strong>
+                        </div>
+                        <p>Take the All-stop train. Get off at Seoul Station.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">Seoul Station</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">Dark blue · Line 1</span>
+                          <strong>Toward City Hall and Cheongnyangni</strong>
+                        </div>
+                        <p>Change to a Line 1 train that stops at Sinseol-dong. Get off there after 7 stops.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">Sinseol-dong</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">Green · Line 2 Seongsu branch</span>
+                          <strong>Seongsu-bound</strong>
+                        </div>
+                        <p>Change to the Seongsu-bound train. Get off at Yongdu, the very next stop.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">Yongdu Station, Exit 1</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                        <p>Exit 3 at Yongdu Station is currently under construction. Please use Exit 1.</p>
+                        <a class="map-link" href="#walking-steps">Photo walking guide</a>
+                      </li>
                     </ol>
                   </article>
-                </div>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">Photo walking guide</a>
-                  <a class="map-link" href="https://english.visitseoul.net/airport-to-seoul">Airport Railroad guide</a>
-                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">Seoul subway map</a>
                 </div>
               </section>
             </section>
