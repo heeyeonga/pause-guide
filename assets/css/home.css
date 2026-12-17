@@ -603,6 +603,21 @@ html:has(.guest-page) {
 }
 .arrival-topic-body, #airport { scroll-margin-top: 5.3rem; }
 .arrival-topic .address-panel { border-radius: .32rem; }
+.arrival-topic-body > p > strong { color: var(--ink); }
+.parking-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin-block: .85rem;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--paper);
+}
+.parking-card h4 { margin: 0 0 .18rem; font-size: 1rem; }
+.parking-card p { color: var(--muted); font-size: .9rem; }
 
 .fold { border-top: 1px solid var(--line); }
 .fold summary {

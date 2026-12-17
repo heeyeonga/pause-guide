@@ -10,6 +10,8 @@ const lot = '서울시 동대문구 용두동 39-515';
 const mapQuery = encodeURIComponent(street);
 const naverMapUrl = `https://map.naver.com/p/search/${mapQuery}`;
 const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+const publicParkingAddress = '서울 동대문구 청계천로 525';
+const publicParkingMapUrl = 'https://map.naver.com/p/entry/place/4417598249';
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
 const shortcutIcons = {
@@ -306,10 +308,14 @@ ${renderWalkingRoute(key, escape)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('transport', concierge.transport, concierge.transportHint, escape)}
         <div class="arrival-topic-body" id="transport">
-          <p>${escape(concierge.parkingNote)}</p>
-          <div class="place-links">
-            <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">${escape(concierge.publicParking)} <span aria-hidden="true">↗</span></a>
-          </div>
+          <p><strong>${escape(concierge.parkingRestriction)}</strong> ${escape(concierge.parkingNote)}</p>
+          <article class="parking-card">
+            <div>
+              <h4>${escape(concierge.publicParking)}</h4>
+              <p lang="ko">${escape(publicParkingAddress)}</p>
+            </div>
+            <a class="map-link" href="${publicParkingMapUrl}">${escape(concierge.naverMap)} <span aria-hidden="true">↗</span></a>
+          </article>
           <details class="fold airport-fold">
             <summary>${escape(concierge.airport)}</summary>
             <div id="airport">
