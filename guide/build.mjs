@@ -19,8 +19,8 @@ const escape = (value) => value.replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
 const assetVersion = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12);
-const [homeStyle, guideStyle, viewerScript, languageStyle, weatherScript] = await Promise.all(
-  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js', 'assets/css/language-menu.css', 'assets/js/weather.js'].map(
+const [homeStyle, guideStyle, viewerScript, languageStyle, weatherScript, addressScript] = await Promise.all(
+  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js', 'assets/css/language-menu.css', 'assets/js/weather.js', 'assets/js/address.js'].map(
     async (path) => assetVersion(await readFile(join(root, path))),
   ),
 );
@@ -142,6 +142,7 @@ async function output(path, html) {
 }
 
 const logo = await imageAsset('assets/brand', 'pause-logo');
+const siteLogo = await imageAsset('assets/brand', 'pause-logo-transparent');
 const seenRoutes = new Set();
 const guides = [];
 for (const appliance of appliances) {
@@ -158,6 +159,7 @@ for (const appliance of appliances) {
 
 const missing = [
   ...(!logo ? ['assets/brand/pause-logo'] : []),
+  ...(!siteLogo ? ['assets/brand/pause-logo-transparent'] : []),
   ...guides.filter(({ image }) => !image).map(({ appliance, language }) => `${appliance.route}/images/${language.key}`),
 ];
 if (missing.length && !preview) throw new Error(`Add the original images before release:\n${missing.join('\n')}`);
@@ -191,10 +193,10 @@ ${airConditionerInstructions(instructions)}${imageViewer(title, language, image)
     }));
   }
 }
-await output('index.html', renderLanguagePicker({ languages, logo, homeStyle, languageStyle }));
+await output('index.html', renderLanguagePicker({ languages, logo: siteLogo, homeStyle, languageStyle }));
 for (const language of languages) {
-  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle, weatherScript }));
-  await output(nearbyPath(language.key), renderNearby(language, { languages, logo, escape, homeStyle, languageStyle }));
+  await output(homePath(language.key), renderHome(language, { languages, appliances, logo: siteLogo, escape, homeStyle, languageStyle, weatherScript, addressScript }));
+  await output(nearbyPath(language.key), renderNearby(language, { languages, logo: siteLogo, escape, homeStyle, languageStyle }));
 }
 
 console.log(`${check ? 'Checked' : 'Generated'} ${appliances.length + guides.length + 2 * languages.length + 1} pages${preview ? ' (preview)' : ''}.`);

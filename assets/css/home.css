@@ -53,19 +53,8 @@ h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
 .start .site-header { justify-content: center; border-bottom: 0; }
 .brand { flex: none; text-decoration: none; }
 .brand-image {
-  position: relative;
-  display: block;
-  width: 4.2rem;
-  aspect-ratio: 1.03;
-  overflow: hidden;
-  mix-blend-mode: multiply;
-}
-.brand-image img {
-  position: absolute;
-  inset: -48% auto auto -41%;
-  width: 182%;
-  max-width: none;
-  filter: contrast(1.22) brightness(1.12);
+  width: 4.5rem;
+  height: auto;
 }
 .guest-page {
   padding-bottom: calc(4rem + env(safe-area-inset-bottom));
@@ -149,14 +138,10 @@ html:has(.guest-page) {
 }
 .home-page .site-header {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   border-bottom: 0;
 }
-.home-page .brand {
-  padding: .1rem .45rem;
-  border-radius: .25rem;
-  background: #f8f5eeeb;
-}
+.home-page > main { position: relative; z-index: 1; }
 .welcome {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -166,10 +151,11 @@ html:has(.guest-page) {
 }
 .welcome-photo {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0 0 auto;
   height: var(--cover-height);
   overflow: hidden;
+  pointer-events: none;
 }
 .welcome-photo .hero-photo {
   height: 100%;
@@ -300,7 +286,7 @@ html:has(.guest-page) {
   color: var(--wood);
   font-size: .9rem;
   line-height: 1;
-  content: "↗" / "";
+  content: "→" / "";
   transform: none;
 }
 .quick-pills { display: flex; flex-wrap: wrap; gap: 0 .65rem; margin-top: .55rem; }
@@ -317,8 +303,75 @@ html:has(.guest-page) {
 }
 .quick-pills a:hover, .map-link:hover { color: var(--ink); }
 
+.app-panel {
+  display: none;
+  margin-top: 1rem;
+  padding: clamp(.9rem, 4vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+  scroll-margin-top: 1rem;
+}
+.app-panel:target { display: block; }
+.app-panel-back {
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--wood);
+  font-size: .86rem;
+  text-underline-offset: .24em;
+}
+.app-panel h2 { margin-block: .15rem .75rem; font-size: clamp(1.5rem, 4.5vw, 2.05rem); }
+.app-downloads { margin: 0; padding: 0; list-style: none; }
+.app-downloads li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem .75rem;
+  padding-block: .6rem;
+  border-block-start: 1px solid var(--line);
+}
+.app-downloads li:last-child { border-block-end: 1px solid var(--line); }
+.store-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.store-links a, .copy-button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--paper);
+  color: var(--wood);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 630;
+  text-decoration: none;
+}
+.store-links a:hover, .copy-button:hover { background: var(--tint); }
+.copy-button { cursor: pointer; }
+.copy-button:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
+.app-note { margin-top: .45rem; color: var(--muted); font-size: .85rem; }
+.app-address-title { margin-top: 1.2rem; }
+.copy-addresses { margin-top: .45rem; }
+.copy-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  padding-block: .55rem;
+  border-block-start: 1px solid var(--line);
+}
+.copy-address > div { min-width: 0; }
+.address-language { color: var(--muted); font-size: .78rem; }
+.address-value { font-size: .92rem; font-weight: 590; user-select: all; }
+.copy-status { color: var(--wood); font-size: .82rem; }
+.arrival-address { flex: 1; width: 100%; min-width: 0; }
+
 .section { margin-top: clamp(2.9rem, 7vw, 5rem); }
-.section, .stay-part, .door-fold { scroll-margin-top: 1.15rem; }
+.section, .stay-part, .door-fold, .quick-links { scroll-margin-top: 1.15rem; }
 .section h2 {
   margin-bottom: .95rem;
   font-size: clamp(1.65rem, 3.55vw, 2.38rem);
@@ -352,7 +405,6 @@ html:has(.guest-page) {
   padding: 1.2rem clamp(1rem, 3.4vw, 1.7rem);
   background: var(--tint);
 }
-.street { margin-top: .5rem; font-weight: 650; }
 .lot, .floor { color: var(--muted); font-size: .92rem; }
 .floor { margin-top: .25rem; }
 .map-link { flex: none; gap: .5rem; }
@@ -453,7 +505,7 @@ html:has(.guest-page) {
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 2.5rem); }
   .site-header { min-height: 4.45rem; }
-  .brand-image { width: 3.6rem; }
+  .brand-image { width: 4rem; }
   .home-page { --cover-height: clamp(21rem, 109vw, 32rem); }
   .welcome { grid-template-columns: minmax(0, 1fr); padding-block: clamp(8.6rem, 52vw, 15rem) .85rem; }
   .welcome h1 { font-size: clamp(2.5rem, 10vw, 3.8rem); }

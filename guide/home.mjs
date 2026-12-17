@@ -2,18 +2,12 @@ import { homeCopy } from './home-content.mjs';
 import { renderLanguageMenu } from './language-menu.mjs';
 import { nearbyCopy, places } from './nearby-content.mjs';
 import { winterCopy, winterPlaces } from './winter-content.mjs';
+import { renderAppPanels, renderCopyAddresses, street } from './guest-apps.mjs';
 
-const street = '서울시 동대문구 천호대로29가길 38-2';
 const lot = '서울시 동대문구 용두동 39-515';
 const mapUrl = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(street)}`;
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
-const taxiUrls = {
-  ko: 'https://www.kakaomobility.com/service-kakaot/taxi',
-  en: 'https://kride.kakaomobility.com/',
-  'zh-cn': 'https://kride.kakaomobility.com/?lang=zh_CN',
-  ja: 'https://kride.kakaomobility.com/?lang=ja',
-};
 
 export function homePath(key) {
   return `${key}.html`;
@@ -25,7 +19,7 @@ export function nearbyPath(key) {
 
 function homeBrand(logo) {
   const brand = logo
-    ? `<span class="brand-image"><img src="assets/brand/${logo.url}" alt="PAUSE"></span>`
+    ? `<img class="brand-image" src="assets/brand/${logo.url}"${logo.dimensions} alt="PAUSE">`
     : '<span>PAUSE</span>';
   return `<a class="brand" href="./">${brand}</a>`;
 }
@@ -36,7 +30,7 @@ function roomPhoto(photoAlt, sizes, loading = 'fetchpriority="high"') {
         sizes="${sizes}" width="1600" height="1200" alt="${photoAlt}" ${loading}>`;
 }
 
-function pageHeader(title, lang, homeStyle, languageStyle, weatherScript) {
+function pageHeader(title, lang, homeStyle, languageStyle, scripts = []) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -46,7 +40,7 @@ function pageHeader(title, lang, homeStyle, languageStyle, weatherScript) {
   <title>${title}</title>
   <link rel="stylesheet" href="${pretendard}" crossorigin>
   <link rel="stylesheet" href="assets/css/home.css?v=${homeStyle}">
-  <link rel="stylesheet" href="assets/css/language-menu.css?v=${languageStyle}">${weatherScript ? `\n  <script type="module" src="assets/js/weather.js?v=${weatherScript}"></script>` : ''}
+  <link rel="stylesheet" href="assets/css/language-menu.css?v=${languageStyle}">${scripts.map(([file, version]) => `\n  <script type="module" src="assets/js/${file}.js?v=${version}"></script>`).join('')}
 </head>`;
 }
 
@@ -100,7 +94,7 @@ ${links}
 `;
 }
 
-export function renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle, weatherScript }) {
+export function renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle, weatherScript, addressScript }) {
   const key = language.key;
   const copy = homeCopy[key];
   const winter = winterCopy[key];
@@ -113,12 +107,12 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     [copy.heatingQuestion, copy.heatingAnswer],
   ];
 
-  return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle, weatherScript)}
+  return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle, [['weather', weatherScript], ['address', addressScript]])}
 <body class="guest-page home-page" id="top">
+  <div class="welcome-photo" aria-hidden="true">${roomPhoto('', '100vw')}</div>
 ${siteHeader(language, { languages, logo })}
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
-      <div class="welcome-photo">${roomPhoto(copy.photoAlt, '100vw')}</div>
       <div class="welcome-heading">
         <p class="location">${copy.heroLabel}</p>
         <h1 id="page-title">${copy.heading}</h1>
@@ -151,7 +145,7 @@ ${siteHeader(language, { languages, logo })}
       <p class="winter-intro">${winter.intro}</p>
       <a class="winter-link" href="${nearbyPath(key)}#winter">${winter.link} <span aria-hidden="true">→</span></a>
     </section>
-    <nav class="quick-links" aria-labelledby="quick-links-title">
+    <nav class="quick-links" id="quick-links" aria-labelledby="quick-links-title">
       <h2 id="quick-links-title">${copy.navigation}</h2>
       <div class="journey-links">
         <a class="journey-card journey-card--arrival" href="#arrival">
@@ -162,11 +156,11 @@ ${siteHeader(language, { languages, logo })}
           <strong>${copy.during}</strong>
           <span>${copy.duringSummary}</span>
         </a>
-        <a class="journey-card journey-card--service" href="${taxiUrls[key]}">
+        <a class="journey-card journey-card--service" href="#taxi-apps">
           <strong>${copy.taxi}</strong>
           <span>${copy.taxiService}</span>
         </a>
-        <a class="journey-card journey-card--service" href="https://www.shuttledelivery.co.kr/${key === 'ko' ? 'ko' : 'en'}/home/main">
+        <a class="journey-card journey-card--service" href="#delivery-apps">
           <strong>${copy.delivery}</strong>
           <span>${copy.deliveryService}</span>
         </a>
@@ -178,6 +172,7 @@ ${siteHeader(language, { languages, logo })}
         <a href="#checkout">${copy.checkOut}</a>
       </div>
     </nav>
+${renderAppPanels(key)}
     <section class="section room-tour" id="tour" aria-labelledby="tour-title">
       <h2 id="tour-title">${copy.tour}</h2>
       <a class="room-tour-link" href="${fullRoomPhoto}">
@@ -188,9 +183,9 @@ ${siteHeader(language, { languages, logo })}
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">${copy.arrival}</h2>
       <div class="address-panel">
-        <div>
+        <div class="arrival-address">
           <h3>${copy.address}</h3>
-          <p class="street" lang="ko">${street}</p>
+          ${renderCopyAddresses(key)}
           <p class="lot" lang="ko">${lot}</p>
           <p class="floor">${copy.floor}</p>
         </div>

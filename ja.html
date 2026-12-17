@@ -6,13 +6,17 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=54b432cd6ee6">
+  <link rel="stylesheet" href="assets/css/home.css?v=736e087df4a9">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
+  <script type="module" src="assets/js/address.js?v=94ed2180bfb5"></script>
 </head>
 <body class="guest-page home-page" id="top">
+  <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
+        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
+        sizes="100vw" width="1600" height="1200" alt="" fetchpriority="high"></div>
   <header class="site-header wrap">
-    <a class="brand" href="./"><span class="brand-image"><img src="assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE"></span></a>
+    <a class="brand" href="./"><img class="brand-image" src="assets/brand/pause-logo-transparent.png?v=e2209db50abe" width="440" height="414" alt="PAUSE"></a>
     <details class="language-menu">
         <summary aria-label="言語を選ぶ · 日本語">
           <span class="language-flag" aria-hidden="true">🇯🇵</span>
@@ -40,9 +44,6 @@
   </header>
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
-      <div class="welcome-photo"><img class="hero-photo" src="assets/home/pause-room-800.webp"
-        srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
-        sizes="100vw" width="1600" height="1200" alt="日差しが差し込む PAUSE 1階のダイニング" fetchpriority="high"></div>
       <div class="welcome-heading">
         <p class="location">東大門・プライベートハウス</p>
         <h1 id="page-title">PAUSE</h1>
@@ -75,7 +76,7 @@
       <p class="winter-intro">東大門DDPの光のショーから明洞のクリスマスイルミネーションまで。PAUSEから足を運びやすい5か所。</p>
       <a class="winter-link" href="nearby-ja.html#winter">5か所を見る <span aria-hidden="true">→</span></a>
     </section>
-    <nav class="quick-links" aria-labelledby="quick-links-title">
+    <nav class="quick-links" id="quick-links" aria-labelledby="quick-links-title">
       <h2 id="quick-links-title">今、何をお探しですか？</h2>
       <div class="journey-links">
         <a class="journey-card journey-card--arrival" href="#arrival">
@@ -86,13 +87,13 @@
           <strong>チェックイン後</strong>
           <span>Wi-Fi・設備・チェックアウト</span>
         </a>
-        <a class="journey-card journey-card--service" href="https://kride.kakaomobility.com/?lang=ja">
+        <a class="journey-card journey-card--service" href="#taxi-apps">
           <strong>タクシー・移動</strong>
-          <span>k.ride</span>
+          <span>Uber · k.ride</span>
         </a>
-        <a class="journey-card journey-card--service" href="https://www.shuttledelivery.co.kr/en/home/main">
+        <a class="journey-card journey-card--service" href="#delivery-apps">
           <strong>フードデリバリー</strong>
-          <span>Shuttle Delivery</span>
+          <span>Shuttle · Baemin</span>
         </a>
       </div>
       <div class="quick-pills">
@@ -102,6 +103,85 @@
         <a href="#checkout">チェックアウト</a>
       </div>
     </nav>
+    <section class="app-panel" id="taxi-apps" aria-labelledby="taxi-apps-title">
+      <a class="app-panel-back" href="#quick-links"><span aria-hidden="true">←</span> クイックメニューに戻る</a>
+      <h2 id="taxi-apps-title">タクシー配車アプリ</h2>
+      <ul class="app-downloads">
+        <li>
+          <strong>Uber Taxi</strong>
+          <span class="store-links">
+            <a href="https://apps.apple.com/kr/app/id368677368" aria-label="Uber Taxi · App Store">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ubercab" aria-label="Uber Taxi · Google Play">Google Play</a>
+          </span>
+        </li>
+        <li>
+          <strong>k.ride</strong>
+          <span class="store-links">
+            <a href="https://apps.apple.com/app/id6474654222" aria-label="k.ride · App Store">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.kakaomobility.kride" aria-label="k.ride · Google Play">Google Play</a>
+          </span>
+        </li>
+      </ul>
+      <p class="app-note">アプリを入手できるかどうかは、ストアアカウントの国や地域によって異なります。</p>
+      <h3 class="app-address-title">アプリに入力する宿泊先の住所</h3>
+      <div class="copy-addresses" data-copied="住所をコピーしました。" data-copy-manual="住所を選択しました。端末のコピー機能をお使いください。">
+          <div class="copy-address">
+            <div>
+              <p class="address-language">韓国語の住所</p>
+              <p class="address-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 韓国語の住所" hidden>コピー</button>
+          </div>
+          <div class="copy-address">
+            <div>
+              <p class="address-language">英語の住所</p>
+              <p class="address-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 英語の住所" hidden>コピー</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+    </section>
+    <section class="app-panel" id="delivery-apps" aria-labelledby="delivery-apps-title">
+      <a class="app-panel-back" href="#quick-links"><span aria-hidden="true">←</span> クイックメニューに戻る</a>
+      <h2 id="delivery-apps-title">フードデリバリーアプリ</h2>
+      <ul class="app-downloads">
+        <li>
+          <strong>Shuttle Delivery</strong>
+          <span class="store-links">
+            <a href="https://apps.apple.com/us/app/shuttle-food-delivery-korea/id1220751968" aria-label="Shuttle Delivery · App Store">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.goshuttle" aria-label="Shuttle Delivery · Google Play">Google Play</a>
+          </span>
+        </li>
+        <li>
+          <strong>Baemin（배달의민족）</strong>
+          <span class="store-links">
+            <a href="https://apps.apple.com/kr/app/id378084485" aria-label="Baemin（배달의민족） · App Store">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.sampleapp" aria-label="Baemin（배달의민족） · Google Play">Google Play</a>
+          </span>
+        </li>
+      </ul>
+      <p class="app-note">アプリを入手できるかどうかは、ストアアカウントの国や地域によって異なります。</p>
+      <p class="app-note">Baeminの言語は「마이배민」→「환경설정」→「언어 설정 및 변경」で切り替えられます。</p>
+      <h3 class="app-address-title">アプリに入力する宿泊先の住所</h3>
+      <div class="copy-addresses" data-copied="住所をコピーしました。" data-copy-manual="住所を選択しました。端末のコピー機能をお使いください。">
+          <div class="copy-address">
+            <div>
+              <p class="address-language">韓国語の住所</p>
+              <p class="address-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 韓国語の住所" hidden>コピー</button>
+          </div>
+          <div class="copy-address">
+            <div>
+              <p class="address-language">英語の住所</p>
+              <p class="address-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 英語の住所" hidden>コピー</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+    </section>
     <section class="section room-tour" id="tour" aria-labelledby="tour-title">
       <h2 id="tour-title">館内を見る</h2>
       <a class="room-tour-link" href="assets/home/pause-room-1600.webp">
@@ -114,13 +194,29 @@
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">到着時のご案内</h2>
       <div class="address-panel">
-        <div>
+        <div class="arrival-address">
           <h3>宿泊先の住所</h3>
-          <p class="street" lang="ko">서울시 동대문구 천호대로29가길 38-2</p>
+          <div class="copy-addresses" data-copied="住所をコピーしました。" data-copy-manual="住所を選択しました。端末のコピー機能をお使いください。">
+          <div class="copy-address">
+            <div>
+              <p class="address-language">韓国語の住所</p>
+              <p class="address-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 韓国語の住所" hidden>コピー</button>
+          </div>
+          <div class="copy-address">
+            <div>
+              <p class="address-language">英語の住所</p>
+              <p class="address-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 英語の住所" hidden>コピー</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
           <p class="lot" lang="ko">서울시 동대문구 용두동 39-515</p>
           <p class="floor">一戸建ての1階</p>
         </div>
-        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">地図で見る<span aria-hidden="true">↗</span></a>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">地図で見る<span aria-hidden="true">↗</span></a>
       </div>
       <details class="fold door-fold" id="door-locks" open>
         <summary>ドアロック</summary>
