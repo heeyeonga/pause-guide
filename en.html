@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
+  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
-  <script type="module" src="assets/js/arrival.js?v=56c0f22d02fa"></script>
+  <script type="module" src="assets/js/arrival.js?v=02c5fa483437"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -247,7 +247,7 @@
           <span class="arrival-topic-label"><strong>Getting here</strong><span>Yongdu Station, Exit 1</span></span>
         </summary>
         <div class="arrival-topic-body" id="arrival">
-          <p class="arrival-intro">PAUSE is about an 8-minute walk from Exit 1 of Yongdu Station on Subway Line 2. If you take a taxi, show the driver the Korean address.</p>
+          <p class="arrival-intro">PAUSE is about a 5-minute walk from Exit 1 of Yongdu Station on Subway Line 2. If you take a taxi, show the driver the Korean address.</p>
           <div class="address-panel" id="stay-address">
             <div class="arrival-address">
               <h4>Address</h4>
@@ -368,34 +368,27 @@
           <span class="arrival-topic-label"><strong>Transport &amp; parking</strong><span>Subway · Airport transport · Public parking</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <nav class="transport-jumps" aria-label="Transport &amp; parking">
-            <a href="#travel">
-              <strong>Transport</strong>
-              <span>Yongdu Station · Airport routes</span>
-            </a>
-            <a href="#parking">
-              <strong>Parking</strong>
-              <span>Off-site parking options</span>
-            </a>
-          </nav>
-          <div class="transport-columns">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
-              <h3 id="travel-title">Transport</h3>
-              <h4>Yongdu Station, Exit 1</h4>
-              <p>PAUSE is about an 8-minute walk from Exit 1 of Yongdu Station on Subway Line 2. If you take a taxi, show the driver the Korean address.</p>
+          <div class="transport-tabs" aria-label="Transport &amp; parking">
+            <a id="travel-tab" href="#travel">Transport</a>
+            <a id="parking-tab" href="#parking">Parking</a>
+          </div>
+          <div class="transport-panels">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
+              <h3>Yongdu Station, Exit 1</h3>
+              <p>PAUSE is about a 5-minute walk from Exit 1 of Yongdu Station on Subway Line 2. If you take a taxi, show the driver the Korean address.</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">Walking directions from Yongdu Station <span aria-hidden="true">↑</span></a>
                 <a class="place-link" href="#stay-address">Open in Maps <span aria-hidden="true">↑</span></a>
               </div>
               <section class="airport-guide" id="airport" aria-labelledby="airport-title">
-                <h4 id="airport-title">Airport transport</h4>
+                <h3 id="airport-title">Airport transport</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h5>Incheon Airport <span>ICN</span></h5>
+                    <h4>Incheon Airport <span>ICN</span></h4>
                     <p>From Terminal 1 or 2, take an AREX train toward Seoul Station. Both the All-stop and Express trains reach Seoul Station.</p>
                   </article>
                   <article id="gimpo-airport">
-                    <h5>Gimpo Airport <span>GMP</span></h5>
+                    <h4>Gimpo Airport <span>GMP</span></h4>
                     <p>At Gimpo Airport Station, take the AREX All-stop train toward Seoul Station.</p>
                   </article>
                 </div>
@@ -406,15 +399,14 @@
                 </div>
               </section>
             </section>
-            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
-              <h3 id="parking-title">Parking</h3>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-tab">
               <div class="parking-notice">
                 <p><strong>On-site parking is unavailable.</strong> If you are driving, please use one of the car parks below.</p>
                 <p>The spaces directly in front of PAUSE are assigned to residents. The road next to the overpass has resident-priority parking. Please avoid parking in either area. Unauthorized vehicles may be towed.</p>
               </div>
               <article class="parking-card">
                 <div>
-                  <h4>Dongdaemun-gu Office Parking</h4>
+                  <h3>Dongdaemun-gu Office Parking</h3>
                   <p lang="ko">서울 동대문구 천호대로 145</p>
                 </div>
                 <dl class="parking-facts">
@@ -425,7 +417,7 @@
               </article>
               <article class="parking-card">
                 <div>
-                  <h4>Majang Livestock Market Public Parking</h4>
+                  <h3>Majang Livestock Market Public Parking</h3>
                   <p lang="ko">서울 성동구 살곶이길 18</p>
                 </div>
                 <dl class="parking-facts">

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
+  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
-  <script type="module" src="assets/js/arrival.js?v=56c0f22d02fa"></script>
+  <script type="module" src="assets/js/arrival.js?v=02c5fa483437"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -247,7 +247,7 @@
           <span class="arrival-topic-label"><strong>찾아오는 길</strong><span>용두역 1번 출구</span></span>
         </summary>
         <div class="arrival-topic-body" id="arrival">
-          <p class="arrival-intro">2호선 용두역 1번 출구에서 파우제까지 걸어서 약 8분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
+          <p class="arrival-intro">2호선 용두역 1번 출구에서 파우제까지 걸어서 약 5분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
           <div class="address-panel" id="stay-address">
             <div class="arrival-address">
               <h4>숙소 주소</h4>
@@ -368,34 +368,27 @@
           <span class="arrival-topic-label"><strong>교통·주차</strong><span>지하철 · 공항 교통편 · 공영주차장</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <nav class="transport-jumps" aria-label="교통·주차">
-            <a href="#travel">
-              <strong>교통편</strong>
-              <span>용두역 · 인천·김포공항</span>
-            </a>
-            <a href="#parking">
-              <strong>주차 안내</strong>
-              <span>숙소 내 주차 불가 · 인근 주차장</span>
-            </a>
-          </nav>
-          <div class="transport-columns">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
-              <h3 id="travel-title">교통편</h3>
-              <h4>용두역 1번 출구</h4>
-              <p>2호선 용두역 1번 출구에서 파우제까지 걸어서 약 8분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
+          <div class="transport-tabs" aria-label="교통·주차">
+            <a id="travel-tab" href="#travel">교통편</a>
+            <a id="parking-tab" href="#parking">주차 안내</a>
+          </div>
+          <div class="transport-panels">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
+              <h3>용두역 1번 출구</h3>
+              <p>2호선 용두역 1번 출구에서 파우제까지 걸어서 약 5분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">용두역에서 걷는 길 <span aria-hidden="true">↑</span></a>
                 <a class="place-link" href="#stay-address">지도에서 보기 <span aria-hidden="true">↑</span></a>
               </div>
               <section class="airport-guide" id="airport" aria-labelledby="airport-title">
-                <h4 id="airport-title">공항 교통편</h4>
+                <h3 id="airport-title">공항 교통편</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h5>인천공항 <span>ICN</span></h5>
+                    <h4>인천공항 <span>ICN</span></h4>
                     <p>1·2터미널에서 서울역행 공항철도를 타세요. 일반열차와 직통열차 모두 서울역에 도착해요.</p>
                   </article>
                   <article id="gimpo-airport">
-                    <h5>김포공항 <span>GMP</span></h5>
+                    <h4>김포공항 <span>GMP</span></h4>
                     <p>김포공항역에서 서울역행 공항철도 일반열차를 타세요.</p>
                   </article>
                 </div>
@@ -406,15 +399,14 @@
                 </div>
               </section>
             </section>
-            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
-              <h3 id="parking-title">주차 안내</h3>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-tab">
               <div class="parking-notice">
                 <p><strong>숙소 내 주차는 불가합니다.</strong> 차량으로 오시는 경우 아래 주차장을 이용해 주세요.</p>
                 <p>숙소 바로 앞은 거주자 전용 지정 주차구역이고, 옆 고가도로 앞은 거주자우선주차구역입니다. 두 곳 모두 주차하지 마세요. 무단 주차 차량은 견인될 수 있습니다.</p>
               </div>
               <article class="parking-card">
                 <div>
-                  <h4>동대문구청 주차장</h4>
+                  <h3>동대문구청 주차장</h3>
                   <p lang="ko">서울 동대문구 천호대로 145</p>
                 </div>
                 <dl class="parking-facts">
@@ -425,7 +417,7 @@
               </article>
               <article class="parking-card">
                 <div>
-                  <h4>마장축산물시장 공영주차장</h4>
+                  <h3>마장축산물시장 공영주차장</h3>
                   <p lang="ko">서울 성동구 살곶이길 18</p>
                 </div>
                 <dl class="parking-facts">

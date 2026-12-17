@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
+  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
-  <script type="module" src="assets/js/arrival.js?v=56c0f22d02fa"></script>
+  <script type="module" src="assets/js/arrival.js?v=02c5fa483437"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -247,7 +247,7 @@
           <span class="arrival-topic-label"><strong>如何到达</strong><span>龙头站 1 号出口</span></span>
         </summary>
         <div class="arrival-topic-body" id="arrival">
-          <p class="arrival-intro">从地铁 2 号线龙头站 1 号出口步行约 8 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
+          <p class="arrival-intro">从地铁 2 号线龙头站 1 号出口步行约 5 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
           <div class="address-panel" id="stay-address">
             <div class="arrival-address">
               <h4>住宿地址</h4>
@@ -368,34 +368,27 @@
           <span class="arrival-topic-label"><strong>交通与停车</strong><span>地铁 · 机场交通 · 公共停车场</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <nav class="transport-jumps" aria-label="交通与停车">
-            <a href="#travel">
-              <strong>交通路线</strong>
-              <span>龙头站 · 仁川与金浦机场</span>
-            </a>
-            <a href="#parking">
-              <strong>停车指南</strong>
-              <span>住宿内无法停车 · 附近停车场</span>
-            </a>
-          </nav>
-          <div class="transport-columns">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
-              <h3 id="travel-title">交通路线</h3>
-              <h4>龙头站 1 号出口</h4>
-              <p>从地铁 2 号线龙头站 1 号出口步行约 8 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
+          <div class="transport-tabs" aria-label="交通与停车">
+            <a id="travel-tab" href="#travel">交通路线</a>
+            <a id="parking-tab" href="#parking">停车指南</a>
+          </div>
+          <div class="transport-panels">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
+              <h3>龙头站 1 号出口</h3>
+              <p>从地铁 2 号线龙头站 1 号出口步行约 5 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">从龙头站步行前往 <span aria-hidden="true">↑</span></a>
                 <a class="place-link" href="#stay-address">在地图中查看 <span aria-hidden="true">↑</span></a>
               </div>
               <section class="airport-guide" id="airport" aria-labelledby="airport-title">
-                <h4 id="airport-title">机场交通</h4>
+                <h3 id="airport-title">机场交通</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h5>仁川机场 <span>ICN</span></h5>
+                    <h4>仁川机场 <span>ICN</span></h4>
                     <p>从 1 号或 2 号航站楼乘坐开往首尔站的机场铁路（AREX）。普通列车和直达列车都可到达首尔站。</p>
                   </article>
                   <article id="gimpo-airport">
-                    <h5>金浦机场 <span>GMP</span></h5>
+                    <h4>金浦机场 <span>GMP</span></h4>
                     <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
                   </article>
                 </div>
@@ -406,15 +399,14 @@
                 </div>
               </section>
             </section>
-            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
-              <h3 id="parking-title">停车指南</h3>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-tab">
               <div class="parking-notice">
                 <p><strong>住宿内无法停车。</strong> 自驾前来的客人请使用下方的停车场。</p>
                 <p>住宿正门前是分配给居民的专用车位，旁边高架桥前的道路是居民优先停车区。请勿在这两处停车，违规车辆可能被拖走。</p>
               </div>
               <article class="parking-card">
                 <div>
-                  <h4>东大门区厅停车场</h4>
+                  <h3>东大门区厅停车场</h3>
                   <p lang="ko">서울 동대문구 천호대로 145</p>
                 </div>
                 <dl class="parking-facts">
@@ -425,7 +417,7 @@
               </article>
               <article class="parking-card">
                 <div>
-                  <h4>马场畜产品市场公共停车场</h4>
+                  <h3>马场畜产品市场公共停车场</h3>
                   <p lang="ko">서울 성동구 살곶이길 18</p>
                 </div>
                 <dl class="parking-facts">

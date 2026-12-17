@@ -504,8 +504,8 @@ html:has(.guest-page) {
   border-radius: .4rem;
   background: var(--paper);
 }
-.airport-routes h5, .door-copy h4 { margin: 0 0 .32rem; font-size: 1rem; }
-.airport-routes h5 span { color: var(--wood); font-size: .78rem; }
+.airport-routes h4, .door-copy h4 { margin: 0 0 .32rem; font-size: 1rem; }
+.airport-routes h4 span { color: var(--wood); font-size: .78rem; }
 
 .section { margin-top: clamp(2.9rem, 7vw, 5rem); }
 .section, .stay-part, .door-grid, .quick-links, .address-panel { scroll-margin-top: 1.15rem; }
@@ -604,30 +604,35 @@ html:has(.guest-page) {
 }
 .arrival-topic-body { scroll-margin-top: 5.3rem; }
 .arrival-topic .address-panel { border-radius: .32rem; }
-.transport-jumps {
+.transport-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .55rem;
-  margin-bottom: .85rem;
-}
-.transport-jumps a {
-  display: grid;
-  align-content: center;
-  gap: .12rem;
-  min-height: 3.8rem;
-  padding: .55rem .65rem;
+  gap: .25rem;
+  margin-bottom: .75rem;
+  padding: .25rem;
   border: 1px solid var(--line);
-  border-radius: .45rem;
-  background: var(--tint);
+  border-radius: .55rem;
+  background: var(--paper);
+  scroll-margin-top: 5.3rem;
+}
+.transport-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .55rem;
+  border-radius: .35rem;
+  color: var(--wood);
+  font-size: .92rem;
+  font-weight: 650;
   line-height: 1.4;
+  text-align: center;
   text-decoration: none;
 }
-.transport-jumps a:hover { border-color: #b49c86; }
-.transport-jumps span { color: var(--muted); font-size: .79rem; }
-.transport-columns {
+.transport-tabs a:hover { background: var(--tint); }
+.transport-tabs a[aria-selected="true"] { background: var(--wood); color: var(--surface); }
+.transport-panels {
   display: grid;
   gap: .75rem;
-  align-items: start;
 }
 .transport-panel {
   min-width: 0;
@@ -637,7 +642,6 @@ html:has(.guest-page) {
 }
 .transport-panel, .airport-guide, .airport-routes article { scroll-margin-top: 1.15rem; }
 .transport-panel h3 { margin-bottom: .65rem; }
-.transport-panel h4 { margin: 0 0 .25rem; font-size: .98rem; }
 .parking-notice {
   border-inline-start: 2px solid var(--wood);
   padding-inline-start: .75rem;
@@ -655,7 +659,7 @@ html:has(.guest-page) {
   border-radius: .55rem;
   background: var(--paper);
 }
-.parking-card h4 { margin: 0 0 .18rem; font-size: 1rem; }
+.parking-card h3 { margin: 0 0 .18rem; font-size: 1rem; }
 .parking-card p { color: var(--muted); font-size: .9rem; }
 .parking-facts { display: grid; gap: .2rem; font-size: .9rem; }
 .parking-facts > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem; }
@@ -762,9 +766,6 @@ html:has(.guest-page) {
   text-underline-offset: .27em;
 }
 
-@media (min-width: 800px) {
-  .transport-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 2.5rem); }
   .site-header { min-height: 4.45rem; }

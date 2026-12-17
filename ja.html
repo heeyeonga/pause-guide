@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=2687775dfa91">
+  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
-  <script type="module" src="assets/js/arrival.js?v=56c0f22d02fa"></script>
+  <script type="module" src="assets/js/arrival.js?v=02c5fa483437"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -247,7 +247,7 @@
           <span class="arrival-topic-label"><strong>アクセス</strong><span>龍頭駅1番出口</span></span>
         </summary>
         <div class="arrival-topic-body" id="arrival">
-          <p class="arrival-intro">地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約8分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
+          <p class="arrival-intro">地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約5分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
           <div class="address-panel" id="stay-address">
             <div class="arrival-address">
               <h4>宿泊先の住所</h4>
@@ -368,34 +368,27 @@
           <span class="arrival-topic-label"><strong>交通・駐車場</strong><span>地下鉄・空港からの交通・公共駐車場</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
-          <nav class="transport-jumps" aria-label="交通・駐車場">
-            <a href="#travel">
-              <strong>交通案内</strong>
-              <span>龍頭駅・仁川と金浦空港</span>
-            </a>
-            <a href="#parking">
-              <strong>駐車場案内</strong>
-              <span>敷地内駐車不可・近隣の駐車場</span>
-            </a>
-          </nav>
-          <div class="transport-columns">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
-              <h3 id="travel-title">交通案内</h3>
-              <h4>龍頭駅1番出口</h4>
-              <p>地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約8分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
+          <div class="transport-tabs" aria-label="交通・駐車場">
+            <a id="travel-tab" href="#travel">交通案内</a>
+            <a id="parking-tab" href="#parking">駐車場案内</a>
+          </div>
+          <div class="transport-panels">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
+              <h3>龍頭駅1番出口</h3>
+              <p>地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約5分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">龍頭駅からの徒歩ルート <span aria-hidden="true">↑</span></a>
                 <a class="place-link" href="#stay-address">地図で見る <span aria-hidden="true">↑</span></a>
               </div>
               <section class="airport-guide" id="airport" aria-labelledby="airport-title">
-                <h4 id="airport-title">空港からの交通</h4>
+                <h3 id="airport-title">空港からの交通</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h5>仁川空港 <span>ICN</span></h5>
+                    <h4>仁川空港 <span>ICN</span></h4>
                     <p>第1・第2ターミナルからソウル駅行きの空港鉄道（AREX）に乗車します。一般列車・直通列車ともにソウル駅に到着します。</p>
                   </article>
                   <article id="gimpo-airport">
-                    <h5>金浦空港 <span>GMP</span></h5>
+                    <h4>金浦空港 <span>GMP</span></h4>
                     <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
                   </article>
                 </div>
@@ -406,15 +399,14 @@
                 </div>
               </section>
             </section>
-            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
-              <h3 id="parking-title">駐車場案内</h3>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-tab">
               <div class="parking-notice">
                 <p><strong>宿泊施設の敷地内には駐車できません。</strong> お車でお越しの際は、下記の駐車場をご利用ください。</p>
                 <p>宿泊施設の正面は住民専用の指定駐車区画で、隣の高架橋手前は住民優先の駐車区画です。どちらにも駐車しないでください。無断駐車はレッカー移動される場合があります。</p>
               </div>
               <article class="parking-card">
                 <div>
-                  <h4>東大門区庁 駐車場</h4>
+                  <h3>東大門区庁 駐車場</h3>
                   <p lang="ko">서울 동대문구 천호대로 145</p>
                 </div>
                 <dl class="parking-facts">
@@ -425,7 +417,7 @@
               </article>
               <article class="parking-card">
                 <div>
-                  <h4>馬場畜産物市場 公共駐車場</h4>
+                  <h3>馬場畜産物市場 公共駐車場</h3>
                   <p lang="ko">서울 성동구 살곶이길 18</p>
                 </div>
                 <dl class="parking-facts">

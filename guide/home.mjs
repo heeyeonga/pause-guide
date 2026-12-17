@@ -308,34 +308,27 @@ ${renderWalkingRoute(key, escape)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('transport', concierge.transport, concierge.transportHint, escape)}
         <div class="arrival-topic-body" id="transport">
-          <nav class="transport-jumps" aria-label="${escape(concierge.transport)}">
-            <a href="#travel">
-              <strong>${escape(concierge.travelHeading)}</strong>
-              <span>${escape(concierge.travelHint)}</span>
-            </a>
-            <a href="#parking">
-              <strong>${escape(concierge.parkingHeading)}</strong>
-              <span>${escape(concierge.parkingHint)}</span>
-            </a>
-          </nav>
-          <div class="transport-columns">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-title">
-              <h3 id="travel-title">${escape(concierge.travelHeading)}</h3>
-              <h4>${escape(concierge.directionsHint)}</h4>
+          <div class="transport-tabs" aria-label="${escape(concierge.transport)}">
+            <a id="travel-tab" href="#travel">${escape(concierge.travelHeading)}</a>
+            <a id="parking-tab" href="#parking">${escape(concierge.parkingHeading)}</a>
+          </div>
+          <div class="transport-panels">
+            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
+              <h3>${escape(concierge.directionsHint)}</h3>
               <p>${escape(concierge.directionsNote)}</p>
               <div class="place-links">
                 <a class="place-link" href="#walking-steps">${escape(concierge.walkLink)} <span aria-hidden="true">↑</span></a>
                 <a class="place-link" href="#stay-address">${copy.map} <span aria-hidden="true">↑</span></a>
               </div>
               <section class="airport-guide" id="airport" aria-labelledby="airport-title">
-                <h4 id="airport-title">${escape(concierge.airport)}</h4>
+                <h3 id="airport-title">${escape(concierge.airport)}</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h5>${escape(concierge.incheon)} <span>ICN</span></h5>
+                    <h4>${escape(concierge.incheon)} <span>ICN</span></h4>
                     <p>${escape(concierge.incheonRoute)}</p>
                   </article>
                   <article id="gimpo-airport">
-                    <h5>${escape(concierge.gimpo)} <span>GMP</span></h5>
+                    <h4>${escape(concierge.gimpo)} <span>GMP</span></h4>
                     <p>${escape(concierge.gimpoRoute)}</p>
                   </article>
                 </div>
@@ -346,8 +339,7 @@ ${renderWalkingRoute(key, escape)}
                 </div>
               </section>
             </section>
-            <section class="transport-panel" id="parking" aria-labelledby="parking-title">
-              <h3 id="parking-title">${escape(concierge.parkingHeading)}</h3>
+            <section class="transport-panel" id="parking" aria-labelledby="parking-tab">
               <div class="parking-notice">
                 <p><strong>${escape(concierge.parkingRestriction)}</strong> ${escape(concierge.parkingNote)}</p>
                 <p>${escape(concierge.reservedParking)}</p>
@@ -356,7 +348,7 @@ ${parkingLocations.map(({ key, address, placeId }) => {
     const { name, hours, fee } = concierge.parkingLots[key];
     return `              <article class="parking-card">
                 <div>
-                  <h4>${escape(name)}</h4>
+                  <h3>${escape(name)}</h3>
                   <p lang="ko">${escape(address)}</p>
                 </div>
                 <dl class="parking-facts">
