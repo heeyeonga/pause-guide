@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=d56b162bd069">
+  <link rel="stylesheet" href="assets/css/home.css?v=fdc941282f4e">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
-  <script type="module" src="assets/js/address.js?v=94ed2180bfb5"></script>
+  <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
   <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
 </head>
 <body class="guest-page home-page" id="top">
@@ -158,18 +158,18 @@
       </ul>
       <p class="app-note">App availability depends on your store account’s country or region.</p>
       <h3 class="app-address-title">Address to enter in the app</h3>
-      <div class="copy-addresses" data-copied="Address copied." data-copy-manual="The address is selected. Use your device’s copy command.">
-          <div class="copy-address">
+      <div class="copy-fields" data-copied="Address copied." data-copy-manual="The address is selected. Use your device’s copy command.">
+          <div class="copy-field">
             <div>
-              <p class="address-language">Korean address</p>
-              <p class="address-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
+              <p class="copy-label">Korean address</p>
+              <p class="copy-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
             </div>
             <button class="copy-button" type="button" aria-label="Copy · Korean address" hidden>Copy</button>
           </div>
-          <div class="copy-address">
+          <div class="copy-field">
             <div>
-              <p class="address-language">English address</p>
-              <p class="address-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
+              <p class="copy-label">English address</p>
+              <p class="copy-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
             </div>
             <button class="copy-button" type="button" aria-label="Copy · English address" hidden>Copy</button>
           </div>
@@ -198,18 +198,18 @@
       <p class="app-note">App availability depends on your store account’s country or region.</p>
       <p class="app-note">In Baemin, change the language under My Baemin → Settings → Language.</p>
       <h3 class="app-address-title">Address to enter in the app</h3>
-      <div class="copy-addresses" data-copied="Address copied." data-copy-manual="The address is selected. Use your device’s copy command.">
-          <div class="copy-address">
+      <div class="copy-fields" data-copied="Address copied." data-copy-manual="The address is selected. Use your device’s copy command.">
+          <div class="copy-field">
             <div>
-              <p class="address-language">Korean address</p>
-              <p class="address-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
+              <p class="copy-label">Korean address</p>
+              <p class="copy-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
             </div>
             <button class="copy-button" type="button" aria-label="Copy · Korean address" hidden>Copy</button>
           </div>
-          <div class="copy-address">
+          <div class="copy-field">
             <div>
-              <p class="address-language">English address</p>
-              <p class="address-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
+              <p class="copy-label">English address</p>
+              <p class="copy-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
             </div>
             <button class="copy-button" type="button" aria-label="Copy · English address" hidden>Copy</button>
           </div>
@@ -233,18 +233,18 @@
         <div class="address-panel" id="stay-address">
           <div class="arrival-address">
             <h4>Address</h4>
-            <div class="copy-addresses" data-copied="Address copied." data-copy-manual="The address is selected. Use your device’s copy command.">
-          <div class="copy-address">
+            <div class="copy-fields" data-copied="Address copied." data-copy-manual="The address is selected. Use your device’s copy command.">
+          <div class="copy-field">
             <div>
-              <p class="address-language">Korean address</p>
-              <p class="address-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
+              <p class="copy-label">Korean address</p>
+              <p class="copy-value" lang="ko">서울특별시 동대문구 천호대로29가길 38-2, 1층</p>
             </div>
             <button class="copy-button" type="button" aria-label="Copy · Korean address" hidden>Copy</button>
           </div>
-          <div class="copy-address">
+          <div class="copy-field">
             <div>
-              <p class="address-language">English address</p>
-              <p class="address-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
+              <p class="copy-label">English address</p>
+              <p class="copy-value" lang="en">1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea</p>
             </div>
             <button class="copy-button" type="button" aria-label="Copy · English address" hidden>Copy</button>
           </div>
@@ -347,8 +347,9 @@
       </section>
       <section class="stay-part arrival-part" id="transport" aria-labelledby="transport-title">
         <h3 id="transport-title">Transport &amp; parking</h3>
-        <p>If you are arriving by car, message your host through your booking platform in advance to ask about parking.</p>
+        <p>On-site parking is unavailable. If you are driving, please use a nearby public car park.</p>
         <div class="place-links">
+          <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">Yongdu Reservoir Public Parking Lot <span aria-hidden="true">↗</span></a>
           <a class="place-link" href="#arrival">Getting here <span aria-hidden="true">↑</span></a>
           <a class="place-link" href="#airport">Airport transport <span aria-hidden="true">↓</span></a>
         </div>
@@ -378,7 +379,36 @@
       <h2 id="stay-title">After check-in</h2>
       <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
         <h3 id="wifi-title">First-floor Wi-Fi</h3>
-        <p>Use your phone camera to scan the QR code on the first-floor Wi-Fi sign in your room.</p>
+        <p>Choose either network in your phone’s Wi-Fi settings. Both use the same password.</p>
+        <div class="copy-fields" data-copied="Copied." data-copy-manual="The text is selected. Use your device’s copy command.">
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">5 GHz</p>
+              <p class="copy-value">SK_WiFiGIGA4D44_5G</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="Copy · 5 GHz" hidden>Copy</button>
+          </div>
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">2.4 GHz</p>
+              <p class="copy-value">SK_WiFiGIGA4D44_2.4G</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="Copy · 2.4 GHz" hidden>Copy</button>
+          </div>
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">Wi-Fi password</p>
+              <p class="copy-value">IUJ18@4371</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="Copy · Wi-Fi password" hidden>Copy</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+        <details class="fold wifi-qr">
+          <summary>View first-floor Wi-Fi QR codes</summary>
+          <img src="assets/home/wifi-1f.jpg" width="1080" height="1527" alt="View first-floor Wi-Fi QR codes" loading="lazy" decoding="async">
+          <p>Use your phone camera to scan the QR code on the first-floor Wi-Fi sign in your room.</p>
+        </details>
       </section>
       <section class="stay-part" id="facilities" aria-labelledby="facilities-title">
         <h3 id="facilities-title">Equipment guides</h3>

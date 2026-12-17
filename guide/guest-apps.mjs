@@ -68,13 +68,18 @@ const guideCopy = {
 
 export function renderCopyAddresses(key) {
   const copy = guideCopy[key];
-  return `<div class="copy-addresses" data-copied="${copy.copied}" data-copy-manual="${copy.manual}">
-${addresses.map(({ lang, value }) => `          <div class="copy-address">
+  return renderCopyFields(key, addresses.map((address) => ({ ...address, label: copy[address.lang] })), copy);
+}
+
+export function renderCopyFields(key, fields, { copied, manual }) {
+  const { copy } = guideCopy[key];
+  return `<div class="copy-fields" data-copied="${copied}" data-copy-manual="${manual}">
+${fields.map(({ lang, label, value }) => `          <div class="copy-field">
             <div>
-              <p class="address-language">${copy[lang]}</p>
-              <p class="address-value" lang="${lang}">${value}</p>
+              <p class="copy-label">${label}</p>
+              <p class="copy-value"${lang ? ` lang="${lang}"` : ''}>${value}</p>
             </div>
-            <button class="copy-button" type="button" aria-label="${copy.copy} · ${copy[lang]}" hidden>${copy.copy}</button>
+            <button class="copy-button" type="button" aria-label="${copy} · ${label}" hidden>${copy}</button>
           </div>`).join('\n')}
           <p class="copy-status" role="status"></p>
         </div>`;

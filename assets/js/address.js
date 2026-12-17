@@ -1,6 +1,6 @@
 for (const button of document.querySelectorAll('.copy-button')) {
-  const value = button.closest('.copy-address').querySelector('.address-value');
-  const group = button.closest('.copy-addresses');
+  const value = button.closest('.copy-field').querySelector('.copy-value');
+  const group = button.closest('.copy-fields');
   const status = group.querySelector('.copy-status');
   button.hidden = false;
   button.addEventListener('click', async () => {

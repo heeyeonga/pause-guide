@@ -2,7 +2,7 @@ import { homeCopy } from './home-content.mjs';
 import { renderLanguageMenu } from './language-menu.mjs';
 import { nearbyCopy, places } from './nearby-content.mjs';
 import { winterCopy, winterPlaces } from './winter-content.mjs';
-import { renderAppPanels, renderCopyAddresses, street } from './guest-apps.mjs';
+import { renderAppPanels, renderCopyAddresses, renderCopyFields, street } from './guest-apps.mjs';
 import { conciergeCopy } from './concierge-content.mjs';
 import { renderWalkingRoute } from './walking-route.mjs';
 
@@ -183,6 +183,11 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     [copy.wifiQuestion, copy.wifiSteps],
     [copy.heatingQuestion, copy.heatingAnswer],
   ];
+  const wifiFields = [
+    { label: '5 GHz', value: 'SK_WiFiGIGA4D44_5G' },
+    { label: '2.4 GHz', value: 'SK_WiFiGIGA4D44_2.4G' },
+    { label: concierge.wifiPassword, value: 'IUJ18@4371' },
+  ];
 
   return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle, [['weather', weatherScript], ['address', addressScript], ['guide-search', searchScript]])}
 <body class="guest-page home-page" id="top">
@@ -281,6 +286,7 @@ ${renderWalkingRoute(key, escape)}
         <h3 id="transport-title">${escape(concierge.transport)}</h3>
         <p>${escape(concierge.parkingNote)}</p>
         <div class="place-links">
+          <a class="place-link" href="https://www.dfmc.kr/course/announce/broad_vi.asp?id=1126">${escape(concierge.publicParking)} <span aria-hidden="true">↗</span></a>
           <a class="place-link" href="#arrival">${escape(concierge.directions)} <span aria-hidden="true">↑</span></a>
           <a class="place-link" href="#airport">${escape(concierge.airport)} <span aria-hidden="true">↓</span></a>
         </div>
@@ -310,7 +316,13 @@ ${renderWalkingRoute(key, escape)}
       <h2 id="stay-title">${copy.during}</h2>
       <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
         <h3 id="wifi-title">${copy.wifi}</h3>
-        <p>${copy.wifiSteps}</p>
+        <p>${escape(concierge.wifiConnect)}</p>
+        ${renderCopyFields(key, wifiFields, { copied: concierge.wifiCopied, manual: concierge.wifiCopyManual })}
+        <details class="fold wifi-qr">
+          <summary>${escape(concierge.wifiQr)}</summary>
+          <img src="assets/home/wifi-1f.jpg" width="1080" height="1527" alt="${escape(concierge.wifiQr)}" loading="lazy" decoding="async">
+          <p>${copy.wifiSteps}</p>
+        </details>
       </section>
       <section class="stay-part" id="facilities" aria-labelledby="facilities-title">
         <h3 id="facilities-title">${copy.facilities}</h3>

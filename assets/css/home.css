@@ -453,8 +453,8 @@ html:has(.guest-page) {
 .copy-button:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
 .app-note { margin-top: .45rem; color: var(--muted); font-size: .85rem; }
 .app-address-title { margin-top: 1.2rem; }
-.copy-addresses { margin-top: .45rem; }
-.copy-address {
+.copy-fields { margin-top: .45rem; }
+.copy-field {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -462,9 +462,9 @@ html:has(.guest-page) {
   padding-block: .55rem;
   border-block-start: 1px solid var(--line);
 }
-.copy-address > div { min-width: 0; }
-.address-language { color: var(--muted); font-size: .78rem; }
-.address-value { font-size: .92rem; font-weight: 590; user-select: all; }
+.copy-field > div { min-width: 0; }
+.copy-label { color: var(--muted); font-size: .78rem; }
+.copy-value { font-size: .92rem; font-weight: 590; user-select: all; }
 .copy-status { color: var(--wood); font-size: .82rem; }
 .arrival-address h4 { margin: 0; font-size: 1rem; }
 .arrival-intro { margin-bottom: .9rem; color: var(--muted); }
@@ -579,6 +579,9 @@ html:has(.guest-page) {
 .stay-part + .stay-part { margin-top: 1.55rem; }
 .stay-part h3, .contact-panel h3 { margin-bottom: .55rem; }
 .wifi-panel, .checkout-panel, .contact-panel { padding-block: .8rem; border-block-start: 1px solid var(--line); }
+.wifi-panel .copy-value { color: var(--ink); }
+.wifi-qr { margin-top: .55rem; }
+.wifi-qr img { width: min(100%, 29rem); height: auto; margin-bottom: .65rem; }
 .manual-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
