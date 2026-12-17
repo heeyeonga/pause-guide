@@ -692,7 +692,8 @@ html:has(.guest-page) {
   background: var(--tint);
 }
 .checkin-schedule dt { color: var(--wood); font-size: .8rem; }
-.checkin-schedule dd { margin-top: .15rem; font-weight: 640; }
+.checkin-schedule dd { margin-top: .15rem; font-weight: 640; word-break: keep-all; }
+.checkin-day { display: block; color: var(--muted); font-size: .79rem; font-weight: 400; }
 .door-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
