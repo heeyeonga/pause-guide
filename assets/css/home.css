@@ -593,7 +593,14 @@ html:has(.guest-page) {
   background: var(--surface);
 }
 .arrival-topic[open] { border-color: #b49c86; }
-.fold.arrival-topic > summary { min-height: 4.25rem; padding: .75rem .95rem; border-radius: inherit; }
+.fold.arrival-topic > summary {
+  min-height: 4.25rem;
+  padding: .75rem .95rem;
+  border-radius: var(--card-radius);
+  -webkit-tap-highlight-color: transparent;
+}
+.fold.arrival-topic > summary:active { background: var(--tint); }
+.fold.arrival-topic[open] > summary { border-radius: var(--card-radius) var(--card-radius) 0 0; }
 .arrival-topic-icon {
   display: grid;
   flex: none;
