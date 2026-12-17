@@ -192,9 +192,14 @@ ${renderManualInstructions(instructions)}${imageViewer(title, language, image)}$
     }));
   }
 }
-await output('index.html', renderLanguagePicker({ languages, logo: siteLogo, homeStyle, languageStyle }));
-for (const language of languages) {
-  await output(homePath(language.key), renderHome(language, { languages, appliances, logo: siteLogo, escape, homeStyle, languageStyle, weatherScript, addressScript, searchScript, arrivalScript }));
+const homePages = languages.map((language) => ({
+  language,
+  html: renderHome(language, { languages, appliances, logo: siteLogo, escape, homeStyle, languageStyle, weatherScript, addressScript, searchScript, arrivalScript }),
+}));
+const homeVersions = Object.fromEntries(homePages.map(({ language, html }) => [language.key, assetVersion(html)]));
+await output('index.html', renderLanguagePicker({ languages, logo: siteLogo, homeStyle, languageStyle, homeVersions }));
+for (const { language, html } of homePages) {
+  await output(homePath(language.key), html);
   await output(nearbyPath(language.key), renderNearby(language, { languages, logo: siteLogo, escape, homeStyle, languageStyle }));
 }
 

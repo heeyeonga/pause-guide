@@ -214,8 +214,11 @@ function siteFooter(copy) {
   </footer>`;
 }
 
-export function renderLanguagePicker({ languages, logo, homeStyle, languageStyle }) {
-  const links = languages.map(({ key, tag, name, flag }) => `        <li><a href="${homePath(key)}" lang="${tag}" hreflang="${tag}"><span class="language-flag" aria-hidden="true">${flag}</span> <span>${name}</span><span aria-hidden="true">›</span></a></li>`).join('\n');
+export function renderLanguagePicker({ languages, logo, homeStyle, languageStyle, homeVersions }) {
+  const links = languages.map(({ key, tag, name, flag }) => {
+    const href = `${homePath(key)}?v=${homeVersions[key]}`;
+    return `        <li><a href="${href}" lang="${tag}" hreflang="${tag}"><span class="language-flag" aria-hidden="true">${flag}</span> <span>${name}</span><span aria-hidden="true">›</span></a></li>`;
+  }).join('\n');
   return `${pageHeader('PAUSE · 숙소 가이드 / Guest guide', 'ko', homeStyle, languageStyle)}
 <body class="start">
   <header class="site-header wrap">${homeBrand(logo)}</header>
