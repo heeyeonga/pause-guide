@@ -8,6 +8,40 @@ const lot = '서울시 동대문구 용두동 39-515';
 const mapUrl = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(street)}`;
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
+const shortcutIcons = {
+  address: 'M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z',
+  door: 'M7.5 10V7a4.5 4.5 0 0 1 9 0v3 M6 10h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z M12 14v2.5',
+  wifi: 'M3 8.5a14 14 0 0 1 18 0 M6 12a9.5 9.5 0 0 1 12 0 M9 15.5a4.8 4.8 0 0 1 6 0 M12 19h.01',
+  ac: 'M4 5h16a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 14H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 5Z M6 11h12 M8 17v2 M12 17v3 M16 17v2',
+  waste: 'M4 6h16 M9 6V4h6v2 M6.5 6l1 14h9l1-14 M10 10v6 M14 10v6',
+  checkout: 'M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4',
+};
+
+function renderFrequentGuides(copy, key, acRoute, escape) {
+  const hints = copy.frequentGuides;
+  const links = [
+    { icon: 'address', href: '#stay-address', title: copy.address, hint: hints.address },
+    { icon: 'door', href: '#door-locks', title: copy.door, hint: hints.door },
+    { icon: 'wifi', href: '#wifi', title: 'Wi-Fi', hint: hints.wifi },
+    { icon: 'ac', href: `${acRoute}/${key}/`, title: hints.ac, hint: hints.acHint },
+    { icon: 'waste', href: '#waste', title: copy.waste, hint: hints.waste },
+    { icon: 'checkout', href: '#checkout', title: copy.checkOut, hint: hints.checkout },
+  ];
+  return `      <div class="frequent-guides">
+        <h3>${escape(hints.title)}</h3>
+        <ul class="frequent-guide-grid" role="list">
+${links.map(({ icon, href, title, hint }) => `          <li>
+            <a class="frequent-guide-link" href="${href}">
+              <span class="frequent-guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="${shortcutIcons[icon]}"/></svg>
+              </span>
+              <strong>${escape(title)}</strong>
+              <span class="frequent-guide-hint">${escape(hint)}</span>
+            </a>
+          </li>`).join('\n')}
+        </ul>
+      </div>`;
+}
 
 export function homePath(key) {
   return `${key}.html`;
@@ -100,6 +134,7 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   const winter = winterCopy[key];
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
+  const airConditioner = facilities.find(({ type }) => type === 'ac');
   const wasteGuides = appliances.filter(({ type }) => type === 'waste');
   const questions = [
     [copy.doorQuestion, copy.doorAnswer],
@@ -165,12 +200,7 @@ ${siteHeader(language, { languages, logo })}
           <span>${copy.deliveryService}</span>
         </a>
       </div>
-      <div class="quick-pills">
-        <a href="#door-locks">${copy.door}</a>
-        <a href="#wifi">Wi-Fi</a>
-        <a href="#waste">${copy.waste}</a>
-        <a href="#checkout">${copy.checkOut}</a>
-      </div>
+${renderFrequentGuides(copy, key, airConditioner.route, escape)}
     </nav>
 ${renderAppPanels(key)}
     <section class="section room-tour" id="tour" aria-labelledby="tour-title">
@@ -182,7 +212,7 @@ ${renderAppPanels(key)}
     </section>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">${copy.arrival}</h2>
-      <div class="address-panel">
+      <div class="address-panel" id="stay-address">
         <div class="arrival-address">
           <h3>${copy.address}</h3>
           ${renderCopyAddresses(key)}
