@@ -9,11 +9,13 @@ const downloads = {
   taxi: [
     {
       name: 'Uber Taxi',
+      icon: 'assets/brand/uber-taxi-icon.png',
       ios: 'https://apps.apple.com/kr/app/id368677368',
       android: 'https://play.google.com/store/apps/details?id=com.ubercab',
     },
     {
       name: 'k.ride',
+      icon: 'assets/brand/kride-icon.png',
       ios: 'https://apps.apple.com/app/id6474654222',
       android: 'https://play.google.com/store/apps/details?id=com.kakaomobility.kride',
     },
@@ -95,7 +97,7 @@ export function renderAppPanels(key) {
         ? 'https://apps.apple.com/cn/app/id368677368'
         : app.ios;
       return `        <li>
-          <strong>${title}</strong>
+          <strong>${title}</strong>${app.icon ? `\n          <img class="app-icon" src="${app.icon}" width="72" height="72" alt="" loading="lazy" decoding="async">` : ''}
           <span class="store-links">
             <a href="${ios}" aria-label="${title} · App Store">App Store</a>
             <a href="${app.android}" aria-label="${title} · Google Play">Google Play</a>

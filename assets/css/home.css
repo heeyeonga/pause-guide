@@ -436,6 +436,14 @@ html:has(.guest-page) {
   border-block-start: 1px solid var(--line);
 }
 .app-downloads li:last-child { border-block-end: 1px solid var(--line); }
+#taxi-apps .app-downloads li {
+  display: grid;
+  justify-content: normal;
+  justify-items: start;
+  gap: .65rem;
+  padding-block: .9rem;
+}
+.app-icon { display: block; object-fit: contain; border-radius: .85rem; }
 .store-links { display: flex; flex-wrap: wrap; gap: .4rem; }
 .store-links a, .copy-button:not([hidden]) {
   display: inline-flex;
