@@ -148,6 +148,7 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
   border-block: 1px solid var(--line);
   background: #f3ece3;
 }
+.manual-instructions:lang(ko) { word-break: keep-all; }
 .manual-instructions h2, .diagram-title { margin: 0; font-size: 1.07rem; font-weight: 650; }
 .manual-instructions ol { margin: .55rem 0; padding-inline-start: 1.35rem; }
 .manual-instructions li + li { margin-top: .32rem; }
