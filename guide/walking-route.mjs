@@ -1,6 +1,6 @@
-const walkingRoute = {
+export const walkingRoute = {
   ko: {
-    label: '사진으로 보는 용두역 도보 안내',
+    label: '용두역에서 파우제까지 · 도보 사진',
     steps: [
       '용두역 1번 출구 에스컬레이터를 타고 지상으로 나오세요.',
       '지상에 나오면 왼쪽으로 돌아 횡단보도를 건너세요.',
@@ -15,7 +15,7 @@ const walkingRoute = {
     ],
   },
   en: {
-    label: 'Photo guide from Yongdu Station',
+    label: 'Walk from Yongdu Station to PAUSE · Photo guide',
     steps: [
       'Take the Exit 1 escalator up to street level.',
       'At street level, turn left and use the crosswalk.',
@@ -30,7 +30,7 @@ const walkingRoute = {
     ],
   },
   'zh-cn': {
-    label: '龙头站步行图解',
+    label: '从龙头站步行至 PAUSE · 图解',
     steps: [
       '从龙头站 1 号出口乘自动扶梯到地面。',
       '到地面后左转，走人行横道过马路。',
@@ -45,7 +45,7 @@ const walkingRoute = {
     ],
   },
   ja: {
-    label: '写真で見る龍頭駅からの徒歩ルート',
+    label: '龍頭駅からPAUSEまでの徒歩ルート（写真付き）',
     steps: [
       '龍頭駅1番出口のエスカレーターで地上に出ます。',
       '地上に出たら左に曲がり、横断歩道を渡ります。',
@@ -61,11 +61,13 @@ const walkingRoute = {
   },
 };
 
-export function renderWalkingRoute(key, escape) {
+export function renderWalkingRoute(key, { exitNotice, standardWalk }, escape) {
   const { label, steps } = walkingRoute[key];
-  return `        <details class="fold walking-route" id="walking-route">
-          <summary>${escape(label)}</summary>
-          <ol class="walking-steps" id="walking-steps">
+  return `              <details class="fold travel-card walking-route" id="walking-route">
+                <summary>${escape(label)}</summary>
+                <p class="arrival-exit-notice">${escape(exitNotice)}</p>
+                <p class="arrival-intro">${escape(standardWalk)}</p>
+                <ol class="walking-steps" id="walking-steps">
 ${steps.map((step, index) => {
     // The photos are evenly spaced in the original 900 × 7950 guide.
     const portrait = index === 0 || index === steps.length - 1;
@@ -74,13 +76,13 @@ ${steps.map((step, index) => {
     const width = portrait ? 296 : 528;
     const height = 394;
     const frame = `--photo-ratio:${width}/${height};--photo-width:${900 / width * 100}%;--photo-left:${-left / width * 100}%;--photo-top:${-top / height * 100}%`;
-    return `            <li>
-              <p>${escape(step)}</p>
-              <div class="walk-photo${portrait ? ' walk-photo--portrait' : ''}" style="${frame}">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>`;
+    return `                  <li>
+                    <p>${escape(step)}</p>
+                    <div class="walk-photo${portrait ? ' walk-photo--portrait' : ''}" style="${frame}">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>`;
   }).join('\n')}
-          </ol>
-        </details>`;
+                </ol>
+              </details>`;
 }

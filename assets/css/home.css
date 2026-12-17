@@ -494,7 +494,6 @@ html:has(.guest-page) {
 .copy-status { color: var(--wood); font-size: .82rem; }
 .arrival-address h4 { margin: 0; font-size: 1rem; }
 .arrival-intro { margin-bottom: .9rem; color: var(--muted); }
-.walking-route { margin-top: .9rem; }
 .walking-steps {
   margin: 0;
   padding: 0 0 .8rem 1.65rem;
@@ -680,6 +679,7 @@ html:has(.guest-page) {
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
 }
+.travel-card.walking-route { margin-top: .7rem; padding-block: .25rem; }
 .travel-card h3 { margin-bottom: .35rem; font-size: 1.15rem; }
 .airport-routes {
   display: grid;
@@ -747,7 +747,6 @@ html:has(.guest-page) {
   font-weight: 650;
 }
 .airport-stop p { font-size: .9rem; line-height: 1.6; }
-.airport-walk-link { margin-top: .8rem; }
 .parking-notice {
   border-inline-start: 2px solid var(--wood);
   padding-inline-start: .75rem;

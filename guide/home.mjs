@@ -4,7 +4,7 @@ import { nearbyCopy, places } from './nearby-content.mjs';
 import { winterCopy, winterPlaces } from './winter-content.mjs';
 import { renderAppPanels, renderCopyAddresses, renderCopyFields, shortEnglishAddress, street } from './guest-apps.mjs';
 import { conciergeCopy } from './concierge-content.mjs';
-import { renderWalkingRoute } from './walking-route.mjs';
+import { renderWalkingRoute, walkingRoute } from './walking-route.mjs';
 
 const lot = '서울시 동대문구 용두동 39-515';
 const mapQuery = encodeURIComponent(street);
@@ -110,10 +110,8 @@ ${stops.map(({ color, station, signage, line, direction, instruction }) => `    
                       </li>`).join('\n')}
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">${escape(concierge.directionsHint)}</strong>${stationSign('용두역 1번 출구')}
-                        <p>${escape(concierge.exitNotice)}</p>
                       </li>
                     </ol>
-                    <a class="map-link airport-walk-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
                   </details>`;
 }
 
@@ -255,7 +253,8 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     { icon: 'faq', href: '#help', title: copy.faq, keywords: 'FAQ 질문 답변 questions answers 问答 よくある質問' },
   ];
   const searchLinks = [
-    { href: '#arrival', title: concierge.directions, hint: concierge.directionsHint, keywords: '주소 길찾기 지도 네이버맵 구글맵 오시는길 약도 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 address Naver Google map directions 住宿地址 地图 路线 龙头站 1号出口 住所 地図 龍頭駅 1番出口' },
+    { href: '#arrival', title: concierge.directions, keywords: '주소 길찾기 지도 네이버맵 구글맵 찾아오는 길 오시는길 약도 address Naver Google map directions 住宿地址 地图 路线 住所 地図 アクセス' },
+    { href: '#walking-route', title: walkingRoute[key].label, hint: concierge.directionsHint, keywords: '용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 walking 龙头站 1号出口 步行 龍頭駅 1番出口 徒歩' },
     { href: '#luggage', title: concierge.luggage, hint: concierge.luggageHint, keywords: '짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
     { href: '#checkout-luggage', title: concierge.luggageAfterCheckout, hint: concierge.locker.title, keywords: '체크아웃 퇴실 보관함 용두역 또타라커 luggage locker T-Locker 退房 龙头站 ロッカー' },
     { href: '#airport', title: concierge.airport, hint: concierge.airportHint, keywords: '인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港' },
@@ -354,10 +353,9 @@ ${renderAppPanels(key)}
         </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
-        ${arrivalSummary('directions', concierge.directions, concierge.directionsHint, escape)}
+        ${arrivalSummary('directions', concierge.directions, `${concierge.naverMap} · ${concierge.googleMaps}`, escape)}
         <div class="arrival-topic-body" id="arrival">
-          <p class="arrival-exit-notice">${escape(concierge.exitNotice)}</p>
-          <p class="arrival-intro">${escape(concierge.standardWalk)} ${escape(concierge.taxiAddressNote)}</p>
+          <p class="arrival-intro">${escape(concierge.taxiAddressNote)}</p>
           <div class="address-panel" id="stay-address">
             <div class="arrival-address">
               <h4>${copy.address}</h4>
@@ -370,7 +368,6 @@ ${renderAppPanels(key)}
               <a class="map-link" href="${escape(googleMapsUrl)}">${escape(concierge.googleMaps)} <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-${renderWalkingRoute(key, escape)}
         </div>
       </details>
       <details class="fold arrival-topic" name="arrival-topics">
@@ -405,6 +402,7 @@ ${renderWalkingRoute(key, escape)}
 ${airportRoutes.map((route) => renderAirportRoute(route, concierge, key, escape)).join('\n')}
                 </div>
               </section>
+${renderWalkingRoute(key, concierge, escape)}
             </section>
             <section class="transport-panel" id="parking" aria-labelledby="parking-tab">
               <div class="parking-notice">

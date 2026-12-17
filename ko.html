@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=7805cff129aa">
+  <link rel="stylesheet" href="assets/css/home.css?v=157910dce703">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -87,7 +87,8 @@
       <div class="guide-search-results" id="guide-search-results" data-count="검색 결과 {count}개" data-empty="검색 결과가 없어요. 다른 검색어로 찾아보세요." hidden>
         <p role="status"></p>
         <ul>
-          <li data-keywords="용두역 1번 출구 주소 길찾기 지도 네이버맵 구글맵 오시는길 약도 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 address Naver Google map directions 住宿地址 地图 路线 龙头站 1号出口 住所 地図 龍頭駅 1番出口" hidden><a href="#arrival">찾아오는 길<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="주소 길찾기 지도 네이버맵 구글맵 찾아오는 길 오시는길 약도 address Naver Google map directions 住宿地址 地图 路线 住所 地図 アクセス" hidden><a href="#arrival">숙소 주소·지도<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="용두역 1번 출구 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 walking 龙头站 1号出口 步行 龍頭駅 1番出口 徒歩" hidden><a href="#walking-route">용두역에서 파우제까지 · 도보 사진<span aria-hidden="true">→</span></a></li>
           <li data-keywords="체크인 전 · 1·2층 공용 짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり" hidden><a href="#luggage">짐 보관<span aria-hidden="true">→</span></a></li>
           <li data-keywords="용두역 물품보관함 · 또타라커 체크아웃 퇴실 보관함 용두역 또타라커 luggage locker T-Locker 退房 龙头站 ロッカー" hidden><a href="#checkout-luggage">체크아웃 후 짐 보관<span aria-hidden="true">→</span></a></li>
           <li data-keywords="인천 · 김포 인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港" hidden><a href="#airport">공항 교통편<span aria-hidden="true">→</span></a></li>
@@ -116,7 +117,7 @@
         <li>
           <a class="stay-stage" href="#before-stay">
             <span class="stay-stage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4"/></svg></span>
-            <span class="stay-stage-copy"><strong>체크인 전</strong><span>찾아오는 길 · 공항 교통편 · 셀프 체크인 · 짐 보관</span></span>
+            <span class="stay-stage-copy"><strong>체크인 전</strong><span>숙소 주소 · 교통편 · 셀프 체크인 · 짐 보관</span></span>
             <span class="stay-stage-arrow" aria-hidden="true">→</span>
           </a>
         </li>
@@ -255,11 +256,10 @@
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
           <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></span>
-          <span class="arrival-topic-label"><strong>찾아오는 길</strong><span>용두역 1번 출구</span></span>
+          <span class="arrival-topic-label"><strong>숙소 주소·지도</strong><span>네이버 지도 · 구글 지도</span></span>
         </summary>
         <div class="arrival-topic-body" id="arrival">
-          <p class="arrival-exit-notice">현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
-          <p class="arrival-intro">2호선 용두역 3번 출구에서 파우제까지 도보 약 5분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
+          <p class="arrival-intro">택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
           <div class="address-panel" id="stay-address">
             <div class="arrival-address">
               <h4>숙소 주소</h4>
@@ -288,71 +288,6 @@
               <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">구글 지도 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-        <details class="fold walking-route" id="walking-route">
-          <summary>사진으로 보는 용두역 도보 안내</summary>
-          <ol class="walking-steps" id="walking-steps">
-            <li>
-              <p>용두역 1번 출구 에스컬레이터를 타고 지상으로 나오세요.</p>
-              <div class="walk-photo walk-photo--portrait" style="--photo-ratio:296/394;--photo-width:304.05405405405406%;--photo-left:-102.02702702702702%;--photo-top:-420.55837563451774%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>지상에 나오면 왼쪽으로 돌아 횡단보도를 건너세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-580.4568527918781%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>동대문구청을 왼쪽에 두고 큰길을 따라 직진하세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-740.3553299492386%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>왼쪽의 세븐일레븐을 지나 계속 직진하세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-900.253807106599%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>철길 다리를 건너기 직전에 왼쪽으로 도세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1060.1522842639595%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>다음 교차로에서 다시 왼쪽으로 돌아 주택가 골목에 들어가세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1220.0507614213197%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>왼쪽에 초록색 대문이 있는 붉은 벽돌집을 지나 조금 더 걸으세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1379.9492385786803%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>붉은 벽돌 벽에 그려진 흰 화살표를 찾으세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1539.8477157360405%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>두 붉은 벽돌 건물 사이의 좁은 골목으로 들어가세요.</p>
-              <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1699.7461928934013%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-            <li>
-              <p>파란색 38-2 주소 표지판 옆 갈색 대문이 파우제 입구예요.</p>
-              <div class="walk-photo walk-photo--portrait" style="--photo-ratio:296/394;--photo-width:304.05405405405406%;--photo-left:-102.02702702702702%;--photo-top:-1859.6446700507613%">
-                <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
-              </div>
-            </li>
-          </ol>
-        </details>
         </div>
       </details>
       <details class="fold arrival-topic" name="arrival-topics">
@@ -389,7 +324,7 @@
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
           <span class="arrival-topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg></span>
-          <span class="arrival-topic-label"><strong>교통·주차</strong><span>지하철 · 공항 교통편 · 공영주차장</span></span>
+          <span class="arrival-topic-label"><strong>교통·주차</strong><span>공항 교통편 · 용두역 도보 · 공영주차장</span></span>
         </summary>
         <div class="arrival-topic-body" id="transport">
           <div class="transport-tabs" aria-label="교통·주차">
@@ -400,7 +335,7 @@
             <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">공항 교통편</h3>
-                <p>공항에서 용두역까지 지하철로 온 뒤, 1번 출구에서 파우제까지 걸어오세요.</p>
+                <p>출발 공항의 환승 경로를 확인하고, 용두역 1번 출구부터는 아래 도보 안내를 따라오세요.</p>
                 <div class="airport-routes">
                   <details class="fold airport-route" id="incheon-airport" name="airport-routes">
                     <summary><span>인천공항에서 용두역까지 <span class="airport-code">ICN</span></span></summary>
@@ -431,10 +366,8 @@
                       </li>
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">용두역 1번 출구</strong>
-                        <p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
                       </li>
                     </ol>
-                    <a class="map-link airport-walk-link" href="#walking-steps">용두역 1번 출구 → 파우제 도보 사진 보기</a>
                   </details>
                   <details class="fold airport-route" id="gimpo-airport" name="airport-routes">
                     <summary><span>김포공항에서 용두역까지 <span class="airport-code">GMP</span></span></summary>
@@ -465,13 +398,78 @@
                       </li>
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">용두역 1번 출구</strong>
-                        <p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
                       </li>
                     </ol>
-                    <a class="map-link airport-walk-link" href="#walking-steps">용두역 1번 출구 → 파우제 도보 사진 보기</a>
                   </details>
                 </div>
               </section>
+              <details class="fold travel-card walking-route" id="walking-route">
+                <summary>용두역에서 파우제까지 · 도보 사진</summary>
+                <p class="arrival-exit-notice">현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
+                <p class="arrival-intro">2호선 용두역 3번 출구에서 파우제까지 도보 약 5분이에요.</p>
+                <ol class="walking-steps" id="walking-steps">
+                  <li>
+                    <p>용두역 1번 출구 에스컬레이터를 타고 지상으로 나오세요.</p>
+                    <div class="walk-photo walk-photo--portrait" style="--photo-ratio:296/394;--photo-width:304.05405405405406%;--photo-left:-102.02702702702702%;--photo-top:-420.55837563451774%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>지상에 나오면 왼쪽으로 돌아 횡단보도를 건너세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-580.4568527918781%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>동대문구청을 왼쪽에 두고 큰길을 따라 직진하세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-740.3553299492386%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>왼쪽의 세븐일레븐을 지나 계속 직진하세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-900.253807106599%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>철길 다리를 건너기 직전에 왼쪽으로 도세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1060.1522842639595%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>다음 교차로에서 다시 왼쪽으로 돌아 주택가 골목에 들어가세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1220.0507614213197%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>왼쪽에 초록색 대문이 있는 붉은 벽돌집을 지나 조금 더 걸으세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1379.9492385786803%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>붉은 벽돌 벽에 그려진 흰 화살표를 찾으세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1539.8477157360405%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>두 붉은 벽돌 건물 사이의 좁은 골목으로 들어가세요.</p>
+                    <div class="walk-photo" style="--photo-ratio:528/394;--photo-width:170.45454545454547%;--photo-left:-35.22727272727273%;--photo-top:-1699.7461928934013%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                  <li>
+                    <p>파란색 38-2 주소 표지판 옆 갈색 대문이 파우제 입구예요.</p>
+                    <div class="walk-photo walk-photo--portrait" style="--photo-ratio:296/394;--photo-width:304.05405405405406%;--photo-left:-102.02702702702702%;--photo-top:-1859.6446700507613%">
+                      <img src="assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy" decoding="async">
+                    </div>
+                  </li>
+                </ol>
+              </details>
             </section>
             <section class="transport-panel" id="parking" aria-labelledby="parking-tab">
               <div class="parking-notice">
