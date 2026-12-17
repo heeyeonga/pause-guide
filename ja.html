@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=fbf0e4cc3536">
+  <link rel="stylesheet" href="assets/css/home.css?v=3d7ff4d3ba1b">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=94ed2180bfb5"></script>
+  <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -77,44 +78,66 @@
       <a class="winter-link" href="nearby-ja.html#winter">5か所を見る <span aria-hidden="true">→</span></a>
     </section>
     <nav class="quick-links" id="quick-links" aria-labelledby="quick-links-title">
-      <h2 id="quick-links-title">今、何をお探しですか？</h2>
-      <div class="journey-links">
-        <a class="journey-card journey-card--arrival" href="#arrival">
-          <strong>チェックイン前</strong>
-          <span>アクセス・セルフチェックイン</span>
-        </a>
-        <a class="journey-card" href="#stay">
-          <strong>チェックイン後</strong>
-          <span>Wi-Fi・設備・チェックアウト</span>
-        </a>
-        <a class="journey-card journey-card--service" href="#taxi-apps">
-          <strong>タクシー・移動</strong>
-          <span>Uber · k.ride</span>
-        </a>
-        <a class="journey-card journey-card--service" href="#delivery-apps">
-          <strong>フードデリバリー</strong>
-          <span>Shuttle · Baemin</span>
-        </a>
+      <h2 id="quick-links-title">何をお手伝いできますか？</h2>
+      <p class="quick-links-intro">ご滞在に必要な情報をすぐに探せます。</p>
+      <form class="guide-search" role="search" aria-label="検索" hidden>
+        <input type="search" aria-label="チェックイン、交通、Wi-Fiを検索" placeholder="チェックイン、交通、Wi-Fiを検索" autocomplete="off" aria-controls="guide-search-results">
+        <button type="submit">検索</button>
+      </form>
+      <div class="guide-search-results" id="guide-search-results" data-count="検索結果 {count}件" data-empty="案内が見つかりませんでした。別の言葉でお試しください。" hidden>
+        <p role="status"></p>
+        <ul>
+          <li data-keywords="宿泊先の住所・地図 주소 길찾기 지도 오시는길 약도 address map directions 住宿地址 地图 路线 住所 地図" hidden><a href="#arrival">アクセス<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="午後4時から 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">チェックイン<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="ホストへ確認 짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり" hidden><a href="#luggage">荷物預かり<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="接続方法 와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード" hidden><a href="#wifi">Wi-Fi<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="午前11時まで 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">チェックアウト<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="仁川・金浦 인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港" hidden><a href="#airport">空港からの交通<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="先に住宅の正門を開け、その先にある PAUSE 1階の玄関ドアからお入りください。開け方は到着時のご案内にあります。 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">ドアロック<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川空港<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦空港<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="Uber · k.ride" hidden><a href="#taxi-apps">タクシー・移動<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="Shuttle · Baemin" hidden><a href="#delivery-apps">フードデリバリー<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">ゴミの出し方<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/ja/">エアコンの使い方<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="heating/ja/">暖房の操作方法<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="heating/2f-room/ja/">2階客室の床暖房ガイド<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="ceiling-fan/ja/">シーリングファン（照明付き）操作ガイド<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="tv/ja/">テレビリモコンの使い方<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="waste/ja/">生ゴミの処理方法<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="waste/outdoor/ja/">屋外でのゴミの出し方<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="washer/ja/">洗濯機の使い方<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="dryer/ja/">乾燥機の使い方<span aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
       <div class="frequent-guides">
         <h3>よく使う案内</h3>
         <ul class="frequent-guide-grid" role="list">
           <li>
-            <a class="frequent-guide-link" href="#stay-address">
+            <a class="frequent-guide-link" href="#arrival">
               <span class="frequent-guide-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
               </span>
-              <strong>宿泊先の住所</strong>
-              <span class="frequent-guide-hint">韓国語・英語をコピー</span>
+              <strong>アクセス</strong>
+              <span class="frequent-guide-hint">宿泊先の住所・地図</span>
             </a>
           </li>
           <li>
-            <a class="frequent-guide-link" href="#door-locks">
+            <a class="frequent-guide-link" href="#check-in">
               <span class="frequent-guide-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3 M6 10h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z M12 14v2.5"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4"/></svg>
               </span>
-              <strong>ドアロック</strong>
-              <span class="frequent-guide-hint">玄関の開け方</span>
+              <strong>チェックイン</strong>
+              <span class="frequent-guide-hint">午後4時から</span>
+            </a>
+          </li>
+          <li>
+            <a class="frequent-guide-link" href="#luggage">
+              <span class="frequent-guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M6 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M9 10v7 M15 10v7"/></svg>
+              </span>
+              <strong>荷物預かり</strong>
+              <span class="frequent-guide-hint">ホストへ確認</span>
             </a>
           </li>
           <li>
@@ -127,24 +150,6 @@
             </a>
           </li>
           <li>
-            <a class="frequent-guide-link" href="ac/ja/">
-              <span class="frequent-guide-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 14H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 5Z M6 11h12 M8 17v2 M12 17v3 M16 17v2"/></svg>
-              </span>
-              <strong>エアコン</strong>
-              <span class="frequent-guide-hint">リモコンの使い方</span>
-            </a>
-          </li>
-          <li>
-            <a class="frequent-guide-link" href="#waste">
-              <span class="frequent-guide-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16 M9 6V4h6v2 M6.5 6l1 14h9l1-14 M10 10v6 M14 10v6"/></svg>
-              </span>
-              <strong>ゴミの出し方</strong>
-              <span class="frequent-guide-hint">屋内・屋外の分別</span>
-            </a>
-          </li>
-          <li>
             <a class="frequent-guide-link" href="#checkout">
               <span class="frequent-guide-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4"/></svg>
@@ -153,7 +158,20 @@
               <span class="frequent-guide-hint">午前11時まで</span>
             </a>
           </li>
+          <li>
+            <a class="frequent-guide-link" href="#airport">
+              <span class="frequent-guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3c-.9 0-1.5.9-1.5 2v5L4 14v2l6.5-2v4l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-4l6.5 2v-2l-6.5-4V5c0-1.1-.6-2-1.5-2Z"/></svg>
+              </span>
+              <strong>空港からの交通</strong>
+              <span class="frequent-guide-hint">仁川・金浦</span>
+            </a>
+          </li>
         </ul>
+      </div>
+      <div class="service-links">
+        <a href="#taxi-apps">タクシー・移動 <span aria-hidden="true">→</span></a>
+        <a href="#delivery-apps">フードデリバリー <span aria-hidden="true">→</span></a>
       </div>
     </nav>
     <section class="app-panel" id="taxi-apps" aria-labelledby="taxi-apps-title">
@@ -245,7 +263,8 @@
       </a>
     </section>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
-      <h2 id="arrival-title">到着時のご案内</h2>
+      <h2 id="arrival-title">アクセス</h2>
+      <p class="arrival-intro">地下鉄1号線の祭基洞駅で下車し、下の地図でPAUSEの場所をご確認ください。タクシーでは運転手に韓国語の住所をお見せください。</p>
       <div class="address-panel" id="stay-address">
         <div class="arrival-address">
           <h3>宿泊先の住所</h3>
@@ -271,19 +290,46 @@
         </div>
         <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">地図で見る<span aria-hidden="true">↗</span></a>
       </div>
-      <details class="fold door-fold" id="door-locks" open>
-        <summary>ドアロック</summary>
-        <div class="door-grid">
-          <article class="door-card">
-            <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
-            <div class="door-copy"><h3>1. 住宅の正門</h3><p>カバーを上にスライドして暗証番号を入力し、カバーを下に戻してください。</p></div>
+      <section class="stay-part arrival-part" id="check-in" aria-labelledby="check-in-title">
+        <h3 id="check-in-title">チェックイン</h3>
+        <p>午後4時からセルフチェックインが可能です。2か所の玄関の開け方は下記をご覧ください。</p>
+        <details class="fold door-fold" id="door-locks" open>
+          <summary>ドアロック</summary>
+          <div class="door-grid">
+            <article class="door-card">
+              <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
+              <div class="door-copy"><h4>1. 住宅の正門</h4><p>カバーを上にスライドして暗証番号を入力し、カバーを下に戻してください。</p></div>
+            </article>
+            <article class="door-card">
+              <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
+              <div class="door-copy"><h4>2. PAUSE 1階の玄関ドア</h4><p>画面をタッチして数字キーが点灯したら、暗証番号を入力してください。</p></div>
+            </article>
+          </div>
+        </details>
+      </section>
+      <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
+        <h3 id="luggage-title">荷物預かり</h3>
+        <p>チェックイン前やチェックアウト後に荷物を預けたい場合は、予約サイトのメッセージ機能から事前にホストへご確認ください。</p>
+      </section>
+      <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
+        <h3 id="airport-title">空港からの交通</h3>
+        <div class="airport-routes">
+          <article id="incheon-airport">
+            <h4>仁川空港 <span>ICN</span></h4>
+            <p>第1・第2ターミナルからソウル駅行きの空港鉄道（AREX）に乗車します。一般列車・直通列車ともにソウル駅に到着します。</p>
           </article>
-          <article class="door-card">
-            <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
-            <div class="door-copy"><h3>2. PAUSE 1階の玄関ドア</h3><p>画面をタッチして数字キーが点灯したら、暗証番号を入力してください。</p></div>
+          <article id="gimpo-airport">
+            <h4>金浦空港 <span>GMP</span></h4>
+            <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
           </article>
         </div>
-      </details>
+        <p>ソウル駅で地下鉄1号線の清凉里方面に乗り換え、祭基洞駅で下車します。PAUSEの場所は下の地図でご確認ください。</p>
+        <div class="place-links">
+          <a class="place-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内 <span aria-hidden="true">↗</span></a>
+          <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図 <span aria-hidden="true">↗</span></a>
+          <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">地図で見る <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </section>
     <section class="section stay" id="stay" aria-labelledby="stay-title">
       <h2 id="stay-title">チェックイン後</h2>

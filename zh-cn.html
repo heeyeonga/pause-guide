@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=fbf0e4cc3536">
+  <link rel="stylesheet" href="assets/css/home.css?v=3d7ff4d3ba1b">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=94ed2180bfb5"></script>
+  <script type="module" src="assets/js/guide-search.js?v=f577a107437f"></script>
 </head>
 <body class="guest-page home-page" id="top">
   <div class="welcome-photo" aria-hidden="true"><img class="hero-photo" src="assets/home/pause-room-800.webp"
@@ -77,44 +78,66 @@
       <a class="winter-link" href="nearby-zh-cn.html#winter">查看 5 个去处 <span aria-hidden="true">→</span></a>
     </section>
     <nav class="quick-links" id="quick-links" aria-labelledby="quick-links-title">
-      <h2 id="quick-links-title">现在需要什么帮助？</h2>
-      <div class="journey-links">
-        <a class="journey-card journey-card--arrival" href="#arrival">
-          <strong>入住前</strong>
-          <span>抵达路线与自助入住</span>
-        </a>
-        <a class="journey-card" href="#stay">
-          <strong>入住后</strong>
-          <span>Wi-Fi、设备使用与退房</span>
-        </a>
-        <a class="journey-card journey-card--service" href="#taxi-apps">
-          <strong>打车出行</strong>
-          <span>Uber · k.ride</span>
-        </a>
-        <a class="journey-card journey-card--service" href="#delivery-apps">
-          <strong>餐饮外卖</strong>
-          <span>Shuttle · Baemin</span>
-        </a>
+      <h2 id="quick-links-title">有什么可以帮您？</h2>
+      <p class="quick-links-intro">快速找到入住所需的信息。</p>
+      <form class="guide-search" role="search" aria-label="搜索" hidden>
+        <input type="search" aria-label="搜索入住、交通、Wi-Fi" placeholder="搜索入住、交通、Wi-Fi" autocomplete="off" aria-controls="guide-search-results">
+        <button type="submit">搜索</button>
+      </form>
+      <div class="guide-search-results" id="guide-search-results" data-count="找到 {count} 项结果" data-empty="没有找到相关指南，请尝试其他关键词。" hidden>
+        <p role="status"></p>
+        <ul>
+          <li data-keywords="住宿地址与地图 주소 길찾기 지도 오시는길 약도 address map directions 住宿地址 地图 路线 住所 地図" hidden><a href="#arrival">如何到达<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="下午 4:00 起 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">入住<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="请咨询房东 짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり" hidden><a href="#luggage">行李寄存<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="连接方法 와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード" hidden><a href="#wifi">Wi-Fi<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="上午 11:00 前 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">退房<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="仁川 · 金浦 인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港" hidden><a href="#airport">机场交通<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="先打开住宅大门，再从里面的 PAUSE 一楼入口进入。两扇门的开锁方法请查看抵达指南。 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">门锁<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川机场<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦机场<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="Uber · k.ride" hidden><a href="#taxi-apps">打车出行<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="Shuttle · Baemin" hidden><a href="#delivery-apps">餐饮外卖<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">垃圾投放<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/zh-cn/">空调使用指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="heating/zh-cn/">供暖系统使用指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="heating/2f-room/zh-cn/">二楼客房地暖使用指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="ceiling-fan/zh-cn/">吊扇（带灯）使用指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="tv/zh-cn/">电视遥控器使用指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="waste/zh-cn/">厨余垃圾处理指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="waste/outdoor/zh-cn/">室外垃圾投放指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="washer/zh-cn/">洗衣机使用指南<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="" hidden><a href="dryer/zh-cn/">烘干机使用指南<span aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
       <div class="frequent-guides">
         <h3>常用指南</h3>
         <ul class="frequent-guide-grid" role="list">
           <li>
-            <a class="frequent-guide-link" href="#stay-address">
+            <a class="frequent-guide-link" href="#arrival">
               <span class="frequent-guide-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14.25 10a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
               </span>
-              <strong>住宿地址</strong>
-              <span class="frequent-guide-hint">复制韩文或英文地址</span>
+              <strong>如何到达</strong>
+              <span class="frequent-guide-hint">住宿地址与地图</span>
             </a>
           </li>
           <li>
-            <a class="frequent-guide-link" href="#door-locks">
+            <a class="frequent-guide-link" href="#check-in">
               <span class="frequent-guide-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3 M6 10h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z M12 14v2.5"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4"/></svg>
               </span>
-              <strong>门锁</strong>
-              <span class="frequent-guide-hint">开门方法</span>
+              <strong>入住</strong>
+              <span class="frequent-guide-hint">下午 4:00 起</span>
+            </a>
+          </li>
+          <li>
+            <a class="frequent-guide-link" href="#luggage">
+              <span class="frequent-guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M6 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M9 10v7 M15 10v7"/></svg>
+              </span>
+              <strong>行李寄存</strong>
+              <span class="frequent-guide-hint">请咨询房东</span>
             </a>
           </li>
           <li>
@@ -127,24 +150,6 @@
             </a>
           </li>
           <li>
-            <a class="frequent-guide-link" href="ac/zh-cn/">
-              <span class="frequent-guide-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 14H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 5Z M6 11h12 M8 17v2 M12 17v3 M16 17v2"/></svg>
-              </span>
-              <strong>空调</strong>
-              <span class="frequent-guide-hint">遥控器用法</span>
-            </a>
-          </li>
-          <li>
-            <a class="frequent-guide-link" href="#waste">
-              <span class="frequent-guide-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16 M9 6V4h6v2 M6.5 6l1 14h9l1-14 M10 10v6 M14 10v6"/></svg>
-              </span>
-              <strong>垃圾投放</strong>
-              <span class="frequent-guide-hint">室内外投放</span>
-            </a>
-          </li>
-          <li>
             <a class="frequent-guide-link" href="#checkout">
               <span class="frequent-guide-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4"/></svg>
@@ -153,7 +158,20 @@
               <span class="frequent-guide-hint">上午 11:00 前</span>
             </a>
           </li>
+          <li>
+            <a class="frequent-guide-link" href="#airport">
+              <span class="frequent-guide-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3c-.9 0-1.5.9-1.5 2v5L4 14v2l6.5-2v4l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-4l6.5 2v-2l-6.5-4V5c0-1.1-.6-2-1.5-2Z"/></svg>
+              </span>
+              <strong>机场交通</strong>
+              <span class="frequent-guide-hint">仁川 · 金浦</span>
+            </a>
+          </li>
         </ul>
+      </div>
+      <div class="service-links">
+        <a href="#taxi-apps">打车出行 <span aria-hidden="true">→</span></a>
+        <a href="#delivery-apps">餐饮外卖 <span aria-hidden="true">→</span></a>
       </div>
     </nav>
     <section class="app-panel" id="taxi-apps" aria-labelledby="taxi-apps-title">
@@ -245,7 +263,8 @@
       </a>
     </section>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
-      <h2 id="arrival-title">抵达指南</h2>
+      <h2 id="arrival-title">如何到达</h2>
+      <p class="arrival-intro">乘坐地铁 1 号线到祭基洞站，打开下方地图查看 PAUSE 的位置。乘坐出租车时，可以向司机出示韩文地址。</p>
       <div class="address-panel" id="stay-address">
         <div class="arrival-address">
           <h3>住宿地址</h3>
@@ -271,19 +290,46 @@
         </div>
         <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">在地图中查看<span aria-hidden="true">↗</span></a>
       </div>
-      <details class="fold door-fold" id="door-locks" open>
-        <summary>门锁</summary>
-        <div class="door-grid">
-          <article class="door-card">
-            <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
-            <div class="door-copy"><h3>1. 住宅大门</h3><p>向上滑开盖板，输入密码后，再向下关闭盖板。</p></div>
+      <section class="stay-part arrival-part" id="check-in" aria-labelledby="check-in-title">
+        <h3 id="check-in-title">入住</h3>
+        <p>下午 4:00 起可自助入住。两扇门的开锁方法请参阅下方说明。</p>
+        <details class="fold door-fold" id="door-locks" open>
+          <summary>门锁</summary>
+          <div class="door-grid">
+            <article class="door-card">
+              <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
+              <div class="door-copy"><h4>1. 住宅大门</h4><p>向上滑开盖板，输入密码后，再向下关闭盖板。</p></div>
+            </article>
+            <article class="door-card">
+              <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
+              <div class="door-copy"><h4>2. PAUSE 一楼入口</h4><p>轻触屏幕唤醒数字键盘，然后输入密码。</p></div>
+            </article>
+          </div>
+        </details>
+      </section>
+      <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
+        <h3 id="luggage-title">行李寄存</h3>
+        <p>如需在入住前或退房后寄存行李，请提前通过预订平台给房东发消息，确认是否可以寄存。</p>
+      </section>
+      <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
+        <h3 id="airport-title">机场交通</h3>
+        <div class="airport-routes">
+          <article id="incheon-airport">
+            <h4>仁川机场 <span>ICN</span></h4>
+            <p>从 1 号或 2 号航站楼乘坐开往首尔站的机场铁路（AREX）。普通列车和直达列车都可到达首尔站。</p>
           </article>
-          <article class="door-card">
-            <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
-            <div class="door-copy"><h3>2. PAUSE 一楼入口</h3><p>轻触屏幕唤醒数字键盘，然后输入密码。</p></div>
+          <article id="gimpo-airport">
+            <h4>金浦机场 <span>GMP</span></h4>
+            <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
           </article>
         </div>
-      </details>
+        <p>在首尔站换乘往清凉里方向的地铁 1 号线，在祭基洞站下车。请打开下方地图查看 PAUSE 的位置。</p>
+        <div class="place-links">
+          <a class="place-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南 <span aria-hidden="true">↗</span></a>
+          <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图 <span aria-hidden="true">↗</span></a>
+          <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2">在地图中查看 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </section>
     <section class="section stay" id="stay" aria-labelledby="stay-title">
       <h2 id="stay-title">入住后</h2>
