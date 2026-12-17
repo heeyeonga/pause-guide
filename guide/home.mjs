@@ -248,13 +248,13 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     { icon: 'transport', href: '#transport', title: concierge.transport, keywords: '교통편 주차장 자동차 대중교통 parking transit car 停车 交通 駐車場' },
     { icon: 'taxi', href: '#taxi-apps', title: copy.taxi, hint: copy.taxiService, keywords: '택시 우버 카카오 택시호출 taxi cab 打车 出租车 タクシー 配車' },
     { icon: 'delivery', href: '#delivery-apps', title: copy.delivery, hint: copy.deliveryService, keywords: '음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー' },
-    { icon: 'checkout', href: '#checkout', title: concierge.checkoutGuide, hint: concierge.checkoutHint, keywords: '퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室' },
+    { icon: 'luggage', href: '#luggage', title: concierge.luggageShortcut, hint: concierge.luggageHint, keywords: '체크인 전 짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
     { icon: 'faq', href: '#help', title: copy.faq, keywords: 'FAQ 질문 답변 questions answers 问答 よくある質問' },
   ];
   const searchLinks = [
     { href: '#arrival', title: concierge.directions, keywords: '주소 길찾기 지도 네이버맵 구글맵 찾아오는 길 오시는길 약도 address Naver Google map directions 住宿地址 地图 路线 住所 地図 アクセス' },
     { href: '#walking-route', title: walkingRoute[key].label, hint: concierge.directionsHint, keywords: '용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 walking 龙头站 1号出口 步行 龍頭駅 1番出口 徒歩' },
-    { href: '#luggage', title: concierge.luggage, hint: concierge.luggageHint, keywords: '짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
+    { href: '#checkout', title: concierge.checkoutGuide, hint: concierge.checkoutHint, keywords: '퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室' },
     { href: '#checkout-luggage', title: concierge.luggageAfterCheckout, hint: concierge.locker.title, keywords: '체크아웃 퇴실 보관함 용두역 또타라커 luggage locker T-Locker 退房 龙头站 ロッカー' },
     { href: '#airport', title: concierge.airport, hint: concierge.airportHint, keywords: '인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港' },
     ...shortcuts,
