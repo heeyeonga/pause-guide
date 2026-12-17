@@ -243,6 +243,8 @@ html:has(.guest-page) {
 .stay-times > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; }
 .stay-times dt { color: var(--muted); font-size: .82rem; }
 .stay-times dd { font-size: .92rem; font-weight: 640; font-variant-numeric: tabular-nums; }
+.stay-times a { text-decoration-color: #ad9181; text-underline-offset: .22em; }
+.stay-times a:hover { color: var(--wood); }
 
 .quick-links {
   margin-top: clamp(1.85rem, 5vw, 3.25rem);
@@ -306,17 +308,49 @@ html:has(.guest-page) {
   text-decoration: none;
 }
 .guide-search-results a:hover { background: var(--paper); }
-.service-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .45rem; }
-.service-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  min-height: 2.75rem;
-  color: var(--wood);
-  font-size: .85rem;
-  font-weight: 620;
-  text-underline-offset: .24em;
+.stay-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .55rem;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
 }
+.stay-stage {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 4.3rem;
+  height: 100%;
+  padding: .72rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.stay-stage:hover { border-color: #b49c86; background: #f3ede3; }
+.stay-stages li:first-child .stay-stage {
+  border-color: var(--wood);
+  background: var(--wood);
+  color: var(--surface);
+}
+.stay-stages li:first-child .stay-stage:hover { background: #624435; }
+.stay-stage-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+}
+.stay-stage-icon svg { width: 1.3rem; height: 1.3rem; }
+.stay-stage-copy { display: grid; flex: 1; gap: .16rem; }
+.stay-stage-copy strong { font-size: 1.04rem; font-weight: 660; }
+.stay-stage-copy span { font-size: .81rem; }
+.stay-stage-arrow { flex: none; }
 .frequent-guides { margin-top: clamp(1.4rem, 4vw, 2.1rem); }
 .frequent-guides h3 {
   margin-bottom: .7rem;
@@ -452,7 +486,34 @@ html:has(.guest-page) {
 .address-value { font-size: .92rem; font-weight: 590; user-select: all; }
 .copy-status { color: var(--wood); font-size: .82rem; }
 .arrival-address { flex: 1; width: 100%; min-width: 0; }
+.arrival-address h4 { margin: 0; font-size: 1rem; }
 .arrival-intro { margin-bottom: .9rem; color: var(--muted); }
+.walking-route { margin-top: .9rem; }
+.walking-steps {
+  margin: 0;
+  padding: 0 0 .8rem 1.65rem;
+  scroll-margin-top: 1.15rem;
+}
+.walking-steps li { padding: .8rem 0 .9rem .22rem; border-block-start: 1px solid var(--line); }
+.walking-steps li::marker { color: var(--wood); font-weight: 660; }
+.walking-steps p { margin-bottom: .55rem; }
+.walk-photo {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 27rem);
+  aspect-ratio: var(--photo-ratio);
+  border-radius: .4rem;
+  background: var(--tint);
+}
+.walk-photo--portrait { max-width: 14rem; }
+.walk-photo img {
+  position: absolute;
+  top: var(--photo-top);
+  left: var(--photo-left);
+  width: var(--photo-width);
+  max-width: none;
+  height: auto;
+}
 .arrival-part {
   margin-top: 1.5rem;
   padding-block: .8rem;
