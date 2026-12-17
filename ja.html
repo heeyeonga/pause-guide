@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=8cffac934ad0">
+  <link rel="stylesheet" href="assets/css/home.css?v=3404c9a23985">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -398,20 +398,12 @@
           </div>
           <div class="transport-panels">
             <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
-              <section class="travel-card" aria-labelledby="station-title">
-                <h3 id="station-title">龍頭駅1番出口</h3>
-                <p class="arrival-exit-notice">龍頭駅3番出口は現在工事中です。1番出口をご利用ください。</p>
-                <p>地下鉄2号線の龍頭（ヨンドゥ）駅3番出口からPAUSEまで徒歩約5分です。</p>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">写真で見る徒歩ルート</a>
-                  <a class="map-link" href="#stay-address">住所と地図を見る</a>
-                </div>
-              </section>
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">空港からの交通</h3>
+                <p>電車で龍頭駅までお越しください。1番出口からPAUSEまでは徒歩でお越しいただけます。</p>
                 <div class="airport-routes">
-                  <article id="incheon-airport">
-                    <h4>仁川空港から龍頭駅まで <span>ICN</span></h4>
+                  <details class="fold airport-route" id="incheon-airport" name="airport-routes">
+                    <summary><span>仁川空港から龍頭駅まで <span class="airport-code">ICN</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">仁川空港 第1・第2ターミナル</strong> <span class="airport-station-sign" lang="ko">인천공항 1·2터미널</span>
@@ -440,12 +432,12 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">龍頭駅1番出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
                         <p>龍頭駅3番出口は現在工事中です。1番出口をご利用ください。</p>
-                        <a class="map-link" href="#walking-steps">写真で見る徒歩ルート</a>
                       </li>
                     </ol>
-                  </article>
-                  <article id="gimpo-airport">
-                    <h4>金浦空港から龍頭駅まで <span>GMP</span></h4>
+                    <a class="map-link airport-walk-link" href="#walking-steps">1番出口からPAUSEまでの徒歩ルートを写真で見る</a>
+                  </details>
+                  <details class="fold airport-route" id="gimpo-airport" name="airport-routes">
+                    <summary><span>金浦空港から龍頭駅まで <span class="airport-code">GMP</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">金浦空港駅</strong> <span class="airport-station-sign" lang="ko">김포공항역</span>
@@ -474,10 +466,10 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">龍頭駅1番出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
                         <p>龍頭駅3番出口は現在工事中です。1番出口をご利用ください。</p>
-                        <a class="map-link" href="#walking-steps">写真で見る徒歩ルート</a>
                       </li>
                     </ol>
-                  </article>
+                    <a class="map-link airport-walk-link" href="#walking-steps">1番出口からPAUSEまでの徒歩ルートを写真で見る</a>
+                  </details>
                 </div>
               </section>
             </section>

@@ -97,8 +97,8 @@ function renderAirportRoute(route, concierge, key, escape) {
     { color: 'line-2', signage: '신설동역', ...concierge.sinseolTransfer },
   ];
   const stationSign = (name) => key === 'ko' ? '' : ` <span class="airport-station-sign" lang="ko">${escape(name)}</span>`;
-  return `                  <article id="${route.id}">
-                    <h4>${escape(route.title)} <span>${route.code}</span></h4>
+  return `                  <details class="fold airport-route" id="${route.id}" name="airport-routes">
+                    <summary><span>${escape(route.title)} <span class="airport-code">${route.code}</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
 ${stops.map(({ color, station, signage, line, direction, instruction }) => `                      <li class="airport-stop airport-stop--${color}">
                         <strong class="airport-station">${escape(station)}</strong>${stationSign(signage)}
@@ -111,10 +111,10 @@ ${stops.map(({ color, station, signage, line, direction, instruction }) => `    
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">${escape(concierge.directionsHint)}</strong>${stationSign('용두역 1번 출구')}
                         <p>${escape(concierge.exitNotice)}</p>
-                        <a class="map-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
                       </li>
                     </ol>
-                  </article>`;
+                    <a class="map-link airport-walk-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
+                  </details>`;
 }
 
 function renderStayStages(copy, concierge, escape) {
@@ -398,17 +398,9 @@ ${renderWalkingRoute(key, escape)}
           </div>
           <div class="transport-panels">
             <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
-              <section class="travel-card" aria-labelledby="station-title">
-                <h3 id="station-title">${escape(concierge.directionsHint)}</h3>
-                <p class="arrival-exit-notice">${escape(concierge.exitNotice)}</p>
-                <p>${escape(concierge.standardWalk)}</p>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
-                  <a class="map-link" href="#stay-address">${escape(concierge.addressMapLink)}</a>
-                </div>
-              </section>
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">${escape(concierge.airport)}</h3>
+                <p>${escape(concierge.airportJourney)}</p>
                 <div class="airport-routes">
 ${airportRoutes.map((route) => renderAirportRoute(route, concierge, key, escape)).join('\n')}
                 </div>

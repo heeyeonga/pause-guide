@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=8cffac934ad0">
+  <link rel="stylesheet" href="assets/css/home.css?v=3404c9a23985">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -398,20 +398,12 @@
           </div>
           <div class="transport-panels">
             <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
-              <section class="travel-card" aria-labelledby="station-title">
-                <h3 id="station-title">龙头站 1 号出口</h3>
-                <p class="arrival-exit-notice">龙头站 3 号出口正在施工，请从 1 号出口出站。</p>
-                <p>从地铁 2 号线龙头站 3 号出口步行约 5 分钟可到 PAUSE。</p>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">步行图解</a>
-                  <a class="map-link" href="#stay-address">查看地址与地图</a>
-                </div>
-              </section>
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">机场交通</h3>
+                <p>乘地铁到龙头站，再从 1 号出口步行至 PAUSE。</p>
                 <div class="airport-routes">
-                  <article id="incheon-airport">
-                    <h4>从仁川机场到龙头站 <span>ICN</span></h4>
+                  <details class="fold airport-route" id="incheon-airport" name="airport-routes">
+                    <summary><span>从仁川机场到龙头站 <span class="airport-code">ICN</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">仁川机场 1 号或 2 号航站楼</strong> <span class="airport-station-sign" lang="ko">인천공항 1·2터미널</span>
@@ -440,12 +432,12 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">龙头站 1 号出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
                         <p>龙头站 3 号出口正在施工，请从 1 号出口出站。</p>
-                        <a class="map-link" href="#walking-steps">步行图解</a>
                       </li>
                     </ol>
-                  </article>
-                  <article id="gimpo-airport">
-                    <h4>从金浦机场到龙头站 <span>GMP</span></h4>
+                    <a class="map-link airport-walk-link" href="#walking-steps">从 1 号出口步行至 PAUSE · 图解</a>
+                  </details>
+                  <details class="fold airport-route" id="gimpo-airport" name="airport-routes">
+                    <summary><span>从金浦机场到龙头站 <span class="airport-code">GMP</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">金浦机场站</strong> <span class="airport-station-sign" lang="ko">김포공항역</span>
@@ -474,10 +466,10 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">龙头站 1 号出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
                         <p>龙头站 3 号出口正在施工，请从 1 号出口出站。</p>
-                        <a class="map-link" href="#walking-steps">步行图解</a>
                       </li>
                     </ol>
-                  </article>
+                    <a class="map-link airport-walk-link" href="#walking-steps">从 1 号出口步行至 PAUSE · 图解</a>
+                  </details>
                 </div>
               </section>
             </section>

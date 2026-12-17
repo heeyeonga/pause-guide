@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=8cffac934ad0">
+  <link rel="stylesheet" href="assets/css/home.css?v=3404c9a23985">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -398,20 +398,12 @@
           </div>
           <div class="transport-panels">
             <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
-              <section class="travel-card" aria-labelledby="station-title">
-                <h3 id="station-title">Yongdu Station, Exit 1</h3>
-                <p class="arrival-exit-notice">Exit 3 at Yongdu Station is currently under construction. Please use Exit 1.</p>
-                <p>PAUSE is about a 5-minute walk from Exit 3 of Yongdu Station on Line 2.</p>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">Photo walking guide</a>
-                  <a class="map-link" href="#stay-address">Address &amp; maps</a>
-                </div>
-              </section>
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">Airport transport</h3>
+                <p>Take the train to Yongdu Station, then walk to PAUSE from Exit 1.</p>
                 <div class="airport-routes">
-                  <article id="incheon-airport">
-                    <h4>Incheon Airport to Yongdu Station <span>ICN</span></h4>
+                  <details class="fold airport-route" id="incheon-airport" name="airport-routes">
+                    <summary><span>Incheon Airport to Yongdu Station <span class="airport-code">ICN</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">Incheon Airport Terminals 1 &amp; 2</strong> <span class="airport-station-sign" lang="ko">인천공항 1·2터미널</span>
@@ -440,12 +432,12 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">Yongdu Station, Exit 1</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
                         <p>Exit 3 at Yongdu Station is currently under construction. Please use Exit 1.</p>
-                        <a class="map-link" href="#walking-steps">Photo walking guide</a>
                       </li>
                     </ol>
-                  </article>
-                  <article id="gimpo-airport">
-                    <h4>Gimpo Airport to Yongdu Station <span>GMP</span></h4>
+                    <a class="map-link airport-walk-link" href="#walking-steps">Walk to PAUSE from Exit 1 · Photo guide</a>
+                  </details>
+                  <details class="fold airport-route" id="gimpo-airport" name="airport-routes">
+                    <summary><span>Gimpo Airport to Yongdu Station <span class="airport-code">GMP</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">Gimpo Airport Station</strong> <span class="airport-station-sign" lang="ko">김포공항역</span>
@@ -474,10 +466,10 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">Yongdu Station, Exit 1</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
                         <p>Exit 3 at Yongdu Station is currently under construction. Please use Exit 1.</p>
-                        <a class="map-link" href="#walking-steps">Photo walking guide</a>
                       </li>
                     </ol>
-                  </article>
+                    <a class="map-link airport-walk-link" href="#walking-steps">Walk to PAUSE from Exit 1 · Photo guide</a>
+                  </details>
                 </div>
               </section>
             </section>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=8cffac934ad0">
+  <link rel="stylesheet" href="assets/css/home.css?v=3404c9a23985">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -398,20 +398,12 @@
           </div>
           <div class="transport-panels">
             <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
-              <section class="travel-card" aria-labelledby="station-title">
-                <h3 id="station-title">용두역 1번 출구</h3>
-                <p class="arrival-exit-notice">현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
-                <p>2호선 용두역 3번 출구에서 파우제까지 도보 약 5분이에요.</p>
-                <div class="map-links">
-                  <a class="map-link" href="#walking-steps">도보 사진 안내</a>
-                  <a class="map-link" href="#stay-address">주소·지도 보기</a>
-                </div>
-              </section>
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">공항 교통편</h3>
+                <p>공항에서 용두역까지 지하철로 온 뒤, 1번 출구에서 파우제까지 걸어오세요.</p>
                 <div class="airport-routes">
-                  <article id="incheon-airport">
-                    <h4>인천공항에서 용두역까지 <span>ICN</span></h4>
+                  <details class="fold airport-route" id="incheon-airport" name="airport-routes">
+                    <summary><span>인천공항에서 용두역까지 <span class="airport-code">ICN</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">인천공항 1·2터미널</strong>
@@ -440,12 +432,12 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">용두역 1번 출구</strong>
                         <p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
-                        <a class="map-link" href="#walking-steps">도보 사진 안내</a>
                       </li>
                     </ol>
-                  </article>
-                  <article id="gimpo-airport">
-                    <h4>김포공항에서 용두역까지 <span>GMP</span></h4>
+                    <a class="map-link airport-walk-link" href="#walking-steps">용두역 1번 출구 → 파우제 도보 사진 보기</a>
+                  </details>
+                  <details class="fold airport-route" id="gimpo-airport" name="airport-routes">
+                    <summary><span>김포공항에서 용두역까지 <span class="airport-code">GMP</span></span></summary>
                     <ol class="airport-route-diagram" role="list">
                       <li class="airport-stop airport-stop--arex">
                         <strong class="airport-station">김포공항역</strong>
@@ -474,10 +466,10 @@
                       <li class="airport-stop airport-stop--line-2 airport-stop--destination">
                         <strong class="airport-station">용두역 1번 출구</strong>
                         <p>현재 용두역 3번 출구가 공사 중이에요. 1번 출구를 이용해 주세요.</p>
-                        <a class="map-link" href="#walking-steps">도보 사진 안내</a>
                       </li>
                     </ol>
-                  </article>
+                    <a class="map-link airport-walk-link" href="#walking-steps">용두역 1번 출구 → 파우제 도보 사진 보기</a>
+                  </details>
                 </div>
               </section>
             </section>
