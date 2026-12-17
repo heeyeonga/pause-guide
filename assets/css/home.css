@@ -99,9 +99,18 @@ html:has(.guest-page) {
   object-position: center 57%;
   background: var(--tint);
 }
-.hero h1 { margin-top: 1.35rem; font-size: clamp(1.85rem, 4.4vw, 2.75rem); letter-spacing: -.04em; }
-.hero-meaning { margin-top: .22rem; color: var(--wood); font-size: .95rem; }
-.language-picker { margin: .8rem 0 3rem; }
+.start-welcome {
+  margin-top: .85rem;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+.start-welcome h1 { font-size: clamp(1.22rem, 3vw, 1.65rem); word-break: keep-all; }
+.start-welcome p { max-width: 62ch; margin-top: .5rem; color: var(--muted); font-size: .95rem; }
+.start-welcome p:lang(ko) { word-break: keep-all; }
+.start-welcome p:lang(en) { font-size: .88rem; }
+.language-picker { margin: 1rem 0 3rem; }
 .language-picker h2 { margin-bottom: .7rem; font: inherit; color: var(--muted); }
 .language-picker h2 span { margin-inline-start: .35rem; }
 .language-picker ul {

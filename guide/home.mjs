@@ -222,8 +222,11 @@ export function renderLanguagePicker({ languages, logo, homeStyle, languageStyle
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
       ${roomPhoto(homeCopy.ko.photoAlt, '(max-width: 880px) calc(100vw - 2.5rem), 840px')}
-      <h1 id="page-title">${homeCopy.ko.brandMeaning}</h1>
-      <p class="hero-meaning" lang="en">${homeCopy.en.brandMeaning}</p>
+      <div class="start-welcome">
+        <h1 id="page-title">파우제에 오신 것을 환영합니다.</h1>
+        <p>파우제(PAUSE)는 ‘${homeCopy.ko.brandMeaning}’을 뜻합니다. 동대문 골목 안 햇살이 드는 집에서 일상의 분주함을 내려놓고 느긋하게 머물다 가세요.</p>
+        <p lang="en">Welcome to PAUSE, a sunlit home in Dongdaemun, Seoul. Take your time and settle in.</p>
+      </div>
     </section>
     <nav class="language-picker" aria-labelledby="language-title">
       <h2 id="language-title">언어 선택 <span lang="en">Choose a language</span></h2>
