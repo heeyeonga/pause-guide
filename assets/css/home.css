@@ -488,18 +488,6 @@ html:has(.guest-page) {
   max-width: none;
   height: auto;
 }
-.arrival-topic-body > p, .transport-panel p { color: var(--muted); }
-.airport-guide { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .6rem; }
-.airport-routes { display: grid; gap: .55rem; margin-block: .5rem .8rem; }
-.airport-routes article {
-  padding: .65rem .75rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  background: var(--paper);
-}
-.airport-routes h4, .door-copy h4 { margin: 0 0 .32rem; font-size: 1rem; }
-.airport-routes h4 span { color: var(--wood); font-size: .78rem; }
-
 .section { margin-top: clamp(2.35rem, 6vw, 3.8rem); }
 .section, .stay-part, .door-grid, .quick-links, .address-panel { scroll-margin-top: 1.15rem; }
 .section h2 {
@@ -545,30 +533,27 @@ html:has(.guest-page) {
 }
 .arrival-overview {
   margin-bottom: 1rem;
-  padding: clamp(1rem, 3.4vw, 1.55rem);
+  padding: clamp(1rem, 3.4vw, 1.35rem);
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
-  background: var(--paper);
+  background: var(--surface);
 }
-.arrival-facts {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: clamp(1rem, 4vw, 2rem);
-  align-items: start;
+.arrival-overview .checkin-schedule {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
 }
-.arrival-facts dt { color: var(--wood); font-size: .81rem; }
-.arrival-facts dd { margin-top: .18rem; font-weight: 630; }
-.arrival-facts time { font-size: clamp(1.24rem, 5vw, 1.75rem); line-height: 1.25; }
-.arrival-facts a, .arrival-entrance a { text-underline-offset: .22em; text-decoration-color: #ad9181; }
-.arrival-facts a { word-break: keep-all; }
-.arrival-facts a:hover, .arrival-entrance a:hover { color: var(--wood); }
-.arrival-entrance {
+.arrival-overview .checkin-schedule > div { padding: 0; background: none; }
+.arrival-overview time { font-size: clamp(1.1rem, 4.6vw, 1.55rem); line-height: 1.3; }
+.arrival-overview-address {
   margin-top: .85rem;
   padding-top: .7rem;
-  border-top: 1px solid #c6b6a7;
-  color: var(--wood);
-  font-size: .88rem;
+  border-top: 1px solid var(--line);
 }
+.arrival-overview-address > p:first-child {
+  color: var(--wood);
+  font-size: .81rem;
+}
+.arrival-overview-address > p + p { margin-top: .12rem; font-weight: 600; }
 .arrival-topic {
   margin-bottom: .65rem;
   border: 1px solid var(--line);
@@ -593,8 +578,9 @@ html:has(.guest-page) {
 .arrival-topic-body {
   padding: .85rem clamp(.95rem, 3.4vw, 1.35rem) 1rem;
   border-top: 1px solid var(--line);
+  scroll-margin-top: 5.3rem;
 }
-.arrival-topic-body { scroll-margin-top: 5.3rem; }
+.arrival-topic-body > p, .transport-panel p, .travel-card p { color: var(--muted); }
 .arrival-topic .address-panel { border-radius: var(--control-radius); }
 .transport-tabs {
   display: grid;
@@ -602,8 +588,7 @@ html:has(.guest-page) {
   gap: .25rem;
   margin-bottom: .75rem;
   padding: .25rem;
-  border: 1px solid var(--line);
-  border-radius: .55rem;
+  border-radius: var(--control-radius);
   background: var(--paper);
   scroll-margin-top: 5.3rem;
 }
@@ -612,7 +597,8 @@ html:has(.guest-page) {
   place-items: center;
   min-height: 2.75rem;
   padding: .4rem .55rem;
-  border-radius: .35rem;
+  border: 1px solid transparent;
+  border-radius: .4rem;
   color: var(--wood);
   font-size: .92rem;
   font-weight: 650;
@@ -621,10 +607,10 @@ html:has(.guest-page) {
   text-decoration: none;
 }
 .transport-tabs a:hover { background: var(--tint); }
-.transport-tabs a[aria-selected="true"] { background: var(--wood); color: var(--surface); }
-.transport-panels {
-  display: grid;
-  gap: .75rem;
+.transport-tabs a[aria-selected="true"] {
+  border-color: #c9b6a3;
+  background: var(--surface);
+  color: var(--ink);
 }
 .transport-panel {
   min-width: 0;
@@ -632,8 +618,36 @@ html:has(.guest-page) {
   border: 1px solid var(--line);
   border-radius: var(--control-radius);
 }
-.transport-panel, .airport-guide, .airport-routes article { scroll-margin-top: 1.15rem; }
-.transport-panel h3 { margin-bottom: .65rem; }
+.transport-panel, .travel-panel, .travel-card, .airport-routes article { scroll-margin-top: 1.15rem; }
+.travel-card {
+  padding: clamp(.95rem, 3vw, 1.3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+.travel-card + .travel-card { margin-top: .75rem; }
+.travel-card h3 { margin-bottom: .35rem; font-size: 1.15rem; }
+.airport-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .55rem;
+  margin-block: .75rem 1.15rem;
+}
+.airport-routes article {
+  padding: .75rem .8rem;
+  border-radius: var(--control-radius);
+  background: var(--paper);
+}
+.airport-routes h4, .airport-transfer-title, .door-copy h4 { margin: 0 0 .25rem; font-size: 1rem; }
+.airport-routes h4 span { color: var(--wood); font-size: .78rem; }
+.airport-transfer {
+  margin: .45rem 0 0;
+  padding-inline-start: 1.3rem;
+}
+.airport-transfer li {
+  padding: .5rem 0 .5rem .15rem;
+  border-top: 1px solid var(--line);
+}
+.airport-transfer li::marker { color: var(--wood); font-weight: 650; }
 .parking-notice {
   border-inline-start: 2px solid var(--wood);
   padding-inline-start: .75rem;
@@ -792,9 +806,6 @@ html:has(.guest-page) {
   .room-tour-link .hero-photo { aspect-ratio: 1.65; }
   .door-grid, .manual-links { grid-template-columns: minmax(0, 1fr); }
   .site-tabs a { font-size: .84rem; }
-}
-@media (max-width: 480px) {
-  .arrival-facts { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
 }
 @media (max-width: 365px) {
   .wrap { width: calc(100% - 1.75rem); }

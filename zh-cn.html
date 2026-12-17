@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=9ed6573e8b59">
+  <link rel="stylesheet" href="assets/css/home.css?v=682bbe8fc9ea">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -229,17 +229,27 @@
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 住宿指南</a>
       <h2 id="before-stay-title">入住前</h2>
       <div class="arrival-overview">
-        <dl class="arrival-facts">
-          <div>
-            <dt>自助入住</dt>
-            <dd><time datetime="16:00">下午 4:00 起</time></dd>
-          </div>
-          <div>
-            <dt>住宿地址</dt>
-            <dd><a href="#stay-address" lang="en">1F, 38-2 Cheonho-daero 29ga-gil <span aria-hidden="true">↓</span></a></dd>
-          </div>
-        </dl>
-        <p class="arrival-entrance"><a href="#door-locks">1. 住宅大门 <span aria-hidden="true">→</span> 2. PAUSE 一楼入口</a></p>
+        <dl class="checkin-schedule">
+            <div>
+              <dt>发送门锁密码</dt>
+              <dd>
+                <time datetime="15:00">下午 3:00</time>
+                <span class="checkin-day">入住当天</span>
+              </dd>
+            </div>
+            <div>
+              <dt>开始自助入住</dt>
+              <dd><time datetime="16:00">下午 4:00 起</time></dd>
+            </div>
+          </dl>
+        <div class="arrival-overview-address">
+          <p>住宿地址</p>
+          <p lang="en">1F, 38-2 Cheonho-daero 29ga-gil</p>
+        </div>
+        <div class="map-links">
+          <a class="map-link" href="#stay-address">查看地址与地图</a>
+          <a class="map-link" href="#door-locks">门锁使用方法</a>
+        </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
@@ -385,14 +395,16 @@
             <a id="parking-tab" href="#parking">停车指南</a>
           </div>
           <div class="transport-panels">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
-              <h3>龙头站 1 号出口</h3>
-              <p>从地铁 2 号线龙头站 1 号出口步行约 5 分钟可到 PAUSE。乘坐出租车时，可以向司机出示韩文地址。</p>
-              <div class="place-links">
-                <a class="place-link" href="#walking-steps">从龙头站步行前往 <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="#stay-address">在地图中查看 <span aria-hidden="true">↑</span></a>
-              </div>
-              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+            <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
+              <section class="travel-card" aria-labelledby="station-title">
+                <h3 id="station-title">龙头站 1 号出口</h3>
+                <p>地铁 2 号线 · 步行约 5 分钟到达 PAUSE</p>
+                <div class="map-links">
+                  <a class="map-link" href="#walking-steps">步行图解</a>
+                  <a class="map-link" href="#stay-address">查看地址与地图</a>
+                </div>
+              </section>
+              <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">机场交通</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
@@ -404,10 +416,15 @@
                     <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
                   </article>
                 </div>
-                <p>在首尔站乘坐往清凉里方向的地铁 1 号线，在新设洞站换乘 2 号线圣水支线。下一站是龙头站，请从 1 号出口出站。</p>
-                <div class="place-links">
-                  <a class="place-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南 <span aria-hidden="true">↗</span></a>
-                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图 <span aria-hidden="true">↗</span></a>
+                <h4 class="airport-transfer-title">从首尔站到 PAUSE</h4>
+                <ol class="airport-transfer">
+                  <li><strong>首尔站</strong><p>乘坐往清凉里方向的地铁 1 号线。</p></li>
+                  <li><strong>新设洞站</strong><p>换乘 2 号线圣水支线，在下一站下车。</p></li>
+                  <li><strong>龙头站</strong><p>从 1 号出口出站，按步行图解前往。</p></li>
+                </ol>
+                <div class="map-links">
+                  <a class="map-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南</a>
+                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图</a>
                 </div>
               </section>
             </section>

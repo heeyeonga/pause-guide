@@ -38,6 +38,22 @@ function arrivalSummary(icon, title, hint, escape) {
         </summary>`;
 }
 
+function renderCheckinSchedule(concierge, escape) {
+  return `<dl class="checkin-schedule">
+            <div>
+              <dt>${escape(concierge.codeSendLabel)}</dt>
+              <dd>
+                <time datetime="15:00">${escape(concierge.codeSendTime)}</time>
+                <span class="checkin-day">${escape(concierge.codeSendDay)}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>${escape(concierge.checkinStart)}</dt>
+              <dd><time datetime="16:00">${escape(concierge.checkinHint)}</time></dd>
+            </div>
+          </dl>`;
+}
+
 function renderStayStages(copy, concierge, escape) {
   const stages = [
     ['before-stay', 'checkin', concierge.before, concierge.beforeHint],
@@ -258,17 +274,15 @@ ${renderAppPanels(key)}
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> ${escape(concierge.backToGuide)}</a>
       <h2 id="before-stay-title">${escape(concierge.before)}</h2>
       <div class="arrival-overview">
-        <dl class="arrival-facts">
-          <div>
-            <dt>${escape(concierge.selfCheckin)}</dt>
-            <dd><time datetime="16:00">${escape(concierge.checkinHint)}</time></dd>
-          </div>
-          <div>
-            <dt>${copy.address}</dt>
-            <dd><a href="#stay-address" lang="${key === 'ko' ? 'ko' : 'en'}">${escape(summaryAddress)} <span aria-hidden="true">↓</span></a></dd>
-          </div>
-        </dl>
-        <p class="arrival-entrance"><a href="#door-locks">${copy.gate} <span aria-hidden="true">→</span> ${copy.room}</a></p>
+        ${renderCheckinSchedule(concierge, escape)}
+        <div class="arrival-overview-address">
+          <p>${copy.address}</p>
+          <p lang="${key === 'ko' ? 'ko' : 'en'}">${escape(summaryAddress)}</p>
+        </div>
+        <div class="map-links">
+          <a class="map-link" href="#stay-address">${escape(concierge.addressMapLink)}</a>
+          <a class="map-link" href="#door-locks">${escape(concierge.doorLink)}</a>
+        </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('directions', concierge.directions, concierge.directionsHint, escape)}
@@ -292,19 +306,7 @@ ${renderWalkingRoute(key, escape)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('checkin', concierge.selfCheckin, copy.door, escape)}
         <div class="arrival-topic-body" id="check-in">
-          <dl class="checkin-schedule">
-            <div>
-              <dt>${escape(concierge.codeSendLabel)}</dt>
-              <dd>
-                <time datetime="15:00">${escape(concierge.codeSendTime)}</time>
-                <span class="checkin-day">${escape(concierge.codeSendDay)}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>${escape(concierge.checkinStart)}</dt>
-              <dd><time datetime="16:00">${escape(concierge.checkinHint)}</time></dd>
-            </div>
-          </dl>
+          ${renderCheckinSchedule(concierge, escape)}
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
               <div class="door-copy"><h4>${copy.gate}</h4><p>${copy.gateSteps}</p></div>
@@ -325,14 +327,16 @@ ${renderWalkingRoute(key, escape)}
             <a id="parking-tab" href="#parking">${escape(concierge.parkingHeading)}</a>
           </div>
           <div class="transport-panels">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
-              <h3>${escape(concierge.directionsHint)}</h3>
-              <p>${escape(concierge.directionsNote)}</p>
-              <div class="place-links">
-                <a class="place-link" href="#walking-steps">${escape(concierge.walkLink)} <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="#stay-address">${copy.map} <span aria-hidden="true">↑</span></a>
-              </div>
-              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+            <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
+              <section class="travel-card" aria-labelledby="station-title">
+                <h3 id="station-title">${escape(concierge.directionsHint)}</h3>
+                <p>${escape(concierge.walkTime)}</p>
+                <div class="map-links">
+                  <a class="map-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
+                  <a class="map-link" href="#stay-address">${escape(concierge.addressMapLink)}</a>
+                </div>
+              </section>
+              <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">${escape(concierge.airport)}</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
@@ -344,10 +348,13 @@ ${renderWalkingRoute(key, escape)}
                     <p>${escape(concierge.gimpoRoute)}</p>
                   </article>
                 </div>
-                <p>${escape(concierge.transfer)}</p>
-                <div class="place-links">
-                  <a class="place-link" href="${concierge.railUrl}">${escape(concierge.railLink)} <span aria-hidden="true">↗</span></a>
-                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)} <span aria-hidden="true">↗</span></a>
+                <h4 class="airport-transfer-title">${escape(concierge.transferTitle)}</h4>
+                <ol class="airport-transfer">
+${concierge.transferSteps.map(([station, instruction]) => `                  <li><strong>${escape(station)}</strong><p>${escape(instruction)}</p></li>`).join('\n')}
+                </ol>
+                <div class="map-links">
+                  <a class="map-link" href="${concierge.railUrl}">${escape(concierge.railLink)}</a>
+                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)}</a>
                 </div>
               </section>
             </section>

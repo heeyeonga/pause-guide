@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=9ed6573e8b59">
+  <link rel="stylesheet" href="assets/css/home.css?v=682bbe8fc9ea">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -229,17 +229,27 @@
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 宿泊ガイド</a>
       <h2 id="before-stay-title">チェックイン前</h2>
       <div class="arrival-overview">
-        <dl class="arrival-facts">
-          <div>
-            <dt>セルフチェックイン</dt>
-            <dd><time datetime="16:00">午後4時から</time></dd>
-          </div>
-          <div>
-            <dt>宿泊先の住所</dt>
-            <dd><a href="#stay-address" lang="en">1F, 38-2 Cheonho-daero 29ga-gil <span aria-hidden="true">↓</span></a></dd>
-          </div>
-        </dl>
-        <p class="arrival-entrance"><a href="#door-locks">1. 住宅の正門 <span aria-hidden="true">→</span> 2. PAUSE 1階の玄関ドア</a></p>
+        <dl class="checkin-schedule">
+            <div>
+              <dt>ドアロックの暗証番号を送信</dt>
+              <dd>
+                <time datetime="15:00">午後3時</time>
+                <span class="checkin-day">チェックイン当日</span>
+              </dd>
+            </div>
+            <div>
+              <dt>セルフチェックイン開始</dt>
+              <dd><time datetime="16:00">午後4時から</time></dd>
+            </div>
+          </dl>
+        <div class="arrival-overview-address">
+          <p>宿泊先の住所</p>
+          <p lang="en">1F, 38-2 Cheonho-daero 29ga-gil</p>
+        </div>
+        <div class="map-links">
+          <a class="map-link" href="#stay-address">住所と地図を見る</a>
+          <a class="map-link" href="#door-locks">ドアロックの使い方</a>
+        </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
@@ -385,14 +395,16 @@
             <a id="parking-tab" href="#parking">駐車場案内</a>
           </div>
           <div class="transport-panels">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
-              <h3>龍頭駅1番出口</h3>
-              <p>地下鉄2号線の龍頭（ヨンドゥ）駅1番出口からPAUSEまで徒歩約5分です。タクシーでは運転手に韓国語の住所をお見せください。</p>
-              <div class="place-links">
-                <a class="place-link" href="#walking-steps">龍頭駅からの徒歩ルート <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="#stay-address">地図で見る <span aria-hidden="true">↑</span></a>
-              </div>
-              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+            <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
+              <section class="travel-card" aria-labelledby="station-title">
+                <h3 id="station-title">龍頭駅1番出口</h3>
+                <p>地下鉄2号線 · PAUSEまで徒歩約5分</p>
+                <div class="map-links">
+                  <a class="map-link" href="#walking-steps">写真で見る徒歩ルート</a>
+                  <a class="map-link" href="#stay-address">住所と地図を見る</a>
+                </div>
+              </section>
+              <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">空港からの交通</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
@@ -404,10 +416,15 @@
                     <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
                   </article>
                 </div>
-                <p>ソウル駅で地下鉄1号線の清涼里方面に乗り、新設洞駅で2号線の聖水支線に乗り換えます。次の龍頭駅で降り、1番出口をご利用ください。</p>
-                <div class="place-links">
-                  <a class="place-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内 <span aria-hidden="true">↗</span></a>
-                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図 <span aria-hidden="true">↗</span></a>
+                <h4 class="airport-transfer-title">ソウル駅からPAUSEまで</h4>
+                <ol class="airport-transfer">
+                  <li><strong>ソウル駅</strong><p>地下鉄1号線の清涼里方面に乗ります。</p></li>
+                  <li><strong>新設洞駅</strong><p>地下鉄2号線の聖水支線に乗り換え、次の駅で降ります。</p></li>
+                  <li><strong>龍頭駅</strong><p>1番出口から出て、徒歩ルート案内に沿ってお進みください。</p></li>
+                </ol>
+                <div class="map-links">
+                  <a class="map-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内</a>
+                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図</a>
                 </div>
               </section>
             </section>

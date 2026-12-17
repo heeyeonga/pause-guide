@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=9ed6573e8b59">
+  <link rel="stylesheet" href="assets/css/home.css?v=682bbe8fc9ea">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -229,17 +229,27 @@
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 안내 메뉴</a>
       <h2 id="before-stay-title">체크인 전</h2>
       <div class="arrival-overview">
-        <dl class="arrival-facts">
-          <div>
-            <dt>셀프 체크인</dt>
-            <dd><time datetime="16:00">오후 4시부터</time></dd>
-          </div>
-          <div>
-            <dt>숙소 주소</dt>
-            <dd><a href="#stay-address" lang="ko">서울 동대문구 천호대로29가길 38-2, 1층 <span aria-hidden="true">↓</span></a></dd>
-          </div>
-        </dl>
-        <p class="arrival-entrance"><a href="#door-locks">1. 주택 현관 <span aria-hidden="true">→</span> 2. PAUSE 1층 현관문</a></p>
+        <dl class="checkin-schedule">
+            <div>
+              <dt>도어락 비밀번호 전송</dt>
+              <dd>
+                <time datetime="15:00">오후 3시</time>
+                <span class="checkin-day">체크인 당일</span>
+              </dd>
+            </div>
+            <div>
+              <dt>셀프 체크인 시작</dt>
+              <dd><time datetime="16:00">오후 4시부터</time></dd>
+            </div>
+          </dl>
+        <div class="arrival-overview-address">
+          <p>숙소 주소</p>
+          <p lang="ko">서울 동대문구 천호대로29가길 38-2, 1층</p>
+        </div>
+        <div class="map-links">
+          <a class="map-link" href="#stay-address">주소·지도 보기</a>
+          <a class="map-link" href="#door-locks">도어락 사용법</a>
+        </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
@@ -385,14 +395,16 @@
             <a id="parking-tab" href="#parking">주차 안내</a>
           </div>
           <div class="transport-panels">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
-              <h3>용두역 1번 출구</h3>
-              <p>2호선 용두역 1번 출구에서 파우제까지 걸어서 약 5분이에요. 택시를 이용하시면 기사님께 한글 주소를 보여주세요.</p>
-              <div class="place-links">
-                <a class="place-link" href="#walking-steps">용두역에서 걷는 길 <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="#stay-address">지도에서 보기 <span aria-hidden="true">↑</span></a>
-              </div>
-              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+            <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
+              <section class="travel-card" aria-labelledby="station-title">
+                <h3 id="station-title">용두역 1번 출구</h3>
+                <p>2호선 · 숙소까지 도보 약 5분</p>
+                <div class="map-links">
+                  <a class="map-link" href="#walking-steps">도보 사진 안내</a>
+                  <a class="map-link" href="#stay-address">주소·지도 보기</a>
+                </div>
+              </section>
+              <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">공항 교통편</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
@@ -404,10 +416,15 @@
                     <p>김포공항역에서 서울역행 공항철도 일반열차를 타세요.</p>
                   </article>
                 </div>
-                <p>서울역에서 지하철 1호선 청량리 방면 열차를 타세요. 신설동역에서 2호선 성수지선으로 갈아타고 다음 역인 용두역에서 내려 1번 출구로 나오세요.</p>
-                <div class="place-links">
-                  <a class="place-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내 <span aria-hidden="true">↗</span></a>
-                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도 <span aria-hidden="true">↗</span></a>
+                <h4 class="airport-transfer-title">서울역에서 파우제까지</h4>
+                <ol class="airport-transfer">
+                  <li><strong>서울역</strong><p>1호선 청량리 방면 열차를 타세요.</p></li>
+                  <li><strong>신설동역</strong><p>2호선 성수지선으로 갈아타고 다음 역에서 내리세요.</p></li>
+                  <li><strong>용두역</strong><p>1번 출구로 나와 도보 안내를 따라오세요.</p></li>
+                </ol>
+                <div class="map-links">
+                  <a class="map-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내</a>
+                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도</a>
                 </div>
               </section>
             </section>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=9ed6573e8b59">
+  <link rel="stylesheet" href="assets/css/home.css?v=682bbe8fc9ea">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -229,17 +229,27 @@
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> Guest guide</a>
       <h2 id="before-stay-title">Before check-in</h2>
       <div class="arrival-overview">
-        <dl class="arrival-facts">
-          <div>
-            <dt>Self check-in</dt>
-            <dd><time datetime="16:00">From 4:00 PM</time></dd>
-          </div>
-          <div>
-            <dt>Address</dt>
-            <dd><a href="#stay-address" lang="en">1F, 38-2 Cheonho-daero 29ga-gil <span aria-hidden="true">↓</span></a></dd>
-          </div>
-        </dl>
-        <p class="arrival-entrance"><a href="#door-locks">1. Main gate <span aria-hidden="true">→</span> 2. PAUSE first-floor door</a></p>
+        <dl class="checkin-schedule">
+            <div>
+              <dt>Door codes sent</dt>
+              <dd>
+                <time datetime="15:00">3:00 PM</time>
+                <span class="checkin-day">On check-in day</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Self check-in opens</dt>
+              <dd><time datetime="16:00">From 4:00 PM</time></dd>
+            </div>
+          </dl>
+        <div class="arrival-overview-address">
+          <p>Address</p>
+          <p lang="en">1F, 38-2 Cheonho-daero 29ga-gil</p>
+        </div>
+        <div class="map-links">
+          <a class="map-link" href="#stay-address">Address &amp; maps</a>
+          <a class="map-link" href="#door-locks">Door lock instructions</a>
+        </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
         <summary>
@@ -385,14 +395,16 @@
             <a id="parking-tab" href="#parking">Parking</a>
           </div>
           <div class="transport-panels">
-            <section class="transport-panel" id="travel" aria-labelledby="travel-tab">
-              <h3>Yongdu Station, Exit 1</h3>
-              <p>PAUSE is about a 5-minute walk from Exit 1 of Yongdu Station on Subway Line 2. If you take a taxi, show the driver the Korean address.</p>
-              <div class="place-links">
-                <a class="place-link" href="#walking-steps">Walking directions from Yongdu Station <span aria-hidden="true">↑</span></a>
-                <a class="place-link" href="#stay-address">Open in Maps <span aria-hidden="true">↑</span></a>
-              </div>
-              <section class="airport-guide" id="airport" aria-labelledby="airport-title">
+            <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
+              <section class="travel-card" aria-labelledby="station-title">
+                <h3 id="station-title">Yongdu Station, Exit 1</h3>
+                <p>Line 2 · About 5 minutes on foot to PAUSE</p>
+                <div class="map-links">
+                  <a class="map-link" href="#walking-steps">Photo walking guide</a>
+                  <a class="map-link" href="#stay-address">Address &amp; maps</a>
+                </div>
+              </section>
+              <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">Airport transport</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
@@ -404,10 +416,15 @@
                     <p>At Gimpo Airport Station, take the AREX All-stop train toward Seoul Station.</p>
                   </article>
                 </div>
-                <p>At Seoul Station, take Subway Line 1 toward Cheongnyangni. Change at Sinseol-dong to the Line 2 Seongsu branch. Get off at the next stop, Yongdu, and use Exit 1.</p>
-                <div class="place-links">
-                  <a class="place-link" href="https://english.visitseoul.net/airport-to-seoul">Airport Railroad guide <span aria-hidden="true">↗</span></a>
-                  <a class="place-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">Seoul subway map <span aria-hidden="true">↗</span></a>
+                <h4 class="airport-transfer-title">Seoul Station to PAUSE</h4>
+                <ol class="airport-transfer">
+                  <li><strong>Seoul Station</strong><p>Take Line 1 toward Cheongnyangni.</p></li>
+                  <li><strong>Sinseol-dong</strong><p>Transfer to the Line 2 Seongsu branch and get off at the next stop.</p></li>
+                  <li><strong>Yongdu Station</strong><p>Use Exit 1 and follow the walking guide.</p></li>
+                </ol>
+                <div class="map-links">
+                  <a class="map-link" href="https://english.visitseoul.net/airport-to-seoul">Airport Railroad guide</a>
+                  <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">Seoul subway map</a>
                 </div>
               </section>
             </section>
