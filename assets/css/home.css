@@ -181,15 +181,8 @@ html:has(.guest-page) {
 }
 .location { margin-bottom: .4rem; color: var(--wood); font-size: .84rem; font-weight: 620; letter-spacing: .015em; }
 .welcome h1 { font-size: clamp(2.3rem, 5vw, 3.65rem); letter-spacing: -.026em; line-height: 1.12; }
-.welcome-meaning {
-  margin-top: .45rem;
-  color: var(--wood);
-  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
-  font-weight: 600;
-  line-height: 1.4;
-}
 .welcome-intro {
-  margin-top: .25rem;
+  margin-top: .5rem;
   color: var(--muted);
   font-size: .95rem;
   word-break: keep-all;
@@ -260,8 +253,6 @@ html:has(.guest-page) {
 .stay-times > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; }
 .stay-times dt { color: var(--muted); font-size: .82rem; }
 .stay-times dd { font-size: .92rem; font-weight: 640; font-variant-numeric: tabular-nums; }
-.stay-times a { text-decoration-color: #ad9181; text-underline-offset: .22em; }
-.stay-times a:hover { color: var(--wood); }
 
 .quick-links {
   margin-top: clamp(1.45rem, 4vw, 2.45rem);
@@ -614,6 +605,7 @@ html:has(.guest-page) {
   color: var(--ink);
   font-weight: 630;
 }
+.luggage-shared { margin-top: .45rem; }
 .luggage-photo {
   width: min(100%, 30rem);
   height: auto;

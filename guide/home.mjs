@@ -224,8 +224,9 @@ export function renderLanguagePicker({ languages, logo, homeStyle, languageStyle
       ${roomPhoto(homeCopy.ko.photoAlt, '(max-width: 880px) calc(100vw - 2.5rem), 840px')}
       <div class="start-welcome">
         <h1 id="page-title">파우제에 오신 것을 환영합니다.</h1>
-        <p>파우제(PAUSE)는 ‘${homeCopy.ko.brandMeaning}’을 뜻합니다. 동대문 골목 안 햇살이 드는 집에서 일상의 분주함을 내려놓고 느긋하게 머물다 가세요.</p>
-        <p lang="en">Welcome to PAUSE, a sunlit home in Dongdaemun, Seoul. Take your time and settle in.</p>
+        <p>파우제(PAUSE)는 ‘잠시 멈춤’을 뜻해요.</p>
+        <p>동대문 한복판에서 골목 안으로 들어서면, 햇살이 식탁까지 드는 집이 있어요. 여행 중 한숨 돌리고 싶을 때, 이곳에서 느긋하게 머물다 가세요.</p>
+        <p lang="en">Welcome to PAUSE. Our name is an invitation to slow down and settle into a sunlit home tucked away in Dongdaemun, Seoul.</p>
       </div>
     </section>
     <nav class="language-picker" aria-labelledby="language-title">
@@ -300,11 +301,10 @@ ${siteHeader(language, { languages, logo })}
       <div class="welcome-heading">
         <p class="location">${copy.heroLabel}</p>
         <h1 id="page-title">${copy.heading}</h1>
-        <p class="welcome-meaning">${escape(copy.brandMeaning)}</p>
         <p class="welcome-intro">${copy.intro}</p>
         <dl class="stay-times">
-          <div><dt>${copy.checkIn}</dt><dd><a href="#check-in" aria-label="${escape(`${copy.checkIn} · ${copy.inTime}`)}"><time datetime="16:00">${copy.inTime}</time></a></dd></div>
-          <div><dt>${copy.checkOut}</dt><dd><a href="#checkout" aria-label="${escape(`${copy.checkOut} · ${copy.outTime}`)}"><time datetime="11:00">${copy.outTime}</time></a></dd></div>
+          <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
+          <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
         </dl>
       </div>
       <section class="seoul-weather" aria-label="${copy.weatherTitle}" data-language="${key}">
@@ -447,7 +447,8 @@ ${parkingLocations.map(({ key, address, placeId }) => {
         ${arrivalSummary('luggage', concierge.luggage, concierge.luggageHint, escape)}
         <div class="arrival-topic-body" id="luggage">
           <p>${escape(concierge.luggageLocation)}</p>
-          <img class="luggage-photo" src="assets/home/luggage-under-stairs.jpg" width="1024" height="768" alt="${escape(concierge.luggagePhotoAlt)}" loading="lazy" decoding="async">
+          <p class="luggage-shared">${escape(concierge.luggageShared)}</p>
+          <img class="luggage-photo" src="assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="${escape(concierge.luggagePhotoAlt)}" loading="lazy" decoding="async">
         </div>
       </details>
     </section>

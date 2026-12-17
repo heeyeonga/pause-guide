@@ -30,7 +30,8 @@ export const conciergeCopy = {
     luggageAfterCheckout: '체크아웃 후 짐 보관',
     luggageHint: '체크인 전 보관 가능',
     luggageLocation: '체크인 전에는 주택 대문을 들어서자마자 왼쪽, 2층으로 올라가는 계단 아래에 짐을 맡길 수 있어요.',
-    luggagePhotoAlt: '주택 대문 안쪽 왼편, 2층 계단 아래의 짐 보관 공간',
+    luggageShared: '1층과 2층 손님이 함께 쓰는 공간이라 다른 손님의 짐이 놓여 있을 수 있어요.',
+    luggagePhotoAlt: '주택 대문 안쪽 왼편 계단 아래 공용 보관 공간에 놓인 캐리어',
     checkoutLuggageNote: '체크아웃 후에는 숙소에 짐을 맡길 수 없어요. 주택 대문 비밀번호도 자동으로 바뀌니 퇴실할 때 짐을 모두 챙겨 주세요.',
     locker: {
       title: '용두역 물품보관함 · 또타라커',
@@ -126,7 +127,8 @@ export const conciergeCopy = {
     luggageAfterCheckout: 'Luggage storage after check-out',
     luggageHint: 'Available before check-in',
     luggageLocation: 'You can leave your luggage before check-in. Just inside the front gate, look to your left for the space beneath the stairs to the second floor.',
-    luggagePhotoAlt: 'Luggage storage on the left just inside the front gate, beneath the stairs to the second floor',
+    luggageShared: 'Guests staying on both floors share this space, so you may see other guests’ bags there.',
+    luggagePhotoAlt: 'Suitcases in the shared storage area under the stairs, just inside the front gate on the left',
     checkoutLuggageNote: 'Luggage storage at PAUSE is unavailable after check-out. The front gate code changes automatically, so please take all your belongings when you leave.',
     locker: {
       title: 'T-Locker at Yongdu Station',
@@ -222,7 +224,8 @@ export const conciergeCopy = {
     luggageAfterCheckout: '退房后行李寄存',
     luggageHint: '入住前可寄存',
     luggageLocation: '入住前可以寄存行李。进大门后，左手边通往二楼的楼梯下方就是寄存处。',
-    luggagePhotoAlt: '大门内左侧通往二楼的楼梯下方的行李寄存处',
+    luggageShared: '一楼和二楼的住客共用这个空间，您可能会看到其他住客的行李。',
+    luggagePhotoAlt: '放在大门内左侧楼梯下方公共寄存处的行李箱',
     checkoutLuggageNote: '退房后，PAUSE 无法寄存行李。大门密码会自动更改，离开时请带齐所有物品。',
     locker: {
       title: '龙头站行李寄存柜 · T-Locker',
@@ -318,7 +321,8 @@ export const conciergeCopy = {
     luggageAfterCheckout: 'チェックアウト後の荷物預かり',
     luggageHint: 'チェックイン前のお預かり可',
     luggageLocation: 'チェックイン前のお預かりが可能です。正門を入ってすぐ左手、2階へ上がる階段の下に荷物を置いてください。',
-    luggagePhotoAlt: '正門を入って左手にある、2階への階段下の荷物置き場',
+    luggageShared: '1階・2階にご宿泊の皆さまが共用するスペースです。ほかのお客様のお荷物が置いてある場合があります。',
+    luggagePhotoAlt: '正門を入って左手の階段下にある共用スペースに置かれたスーツケース',
     checkoutLuggageNote: 'チェックアウト後はPAUSEでのお預かりはできません。正門の暗証番号は自動で変わりますので、お帰りの際はお荷物をすべてお持ちください。',
     locker: {
       title: '龍頭駅のコインロッカー · T-Locker',
