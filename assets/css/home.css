@@ -605,7 +605,14 @@ html:has(.guest-page) {
   color: var(--ink);
   font-weight: 630;
 }
-.luggage-shared { margin-top: .45rem; }
+.luggage-shared {
+  margin-top: .75rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--tint);
+}
+.luggage-shared p { margin-top: .12rem; color: var(--muted); }
 .luggage-photo {
   width: min(100%, 30rem);
   height: auto;

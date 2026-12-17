@@ -447,7 +447,10 @@ ${parkingLocations.map(({ key, address, placeId }) => {
         ${arrivalSummary('luggage', concierge.luggage, concierge.luggageHint, escape)}
         <div class="arrival-topic-body" id="luggage">
           <p>${escape(concierge.luggageLocation)}</p>
-          <p class="luggage-shared">${escape(concierge.luggageShared)}</p>
+          <div class="luggage-shared">
+            <strong>${escape(concierge.luggageSharedTitle)}</strong>
+            <p>${escape(concierge.luggageShared)}</p>
+          </div>
           <img class="luggage-photo" src="assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="${escape(concierge.luggagePhotoAlt)}" loading="lazy" decoding="async">
         </div>
       </details>
