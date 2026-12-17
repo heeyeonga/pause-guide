@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=6a8124210b2d">
+  <link rel="stylesheet" href="assets/css/home.css?v=4df390d976f8">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -98,8 +98,8 @@
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">常见问题<span aria-hidden="true">→</span></a></li>
           <li data-keywords="入住当天 下午 3:00 · 下午 4:00 起 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">入住<span aria-hidden="true">→</span></a></li>
           <li data-keywords="先打开住宅大门，再从里面的 PAUSE 一楼入口进入。两扇门的开锁方法请查看抵达指南。 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">门锁<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川机场<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦机场<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">从仁川机场到龙头站<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">从金浦机场到龙头站<span aria-hidden="true">→</span></a></li>
           <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">垃圾投放<span aria-hidden="true">→</span></a></li>
           <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/zh-cn/">空调使用指南<span aria-hidden="true">→</span></a></li>
           <li data-keywords="" hidden><a href="heating/zh-cn/">供暖系统使用指南<span aria-hidden="true">→</span></a></li>
@@ -225,9 +225,9 @@
         <span class="room-tour-caption"><strong>PAUSE 一楼用餐区</strong><span>查看大图 <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide stay-view" id="before-stay" aria-labelledby="before-stay-title">
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 住宿指南</a>
-      <h2 id="before-stay-title">入住前</h2>
+      <h1 id="before-stay-title">入住前</h1>
       <div class="arrival-overview">
         <dl class="checkin-schedule">
             <div>
@@ -408,21 +408,26 @@
                 <h3 id="airport-title">机场交通</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h4>仁川机场 <span>ICN</span></h4>
-                    <p>从 1 号或 2 号航站楼乘坐开往首尔站的机场铁路（AREX）。普通列车和直达列车都可到达首尔站。</p>
+                    <h4>从仁川机场到龙头站 <span>ICN</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>机场铁路（AREX）</strong><p>从 1 号或 2 号航站楼乘坐开往首尔站的普通列车或直达列车，在首尔站下车。</p></li>
+                      <li><strong>首尔站</strong><p>换乘往清凉里方向的地铁 1 号线，在新设洞站下车。</p></li>
+                      <li><strong>新设洞站</strong><p>换乘地铁 2 号线圣水支线（往圣水方向），在下一站龙头站下车。</p></li>
+                      <li><strong>龙头站 1 号出口</strong><p>步行约 5 分钟即可到达 PAUSE。</p></li>
+                    </ol>
                   </article>
                   <article id="gimpo-airport">
-                    <h4>金浦机场 <span>GMP</span></h4>
-                    <p>在金浦机场站乘坐开往首尔站的机场铁路（AREX）普通列车。</p>
+                    <h4>从金浦机场到龙头站 <span>GMP</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>机场铁路（AREX）</strong><p>从金浦机场站乘坐开往首尔站的普通列车，在首尔站下车。</p></li>
+                      <li><strong>首尔站</strong><p>换乘往清凉里方向的地铁 1 号线，在新设洞站下车。</p></li>
+                      <li><strong>新设洞站</strong><p>换乘地铁 2 号线圣水支线（往圣水方向），在下一站龙头站下车。</p></li>
+                      <li><strong>龙头站 1 号出口</strong><p>步行约 5 分钟即可到达 PAUSE。</p></li>
+                    </ol>
                   </article>
                 </div>
-                <h4 class="airport-transfer-title">从首尔站到 PAUSE</h4>
-                <ol class="airport-transfer">
-                  <li><strong>首尔站</strong><p>乘坐往清凉里方向的地铁 1 号线。</p></li>
-                  <li><strong>新设洞站</strong><p>换乘 2 号线圣水支线，在下一站下车。</p></li>
-                  <li><strong>龙头站</strong><p>从 1 号出口出站，按步行图解前往。</p></li>
-                </ol>
                 <div class="map-links">
+                  <a class="map-link" href="#walking-steps">步行图解</a>
                   <a class="map-link" href="https://chinese.visitseoul.net/airport-to-seoul/1080">机场铁路指南</a>
                   <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">首尔地铁线路图</a>
                 </div>
@@ -465,12 +470,13 @@
           <span class="arrival-topic-label"><strong>行李寄存</strong><span>请咨询房东</span></span>
         </summary>
         <div class="arrival-topic-body" id="luggage">
-          <p>如需在入住前或退房后寄存行李，请提前通过预订平台给房东发消息，确认是否可以寄存。</p>
+          <p>如需寄存行李，请提前通过预订平台联系房东，确认是否可以寄存。</p>
         </div>
       </details>
     </section>
-    <section class="section stay" id="stay" aria-labelledby="stay-title">
-      <h2 id="stay-title">入住后</h2>
+    <section class="section stay stay-view" id="stay" aria-labelledby="stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 住宿指南</a>
+      <h1 id="stay-title">入住后</h1>
       <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
         <h3 id="wifi-title">一楼 Wi-Fi</h3>
         <p>请在手机的 Wi-Fi 设置中选择下方任一网络。两个网络使用相同的密码。</p>
@@ -526,7 +532,10 @@
       <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
         <h3 id="checkout-title">退房</h3>
         <p>请在上午 11:00 前退房。</p>
-        <a class="place-link" href="#luggage">咨询退房后寄存行李 <span aria-hidden="true">↑</span></a>
+        <details class="fold checkout-luggage">
+          <summary>咨询退房后寄存行李</summary>
+          <p>如需寄存行李，请提前通过预订平台联系房东，确认是否可以寄存。</p>
+        </details>
       </section>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">

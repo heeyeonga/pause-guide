@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=6a8124210b2d">
+  <link rel="stylesheet" href="assets/css/home.css?v=4df390d976f8">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -98,8 +98,8 @@
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">よくある質問<span aria-hidden="true">→</span></a></li>
           <li data-keywords="チェックイン当日 午後3時 · 午後4時から 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">チェックイン<span aria-hidden="true">→</span></a></li>
           <li data-keywords="先に住宅の正門を開け、その先にある PAUSE 1階の玄関ドアからお入りください。開け方は到着時のご案内にあります。 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">ドアロック<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川空港<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦空港<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川空港から龍頭駅まで<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦空港から龍頭駅まで<span aria-hidden="true">→</span></a></li>
           <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">ゴミの出し方<span aria-hidden="true">→</span></a></li>
           <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/ja/">エアコンの使い方<span aria-hidden="true">→</span></a></li>
           <li data-keywords="" hidden><a href="heating/ja/">暖房の操作方法<span aria-hidden="true">→</span></a></li>
@@ -225,9 +225,9 @@
         <span class="room-tour-caption"><strong>PAUSE 1階のダイニング</strong><span>写真を拡大 <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide stay-view" id="before-stay" aria-labelledby="before-stay-title">
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 宿泊ガイド</a>
-      <h2 id="before-stay-title">チェックイン前</h2>
+      <h1 id="before-stay-title">チェックイン前</h1>
       <div class="arrival-overview">
         <dl class="checkin-schedule">
             <div>
@@ -408,21 +408,26 @@
                 <h3 id="airport-title">空港からの交通</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h4>仁川空港 <span>ICN</span></h4>
-                    <p>第1・第2ターミナルからソウル駅行きの空港鉄道（AREX）に乗車します。一般列車・直通列車ともにソウル駅に到着します。</p>
+                    <h4>仁川空港から龍頭駅まで <span>ICN</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>空港鉄道（AREX）</strong><p>第1・第2ターミナルからソウル駅行きの一般列車または直通列車に乗り、ソウル駅で降ります。</p></li>
+                      <li><strong>ソウル駅</strong><p>地下鉄1号線の清涼里方面に乗り換え、新設洞駅で降ります。</p></li>
+                      <li><strong>新設洞駅</strong><p>地下鉄2号線の聖水行き（聖水支線）に乗り換え、次の龍頭駅で降ります。</p></li>
+                      <li><strong>龍頭駅1番出口</strong><p>PAUSEまで徒歩約5分です。</p></li>
+                    </ol>
                   </article>
                   <article id="gimpo-airport">
-                    <h4>金浦空港 <span>GMP</span></h4>
-                    <p>金浦空港駅からソウル駅行きの空港鉄道（AREX）の一般列車に乗車します。</p>
+                    <h4>金浦空港から龍頭駅まで <span>GMP</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>空港鉄道（AREX）</strong><p>金浦空港駅からソウル駅行きの一般列車に乗り、ソウル駅で降ります。</p></li>
+                      <li><strong>ソウル駅</strong><p>地下鉄1号線の清涼里方面に乗り換え、新設洞駅で降ります。</p></li>
+                      <li><strong>新設洞駅</strong><p>地下鉄2号線の聖水行き（聖水支線）に乗り換え、次の龍頭駅で降ります。</p></li>
+                      <li><strong>龍頭駅1番出口</strong><p>PAUSEまで徒歩約5分です。</p></li>
+                    </ol>
                   </article>
                 </div>
-                <h4 class="airport-transfer-title">ソウル駅からPAUSEまで</h4>
-                <ol class="airport-transfer">
-                  <li><strong>ソウル駅</strong><p>地下鉄1号線の清涼里方面に乗ります。</p></li>
-                  <li><strong>新設洞駅</strong><p>地下鉄2号線の聖水支線に乗り換え、次の駅で降ります。</p></li>
-                  <li><strong>龍頭駅</strong><p>1番出口から出て、徒歩ルート案内に沿ってお進みください。</p></li>
-                </ol>
                 <div class="map-links">
+                  <a class="map-link" href="#walking-steps">写真で見る徒歩ルート</a>
                   <a class="map-link" href="https://japanese.visitseoul.net/airport-to-seoul/1079">空港鉄道の案内</a>
                   <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">ソウル地下鉄路線図</a>
                 </div>
@@ -465,12 +470,13 @@
           <span class="arrival-topic-label"><strong>荷物預かり</strong><span>ホストへ確認</span></span>
         </summary>
         <div class="arrival-topic-body" id="luggage">
-          <p>チェックイン前やチェックアウト後に荷物を預けたい場合は、予約サイトのメッセージ機能から事前にホストへご確認ください。</p>
+          <p>荷物を預けたい場合は、予約サイトのメッセージ機能から事前にホストへご確認ください。</p>
         </div>
       </details>
     </section>
-    <section class="section stay" id="stay" aria-labelledby="stay-title">
-      <h2 id="stay-title">チェックイン後</h2>
+    <section class="section stay stay-view" id="stay" aria-labelledby="stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 宿泊ガイド</a>
+      <h1 id="stay-title">チェックイン後</h1>
       <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
         <h3 id="wifi-title">1階の Wi-Fi</h3>
         <p>スマートフォンのWi-Fi設定で、下記のどちらかのネットワークを選んでください。パスワードは共通です。</p>
@@ -526,7 +532,10 @@
       <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
         <h3 id="checkout-title">チェックアウト</h3>
         <p>午前11時までにチェックアウトをお願いします。</p>
-        <a class="place-link" href="#luggage">チェックアウト後の荷物預かりを確認 <span aria-hidden="true">↑</span></a>
+        <details class="fold checkout-luggage">
+          <summary>チェックアウト後の荷物預かりを確認</summary>
+          <p>荷物を預けたい場合は、予約サイトのメッセージ機能から事前にホストへご確認ください。</p>
+        </details>
       </section>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">

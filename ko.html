@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=6a8124210b2d">
+  <link rel="stylesheet" href="assets/css/home.css?v=4df390d976f8">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -98,8 +98,8 @@
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">자주 묻는 질문<span aria-hidden="true">→</span></a></li>
           <li data-keywords="체크인 당일 오후 3시 · 오후 4시부터 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">체크인<span aria-hidden="true">→</span></a></li>
           <li data-keywords="주택 현관을 먼저 열고, 안쪽 PAUSE 1층 현관문으로 들어오세요. 두 도어락의 사용법은 도착 안내에 있어요. 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">도어락<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">인천공항<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">김포공항<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">인천공항에서 용두역까지<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">김포공항에서 용두역까지<span aria-hidden="true">→</span></a></li>
           <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">쓰레기 배출<span aria-hidden="true">→</span></a></li>
           <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/ko/">에어컨 사용 안내<span aria-hidden="true">→</span></a></li>
           <li data-keywords="" hidden><a href="heating/ko/">온돌·난방 사용 안내<span aria-hidden="true">→</span></a></li>
@@ -225,9 +225,9 @@
         <span class="room-tour-caption"><strong>파우제 1층 다이닝</strong><span>사진 크게 보기 <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide stay-view" id="before-stay" aria-labelledby="before-stay-title">
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 안내 메뉴</a>
-      <h2 id="before-stay-title">체크인 전</h2>
+      <h1 id="before-stay-title">체크인 전</h1>
       <div class="arrival-overview">
         <dl class="checkin-schedule">
             <div>
@@ -408,21 +408,26 @@
                 <h3 id="airport-title">공항 교통편</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h4>인천공항 <span>ICN</span></h4>
-                    <p>1·2터미널에서 서울역행 공항철도를 타세요. 일반열차와 직통열차 모두 서울역에 도착해요.</p>
+                    <h4>인천공항에서 용두역까지 <span>ICN</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>공항철도 (AREX)</strong><p>1·2터미널에서 서울역행 일반열차 또는 직통열차를 타고 서울역에서 내리세요.</p></li>
+                      <li><strong>서울역</strong><p>1호선 청량리 방면으로 갈아타고 신설동역에서 내리세요.</p></li>
+                      <li><strong>신설동역</strong><p>2호선 성수행(성수지선)으로 갈아타고 한 정거장 뒤 용두역에서 내리세요.</p></li>
+                      <li><strong>용두역 1번 출구</strong><p>파우제까지 걸어서 약 5분이에요.</p></li>
+                    </ol>
                   </article>
                   <article id="gimpo-airport">
-                    <h4>김포공항 <span>GMP</span></h4>
-                    <p>김포공항역에서 서울역행 공항철도 일반열차를 타세요.</p>
+                    <h4>김포공항에서 용두역까지 <span>GMP</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>공항철도 (AREX)</strong><p>김포공항역에서 서울역행 일반열차를 타고 서울역에서 내리세요.</p></li>
+                      <li><strong>서울역</strong><p>1호선 청량리 방면으로 갈아타고 신설동역에서 내리세요.</p></li>
+                      <li><strong>신설동역</strong><p>2호선 성수행(성수지선)으로 갈아타고 한 정거장 뒤 용두역에서 내리세요.</p></li>
+                      <li><strong>용두역 1번 출구</strong><p>파우제까지 걸어서 약 5분이에요.</p></li>
+                    </ol>
                   </article>
                 </div>
-                <h4 class="airport-transfer-title">서울역에서 파우제까지</h4>
-                <ol class="airport-transfer">
-                  <li><strong>서울역</strong><p>1호선 청량리 방면 열차를 타세요.</p></li>
-                  <li><strong>신설동역</strong><p>2호선 성수지선으로 갈아타고 다음 역에서 내리세요.</p></li>
-                  <li><strong>용두역</strong><p>1번 출구로 나와 도보 안내를 따라오세요.</p></li>
-                </ol>
                 <div class="map-links">
+                  <a class="map-link" href="#walking-steps">도보 사진 안내</a>
                   <a class="map-link" href="https://korean.visitseoul.net/airport-to-seoul">공항철도 안내</a>
                   <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">서울 지하철 노선도</a>
                 </div>
@@ -465,12 +470,13 @@
           <span class="arrival-topic-label"><strong>짐 보관</strong><span>호스트에게 문의</span></span>
         </summary>
         <div class="arrival-topic-body" id="luggage">
-          <p>체크인 전이나 체크아웃 후에 짐 보관이 필요하시면 예약하신 플랫폼의 메시지로 호스트에게 미리 문의해 주세요.</p>
+          <p>짐 보관이 필요하시면 예약하신 플랫폼의 메시지로 호스트에게 미리 문의해 주세요.</p>
         </div>
       </details>
     </section>
-    <section class="section stay" id="stay" aria-labelledby="stay-title">
-      <h2 id="stay-title">체크인 후</h2>
+    <section class="section stay stay-view" id="stay" aria-labelledby="stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 안내 메뉴</a>
+      <h1 id="stay-title">체크인 후</h1>
       <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
         <h3 id="wifi-title">1층 Wi-Fi</h3>
         <p>휴대폰 Wi-Fi 설정에서 아래 네트워크 중 하나를 선택해 주세요. 두 네트워크의 비밀번호는 같아요.</p>
@@ -526,7 +532,10 @@
       <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
         <h3 id="checkout-title">체크아웃</h3>
         <p>오전 11시까지 체크아웃해 주세요.</p>
-        <a class="place-link" href="#luggage">체크아웃 후 짐 보관 문의 <span aria-hidden="true">↑</span></a>
+        <details class="fold checkout-luggage">
+          <summary>체크아웃 후 짐 보관 문의</summary>
+          <p>짐 보관이 필요하시면 예약하신 플랫폼의 메시지로 호스트에게 미리 문의해 주세요.</p>
+        </details>
       </section>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">

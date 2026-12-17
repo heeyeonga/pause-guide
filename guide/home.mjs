@@ -211,6 +211,10 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     [copy.wifiQuestion, copy.wifiSteps],
     [copy.heatingQuestion, copy.heatingAnswer],
   ];
+  const airportRoutes = [
+    { id: 'incheon-airport', title: concierge.incheon, code: 'ICN', ride: concierge.incheonRoute },
+    { id: 'gimpo-airport', title: concierge.gimpo, code: 'GMP', ride: concierge.gimpoRoute },
+  ];
   const wifiFields = [
     { label: '5 GHz', value: 'SK_WiFiGIGA4D44_5G' },
     { label: '2.4 GHz', value: 'SK_WiFiGIGA4D44_2.4G' },
@@ -270,9 +274,9 @@ ${renderAppPanels(key)}
         <span class="room-tour-caption"><strong>${copy.tourCaption}</strong><span>${copy.viewPhoto} <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide stay-view" id="before-stay" aria-labelledby="before-stay-title">
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> ${escape(concierge.backToGuide)}</a>
-      <h2 id="before-stay-title">${escape(concierge.before)}</h2>
+      <h1 id="before-stay-title">${escape(concierge.before)}</h1>
       <div class="arrival-overview">
         ${renderCheckinSchedule(concierge, escape)}
         <div class="arrival-overview-address">
@@ -339,20 +343,15 @@ ${renderWalkingRoute(key, escape)}
               <section class="travel-card" id="airport" aria-labelledby="airport-title">
                 <h3 id="airport-title">${escape(concierge.airport)}</h3>
                 <div class="airport-routes">
-                  <article id="incheon-airport">
-                    <h4>${escape(concierge.incheon)} <span>ICN</span></h4>
-                    <p>${escape(concierge.incheonRoute)}</p>
-                  </article>
-                  <article id="gimpo-airport">
-                    <h4>${escape(concierge.gimpo)} <span>GMP</span></h4>
-                    <p>${escape(concierge.gimpoRoute)}</p>
-                  </article>
+${airportRoutes.map(({ id, title, code, ride }) => `                  <article id="${id}">
+                    <h4>${escape(title)} <span>${code}</span></h4>
+                    <ol class="airport-transfer">
+${[[concierge.airportRail, ride], ...concierge.transferSteps].map(([station, instruction]) => `                      <li><strong>${escape(station)}</strong><p>${escape(instruction)}</p></li>`).join('\n')}
+                    </ol>
+                  </article>`).join('\n')}
                 </div>
-                <h4 class="airport-transfer-title">${escape(concierge.transferTitle)}</h4>
-                <ol class="airport-transfer">
-${concierge.transferSteps.map(([station, instruction]) => `                  <li><strong>${escape(station)}</strong><p>${escape(instruction)}</p></li>`).join('\n')}
-                </ol>
                 <div class="map-links">
+                  <a class="map-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
                   <a class="map-link" href="${concierge.railUrl}">${escape(concierge.railLink)}</a>
                   <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">${escape(concierge.subwayLink)}</a>
                 </div>
@@ -388,8 +387,9 @@ ${parkingLocations.map(({ key, address, placeId }) => {
         </div>
       </details>
     </section>
-    <section class="section stay" id="stay" aria-labelledby="stay-title">
-      <h2 id="stay-title">${copy.during}</h2>
+    <section class="section stay stay-view" id="stay" aria-labelledby="stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> ${escape(concierge.backToGuide)}</a>
+      <h1 id="stay-title">${copy.during}</h1>
       <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
         <h3 id="wifi-title">${copy.wifi}</h3>
         <p>${escape(concierge.wifiConnect)}</p>
@@ -415,7 +415,10 @@ ${manualLinks(wasteGuides)}
       <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
         <h3 id="checkout-title">${copy.checkOut}</h3>
         <p>${copy.checkoutNote}</p>
-        <a class="place-link" href="#luggage">${escape(concierge.luggageAfterCheckout)} <span aria-hidden="true">↑</span></a>
+        <details class="fold checkout-luggage">
+          <summary>${escape(concierge.luggageAfterCheckout)}</summary>
+          <p>${escape(concierge.luggageNote)}</p>
+        </details>
       </section>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">

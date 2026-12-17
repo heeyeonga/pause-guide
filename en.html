@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=6a8124210b2d">
+  <link rel="stylesheet" href="assets/css/home.css?v=4df390d976f8">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -98,8 +98,8 @@
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">Frequently asked questions<span aria-hidden="true">→</span></a></li>
           <li data-keywords="On check-in day 3:00 PM · From 4:00 PM 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">Check-in<span aria-hidden="true">→</span></a></li>
           <li data-keywords="Open the main gate first, then use the PAUSE first-floor door inside. The arrival guide shows how to open both locks. 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">Door locks<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">Incheon Airport<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">Gimpo Airport<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">Incheon Airport to Yongdu Station<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">Gimpo Airport to Yongdu Station<span aria-hidden="true">→</span></a></li>
           <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">Waste disposal<span aria-hidden="true">→</span></a></li>
           <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/en/">Air conditioner guide<span aria-hidden="true">→</span></a></li>
           <li data-keywords="" hidden><a href="heating/en/">Heating controls<span aria-hidden="true">→</span></a></li>
@@ -225,9 +225,9 @@
         <span class="room-tour-caption"><strong>First-floor dining area</strong><span>View full photo <span aria-hidden="true">↗</span></span></span>
       </a>
     </section>
-    <section class="section arrival-guide" id="before-stay" aria-labelledby="before-stay-title">
+    <section class="section arrival-guide stay-view" id="before-stay" aria-labelledby="before-stay-title">
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> Guest guide</a>
-      <h2 id="before-stay-title">Before check-in</h2>
+      <h1 id="before-stay-title">Before check-in</h1>
       <div class="arrival-overview">
         <dl class="checkin-schedule">
             <div>
@@ -408,21 +408,26 @@
                 <h3 id="airport-title">Airport transport</h3>
                 <div class="airport-routes">
                   <article id="incheon-airport">
-                    <h4>Incheon Airport <span>ICN</span></h4>
-                    <p>From Terminal 1 or 2, take an AREX train toward Seoul Station. Both the All-stop and Express trains reach Seoul Station.</p>
+                    <h4>Incheon Airport to Yongdu Station <span>ICN</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>Airport Railroad (AREX)</strong><p>From Terminal 1 or 2, take a Seoul-bound All-stop or Express train and get off at Seoul Station.</p></li>
+                      <li><strong>Seoul Station</strong><p>Change to Line 1 toward Cheongnyangni and get off at Sinseol-dong.</p></li>
+                      <li><strong>Sinseol-dong</strong><p>Change to Line 2 toward Seongsu on the Seongsu branch. Yongdu is the next stop.</p></li>
+                      <li><strong>Yongdu Station, Exit 1</strong><p>PAUSE is about 5 minutes away on foot.</p></li>
+                    </ol>
                   </article>
                   <article id="gimpo-airport">
-                    <h4>Gimpo Airport <span>GMP</span></h4>
-                    <p>At Gimpo Airport Station, take the AREX All-stop train toward Seoul Station.</p>
+                    <h4>Gimpo Airport to Yongdu Station <span>GMP</span></h4>
+                    <ol class="airport-transfer">
+                      <li><strong>Airport Railroad (AREX)</strong><p>From Gimpo Airport Station, take a Seoul-bound All-stop train and get off at Seoul Station.</p></li>
+                      <li><strong>Seoul Station</strong><p>Change to Line 1 toward Cheongnyangni and get off at Sinseol-dong.</p></li>
+                      <li><strong>Sinseol-dong</strong><p>Change to Line 2 toward Seongsu on the Seongsu branch. Yongdu is the next stop.</p></li>
+                      <li><strong>Yongdu Station, Exit 1</strong><p>PAUSE is about 5 minutes away on foot.</p></li>
+                    </ol>
                   </article>
                 </div>
-                <h4 class="airport-transfer-title">Seoul Station to PAUSE</h4>
-                <ol class="airport-transfer">
-                  <li><strong>Seoul Station</strong><p>Take Line 1 toward Cheongnyangni.</p></li>
-                  <li><strong>Sinseol-dong</strong><p>Transfer to the Line 2 Seongsu branch and get off at the next stop.</p></li>
-                  <li><strong>Yongdu Station</strong><p>Use Exit 1 and follow the walking guide.</p></li>
-                </ol>
                 <div class="map-links">
+                  <a class="map-link" href="#walking-steps">Photo walking guide</a>
                   <a class="map-link" href="https://english.visitseoul.net/airport-to-seoul">Airport Railroad guide</a>
                   <a class="map-link" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf">Seoul subway map</a>
                 </div>
@@ -465,12 +470,13 @@
           <span class="arrival-topic-label"><strong>Luggage storage</strong><span>Ask your host</span></span>
         </summary>
         <div class="arrival-topic-body" id="luggage">
-          <p>If you need to store luggage before check-in or after check-out, message your host in advance through your booking platform to ask about availability.</p>
+          <p>If you need luggage storage, message your host in advance through your booking platform to ask about availability.</p>
         </div>
       </details>
     </section>
-    <section class="section stay" id="stay" aria-labelledby="stay-title">
-      <h2 id="stay-title">After check-in</h2>
+    <section class="section stay stay-view" id="stay" aria-labelledby="stay-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> Guest guide</a>
+      <h1 id="stay-title">After check-in</h1>
       <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
         <h3 id="wifi-title">First-floor Wi-Fi</h3>
         <p>Choose either network in your phone’s Wi-Fi settings. Both use the same password.</p>
@@ -526,7 +532,10 @@
       <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
         <h3 id="checkout-title">Check-out</h3>
         <p>Please check out by 11:00 AM.</p>
-        <a class="place-link" href="#luggage">Ask about luggage storage after check-out <span aria-hidden="true">↑</span></a>
+        <details class="fold checkout-luggage">
+          <summary>Ask about luggage storage after check-out</summary>
+          <p>If you need luggage storage, message your host in advance through your booking platform to ask about availability.</p>
+        </details>
       </section>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">
