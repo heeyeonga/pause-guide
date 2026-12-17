@@ -351,7 +351,12 @@ html:has(.guest-page) {
   text-decoration: none;
 }
 .store-links a:hover, .copy-button:hover { background: var(--tint); }
-.copy-button { cursor: pointer; }
+.copy-button {
+  flex: none;
+  min-width: 2.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
 .copy-button:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
 .app-note { margin-top: .45rem; color: var(--muted); font-size: .85rem; }
 .app-address-title { margin-top: 1.2rem; }
