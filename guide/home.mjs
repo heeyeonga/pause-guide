@@ -6,6 +6,7 @@ const street = '서울시 동대문구 천호대로29가길 38-2';
 const lot = '서울시 동대문구 용두동 39-515';
 const mapUrl = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(street)}`;
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+const weatherUrl = 'https://currentweather.org/w?city=seoul&amp;layout=compact&amp;theme=light&amp;unit=c&amp;accent=72513f&amp;corners=square';
 
 export function homePath(key) {
   return `${key}.html`;
@@ -105,10 +106,15 @@ ${siteHeader(language, { languages, logo })}
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
       <div class="welcome-heading">
-        <p class="location">${copy.location}</p>
+        <p class="location">${copy.heroLabel}</p>
         <h1 id="page-title">${copy.heading}</h1>
+        <p class="welcome-intro">${copy.intro}</p>
       </div>
       ${roomPhoto(copy.photoAlt, '(max-width: 700px) calc(100vw - 2.5rem), 520px')}
+      <div class="seoul-weather">
+        <iframe src="${weatherUrl}" title="${copy.weatherTitle}" width="480" height="56" referrerpolicy="no-referrer"></iframe>
+        <a href="https://currentweather.org/seoul">${copy.weatherCredit} <span lang="en">CurrentWeather</span><span aria-hidden="true"> ↗</span></a>
+      </div>
       <dl class="stay-times">
         <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
         <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
