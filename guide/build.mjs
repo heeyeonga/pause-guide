@@ -16,6 +16,12 @@ const imageExtensions = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'svg'];
 const escape = (value) => value.replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
+const assetVersion = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12);
+const [homeStyle, guideStyle, viewerScript] = await Promise.all(
+  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js'].map(
+    async (path) => assetVersion(await readFile(join(root, path))),
+  ),
+);
 
 async function imageAsset(directory, stem) {
   let files;
@@ -32,7 +38,7 @@ async function imageAsset(directory, stem) {
   const file = matches[0].name;
   const data = await readFile(join(root, directory, file));
   if (!data.length) throw new Error(`Empty image: ${directory}/${file}`);
-  const version = createHash('sha256').update(data).digest('hex').slice(0, 12);
+  const version = assetVersion(data);
   const png = data.length >= 24 && data.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'));
   return {
     url: `${encodeURIComponent(file)}?v=${version}`,
@@ -40,7 +46,7 @@ async function imageAsset(directory, stem) {
   };
 }
 
-function shell({ lang, base, title, body, logo, viewer = false }) {
+function shell({ lang, base, title, body, logo, viewer = false, manual = false }) {
   const wordmark = logo
     ? `<div class="brand-logo-frame"><img class="brand-logo" src="${base}assets/brand/${logo.url}" alt="PAUSE — INSPIRED KOREAN STAY"></div>`
     : '<span class="wordmark">PAUSE</span><p lang="en" class="brand-line">INSPIRED KOREAN STAY</p>';
@@ -51,8 +57,8 @@ function shell({ lang, base, title, body, logo, viewer = false }) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FBF7F4">
   <title>${escape(title)} | PAUSE</title>
-  <link rel="stylesheet" href="${base}assets/css/guide.css">
-  ${viewer ? `<script src="${base}assets/js/viewer.js" defer></script>` : ''}
+  <link rel="stylesheet" href="${base}assets/css/guide.css${manual ? `?v=${guideStyle}` : ''}">
+  ${viewer ? `<script src="${base}assets/js/viewer.js?v=${viewerScript}" defer></script>` : ''}
 </head>
 <body>
   <header class="brand${viewer ? ' brand--manual' : ''}">
@@ -143,6 +149,7 @@ if (missing.length && !preview) throw new Error(`Add the original images before 
 for (const appliance of appliances) {
   const base = '../'.repeat(appliance.route.split('/').length);
   const manualBase = `../${base}`;
+  const homeSection = appliance.type === 'waste' ? 'waste' : 'facilities';
   const nextGuide = appliances.find(({ route }) => route === appliance.nextRoute);
   if (appliance.nextRoute && !nextGuide) throw new Error(`Missing next guide: ${appliance.nextRoute}`);
   await output(`${appliance.route}/index.html`, shell({
@@ -154,18 +161,21 @@ for (const appliance of appliances) {
       ? `\n    <a class="language-return next-guide" href="${manualBase}${nextGuide.route}/${language.key}/">${escape(nextGuide.titles[language.key])}</a>`
       : '';
     const body = `  <main class="manual">
-    <a class="language-return" href="../">${language.back}</a>
+    <div class="manual-navigation">
+      <a class="language-return" id="back-to-guide" href="${manualBase}${homePath(language.key)}#${homeSection}"><span aria-hidden="true">←</span> ${language.guideBack}</a>
+      <a class="language-return" href="../">${language.back}</a>
+    </div>
     <h1>${escape(title)}</h1>
 ${imageViewer(title, language, image)}${nextLink}
   </main>`;
     await output(`${appliance.route}/${language.key}/index.html`, shell({
-      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image),
+      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image), manual: true,
     }));
   }
 }
-await output('index.html', renderLanguagePicker({ languages, logo }));
+await output('index.html', renderLanguagePicker({ languages, logo, homeStyle }));
 for (const language of languages) {
-  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape }));
+  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape, homeStyle }));
 }
 
 console.log(`${check ? 'Checked' : 'Generated'} ${appliances.length + guides.length + languages.length + 1} pages${preview ? ' (preview)' : ''}.`);

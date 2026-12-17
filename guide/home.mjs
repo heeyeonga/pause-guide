@@ -15,17 +15,13 @@ function homeBrand(logo) {
   return `<a class="brand" href="./">${brand}</a>`;
 }
 
-function photoHero(heading, photoAlt) {
-  return `    <section class="hero" aria-labelledby="page-title">
-      <img class="hero-photo" src="assets/home/pause-room-800.webp"
+function roomPhoto(photoAlt, sizes) {
+  return `<img class="hero-photo" src="assets/home/pause-room-800.webp"
         srcset="assets/home/pause-room-800.webp 800w, assets/home/pause-room-1600.webp 1600w"
-        sizes="(max-width: 820px) calc(100vw - 2rem), 820px" width="1600" height="1200"
-        alt="${photoAlt}" fetchpriority="high">
-      <h1 id="page-title">${heading}</h1>
-    </section>`;
+        sizes="${sizes}" width="1600" height="1200" alt="${photoAlt}" fetchpriority="high">`;
 }
 
-function pageHeader(title, lang) {
+function pageHeader(title, lang, homeStyle) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -33,17 +29,20 @@ function pageHeader(title, lang) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f4ee">
   <title>${title}</title>
-  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/home.css?v=${homeStyle}">
 </head>`;
 }
 
-export function renderLanguagePicker({ languages, logo }) {
+export function renderLanguagePicker({ languages, logo, homeStyle }) {
   const links = languages.map(({ key, tag, name }) => `        <li><a href="${homePath(key)}" lang="${tag}" hreflang="${tag}">${name}<span aria-hidden="true">›</span></a></li>`).join('\n');
-  return `${pageHeader('PAUSE · 숙소 가이드 / Guest guide', 'ko')}
+  return `${pageHeader('PAUSE · 숙소 가이드 / Guest guide', 'ko', homeStyle)}
 <body class="start">
   <header class="site-header wrap">${homeBrand(logo)}</header>
   <main class="wrap">
-${photoHero('PAUSE', homeCopy.ko.photoAlt)}
+    <section class="hero" aria-labelledby="page-title">
+      ${roomPhoto(homeCopy.ko.photoAlt, '(max-width: 820px) calc(100vw - 2rem), 820px')}
+      <h1 id="page-title">PAUSE</h1>
+    </section>
     <nav class="language-picker" aria-labelledby="language-title">
       <h2 id="language-title">언어 선택 <span lang="en">Choose a language</span></h2>
       <ul>
@@ -56,7 +55,7 @@ ${links}
 `;
 }
 
-export function renderHome(language, { languages, appliances, logo, escape }) {
+export function renderHome(language, { languages, appliances, logo, escape, homeStyle }) {
   const key = language.key;
   const copy = homeCopy[key];
   const languageLinks = languages.map((item) => {
@@ -66,9 +65,14 @@ export function renderHome(language, { languages, appliances, logo, escape }) {
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
   const wasteGuides = appliances.filter(({ type }) => type === 'waste');
+  const questions = [
+    [copy.doorQuestion, copy.doorAnswer],
+    [copy.wifiQuestion, copy.wifiSteps],
+    [copy.heatingQuestion, copy.heatingAnswer],
+  ];
 
-  return `${pageHeader(copy.title, language.tag)}
-<body id="top">
+  return `${pageHeader(copy.title, language.tag, homeStyle)}
+<body class="guest-page" id="top">
   <header class="site-header wrap">
     ${homeBrand(logo)}
     <nav class="languages" aria-label="${language.name} / Language">
@@ -76,16 +80,33 @@ export function renderHome(language, { languages, appliances, logo, escape }) {
     </nav>
   </header>
   <main class="wrap">
-${photoHero(copy.heading, copy.photoAlt)}
-    <dl class="stay-times">
-      <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
-      <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
-    </dl>
+    <section class="welcome" aria-labelledby="page-title">
+      <div class="welcome-content">
+        <h1 id="page-title">${copy.heading}</h1>
+        <dl class="stay-times">
+          <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
+          <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
+        </dl>
+      </div>
+      ${roomPhoto(copy.photoAlt, '(max-width: 660px) calc(100vw - 2rem), 410px')}
+    </section>
     <nav class="quick-links" aria-label="${copy.navigation}">
-      <a href="#arrival">${copy.arrival}<span aria-hidden="true">↓</span></a>
-      <a href="#wifi">${copy.wifi}<span aria-hidden="true">↓</span></a>
-      <a href="#facilities">${copy.facilities}<span aria-hidden="true">↓</span></a>
-      <a href="#waste">${copy.waste}<span aria-hidden="true">↓</span></a>
+      <div class="journey-links">
+        <a class="journey-card journey-card--arrival" href="#arrival">
+          <strong>${copy.before}</strong>
+          <span>${copy.beforeSummary}</span>
+        </a>
+        <a class="journey-card" href="#stay">
+          <strong>${copy.during}</strong>
+          <span>${copy.duringSummary}</span>
+        </a>
+      </div>
+      <div class="quick-pills">
+        <a href="#door-locks">${copy.door}</a>
+        <a href="#wifi">Wi-Fi</a>
+        <a href="#waste">${copy.waste}</a>
+        <a href="#checkout">${copy.checkOut}</a>
+      </div>
     </nav>
     <section class="section" id="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title">${copy.arrival}</h2>
@@ -98,39 +119,64 @@ ${photoHero(copy.heading, copy.photoAlt)}
         </div>
         <a class="map-link" href="${mapUrl}">${copy.map}<span aria-hidden="true">↗</span></a>
       </div>
-      <h3 class="door-title">${copy.door}</h3>
-      <div class="door-grid">
-        <article class="door-card">
-          <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
-          <div class="door-copy"><h4>${copy.gate}</h4><p>${copy.gateSteps}</p></div>
-        </article>
-        <article class="door-card">
-          <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
-          <div class="door-copy"><h4>${copy.room}</h4><p>${copy.roomSteps}</p></div>
-        </article>
-      </div>
+      <details class="fold door-fold" id="door-locks" open>
+        <summary>${copy.door}</summary>
+        <div class="door-grid">
+          <article class="door-card">
+            <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
+            <div class="door-copy"><h3>${copy.gate}</h3><p>${copy.gateSteps}</p></div>
+          </article>
+          <article class="door-card">
+            <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
+            <div class="door-copy"><h3>${copy.room}</h3><p>${copy.roomSteps}</p></div>
+          </article>
+        </div>
+      </details>
     </section>
-    <section class="section" id="wifi" aria-labelledby="wifi-title">
-      <h2 id="wifi-title">${copy.wifi}</h2>
-      <p class="wifi-panel">${copy.wifiSteps}</p>
-    </section>
-    <section class="section" id="facilities" aria-labelledby="facilities-title">
-      <h2 id="facilities-title">${copy.facilities}</h2>
-      <ul class="manual-links">
+    <section class="section stay" id="stay" aria-labelledby="stay-title">
+      <h2 id="stay-title">${copy.during}</h2>
+      <section class="stay-part wifi-panel" id="wifi" aria-labelledby="wifi-title">
+        <h3 id="wifi-title">${copy.wifi}</h3>
+        <p>${copy.wifiSteps}</p>
+      </section>
+      <section class="stay-part" id="facilities" aria-labelledby="facilities-title">
+        <h3 id="facilities-title">${copy.facilities}</h3>
+        <ul class="manual-links">
 ${manualLinks(facilities)}
-      </ul>
-    </section>
-    <section class="section" id="waste" aria-labelledby="waste-title">
-      <h2 id="waste-title">${copy.waste}</h2>
-      <ul class="manual-links">
+        </ul>
+      </section>
+      <section class="stay-part" id="waste" aria-labelledby="waste-title">
+        <h3 id="waste-title">${copy.waste}</h3>
+        <ul class="manual-links">
 ${manualLinks(wasteGuides)}
-      </ul>
+        </ul>
+      </section>
+      <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
+        <h3 id="checkout-title">${copy.checkOut}</h3>
+        <p>${copy.checkoutNote}</p>
+      </section>
+    </section>
+    <section class="section" id="help" aria-labelledby="help-title">
+      <h2 id="help-title">${copy.faq}</h2>
+      <div class="faq">
+${questions.map(([question, answer]) => `        <details class="fold"><summary>${question}</summary><p>${answer}</p></details>`).join('\n')}
+      </div>
+      <div class="contact-panel">
+        <h3>${copy.contact}</h3>
+        <p>${copy.contactNote}</p>
+      </div>
     </section>
   </main>
   <footer class="site-footer wrap">
     <span lang="en">PAUSE · INSPIRED KOREAN STAY</span>
     <a href="#top">${copy.top} <span aria-hidden="true">↑</span></a>
   </footer>
+  <nav class="bottom-nav" aria-label="${copy.navigation}">
+    <a href="#top">${copy.homeTab}</a>
+    <a href="#arrival">${copy.arrivalTab}</a>
+    <a href="#facilities">${copy.facilitiesTab}</a>
+    <a href="#help">${copy.helpTab}</a>
+  </nav>
 </body>
 </html>
 `;

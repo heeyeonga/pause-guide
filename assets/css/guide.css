@@ -126,6 +126,8 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
 
 .manual { max-width: 53rem; }
 .manual h1 { margin: .9rem 0 .25rem; }
+.manual-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.manual-navigation #back-to-guide { gap: .4rem; color: #fffdf9; background: var(--wood); }
 .language-return {
   display: inline-flex;
   min-height: 2.75rem;
@@ -174,6 +176,7 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
 
 @media (hover: hover) {
   .language-card:hover, .language-return:hover, .zoom-controls button:enabled:hover { background: var(--highlight); }
+  .manual-navigation #back-to-guide:hover { background: #58402e; }
   .sheet:hover .zoom-label { text-decoration: underline; }
 }
 
