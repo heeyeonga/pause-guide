@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
+  <link rel="stylesheet" href="assets/css/home.css?v=9afb1e314409">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -96,7 +96,7 @@
           <li data-keywords="셔틀 · 배달의민족 음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー" hidden><a href="#delivery-apps">음식 배달<span aria-hidden="true">→</span></a></li>
           <li data-keywords="오전 11시까지 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">퇴실 안내<span aria-hidden="true">→</span></a></li>
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">자주 묻는 질문<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="오후 4시부터 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">체크인<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="체크인 당일 오후 3시 · 오후 4시부터 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">체크인<span aria-hidden="true">→</span></a></li>
           <li data-keywords="주택 현관을 먼저 열고, 안쪽 PAUSE 1층 현관문으로 들어오세요. 두 도어락의 사용법은 도착 안내에 있어요. 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">도어락<span aria-hidden="true">→</span></a></li>
           <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">인천공항<span aria-hidden="true">→</span></a></li>
           <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">김포공항<span aria-hidden="true">→</span></a></li>
@@ -349,7 +349,16 @@
           <span class="arrival-topic-label"><strong>셀프 체크인</strong><span>도어락</span></span>
         </summary>
         <div class="arrival-topic-body" id="check-in">
-          <p>오후 4시부터 셀프 체크인하실 수 있어요. 아래에서 두 현관의 도어락 사용법을 확인해 주세요.</p>
+          <dl class="checkin-schedule">
+            <div>
+              <dt>도어락 비밀번호 전송</dt>
+              <dd><time datetime="15:00">체크인 당일 오후 3시</time></dd>
+            </div>
+            <div>
+              <dt>셀프 체크인 시작</dt>
+              <dd><time datetime="16:00">오후 4시부터</time></dd>
+            </div>
+          </dl>
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
               <div class="door-copy"><h4>1. 주택 현관</h4><p>커버를 위로 올리고 비밀번호를 입력한 뒤, 커버를 내려주세요.</p></div>

@@ -179,7 +179,7 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     { href: '#luggage', title: concierge.luggage, hint: concierge.luggageHint, keywords: '짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
     { href: '#airport', title: concierge.airport, hint: concierge.airportHint, keywords: '인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港' },
     ...shortcuts,
-    { href: '#check-in', title: copy.checkIn, hint: concierge.checkinHint, keywords: '입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード' },
+    { href: '#check-in', title: copy.checkIn, hint: `${concierge.codeSendTime} · ${concierge.checkinHint}`, keywords: '입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード' },
     { href: '#door-locks', title: copy.door, hint: copy.doorAnswer, keywords: '입구 자물쇠 keypad door lock 门锁 开门 ドアロック' },
     { href: '#incheon-airport', title: concierge.incheon, hint: 'ICN · AREX' },
     { href: '#gimpo-airport', title: concierge.gimpo, hint: 'GMP · AREX' },
@@ -292,7 +292,16 @@ ${renderWalkingRoute(key, escape)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('checkin', concierge.selfCheckin, copy.door, escape)}
         <div class="arrival-topic-body" id="check-in">
-          <p>${escape(concierge.checkin)}</p>
+          <dl class="checkin-schedule">
+            <div>
+              <dt>${escape(concierge.codeSendLabel)}</dt>
+              <dd><time datetime="15:00">${escape(concierge.codeSendTime)}</time></dd>
+            </div>
+            <div>
+              <dt>${escape(concierge.checkinStart)}</dt>
+              <dd><time datetime="16:00">${escape(concierge.checkinHint)}</time></dd>
+            </div>
+          </dl>
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
               <div class="door-copy"><h4>${copy.gate}</h4><p>${copy.gateSteps}</p></div>

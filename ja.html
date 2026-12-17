@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
+  <link rel="stylesheet" href="assets/css/home.css?v=9afb1e314409">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -96,7 +96,7 @@
           <li data-keywords="Shuttle · Baemin 음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー" hidden><a href="#delivery-apps">フードデリバリー<span aria-hidden="true">→</span></a></li>
           <li data-keywords="午前11時まで 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">チェックアウト案内<span aria-hidden="true">→</span></a></li>
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">よくある質問<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="午後4時から 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">チェックイン<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="チェックイン当日の午後3時 · 午後4時から 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">チェックイン<span aria-hidden="true">→</span></a></li>
           <li data-keywords="先に住宅の正門を開け、その先にある PAUSE 1階の玄関ドアからお入りください。開け方は到着時のご案内にあります。 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">ドアロック<span aria-hidden="true">→</span></a></li>
           <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川空港<span aria-hidden="true">→</span></a></li>
           <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦空港<span aria-hidden="true">→</span></a></li>
@@ -349,7 +349,16 @@
           <span class="arrival-topic-label"><strong>セルフチェックイン</strong><span>ドアロック</span></span>
         </summary>
         <div class="arrival-topic-body" id="check-in">
-          <p>午後4時からセルフチェックインが可能です。2か所の玄関の開け方は下記をご覧ください。</p>
+          <dl class="checkin-schedule">
+            <div>
+              <dt>ドアロックの暗証番号を送信</dt>
+              <dd><time datetime="15:00">チェックイン当日の午後3時</time></dd>
+            </div>
+            <div>
+              <dt>セルフチェックイン開始</dt>
+              <dd><time datetime="16:00">午後4時から</time></dd>
+            </div>
+          </dl>
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
               <div class="door-copy"><h4>1. 住宅の正門</h4><p>カバーを上にスライドして暗証番号を入力し、カバーを下に戻してください。</p></div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
+  <link rel="stylesheet" href="assets/css/home.css?v=9afb1e314409">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -96,7 +96,7 @@
           <li data-keywords="Shuttle · Baemin 음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー" hidden><a href="#delivery-apps">Food delivery<span aria-hidden="true">→</span></a></li>
           <li data-keywords="By 11:00 AM 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">Check-out guide<span aria-hidden="true">→</span></a></li>
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">Frequently asked questions<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="From 4:00 PM 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">Check-in<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="3:00 PM on check-in day · From 4:00 PM 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">Check-in<span aria-hidden="true">→</span></a></li>
           <li data-keywords="Open the main gate first, then use the PAUSE first-floor door inside. The arrival guide shows how to open both locks. 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">Door locks<span aria-hidden="true">→</span></a></li>
           <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">Incheon Airport<span aria-hidden="true">→</span></a></li>
           <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">Gimpo Airport<span aria-hidden="true">→</span></a></li>
@@ -349,7 +349,16 @@
           <span class="arrival-topic-label"><strong>Self check-in</strong><span>Door locks</span></span>
         </summary>
         <div class="arrival-topic-body" id="check-in">
-          <p>Self check-in is available from 4:00 PM. See below for instructions for both door locks.</p>
+          <dl class="checkin-schedule">
+            <div>
+              <dt>Door codes sent</dt>
+              <dd><time datetime="15:00">3:00 PM on check-in day</time></dd>
+            </div>
+            <div>
+              <dt>Self check-in opens</dt>
+              <dd><time datetime="16:00">From 4:00 PM</time></dd>
+            </div>
+          </dl>
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
               <div class="door-copy"><h4>1. Main gate</h4><p>Slide the cover up, enter your code, then slide the cover back down.</p></div>

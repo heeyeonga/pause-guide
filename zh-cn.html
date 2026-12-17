@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 住宿指南</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=a5291da89753">
+  <link rel="stylesheet" href="assets/css/home.css?v=9afb1e314409">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -96,7 +96,7 @@
           <li data-keywords="Shuttle · Baemin 음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー" hidden><a href="#delivery-apps">餐饮外卖<span aria-hidden="true">→</span></a></li>
           <li data-keywords="上午 11:00 前 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">退房指南<span aria-hidden="true">→</span></a></li>
           <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">常见问题<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="下午 4:00 起 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">入住<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="入住当天下午 3:00 · 下午 4:00 起 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">入住<span aria-hidden="true">→</span></a></li>
           <li data-keywords="先打开住宅大门，再从里面的 PAUSE 一楼入口进入。两扇门的开锁方法请查看抵达指南。 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">门锁<span aria-hidden="true">→</span></a></li>
           <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川机场<span aria-hidden="true">→</span></a></li>
           <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦机场<span aria-hidden="true">→</span></a></li>
@@ -349,7 +349,16 @@
           <span class="arrival-topic-label"><strong>自助入住</strong><span>门锁</span></span>
         </summary>
         <div class="arrival-topic-body" id="check-in">
-          <p>下午 4:00 起可自助入住。两扇门的开锁方法请参阅下方说明。</p>
+          <dl class="checkin-schedule">
+            <div>
+              <dt>发送门锁密码</dt>
+              <dd><time datetime="15:00">入住当天下午 3:00</time></dd>
+            </div>
+            <div>
+              <dt>开始自助入住</dt>
+              <dd><time datetime="16:00">下午 4:00 起</time></dd>
+            </div>
+          </dl>
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
               <div class="door-copy"><h4>1. 住宅大门</h4><p>向上滑开盖板，输入密码后，再向下关闭盖板。</p></div>
