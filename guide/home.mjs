@@ -15,6 +15,12 @@ const parkingLocations = [
   { key: 'majangMarket', address: '서울 성동구 살곶이길 18', placeId: '1700591572' },
 ];
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
+const lockerDetailsUrl = 'https://xn--hq1bk10a0wb12g.kr/locker-facility/locker-psvd6o/';
+const lockerRates = [
+  { dimensions: '50×60×30', fees: [2200, 3100, 500] },
+  { dimensions: '50×60×45', fees: [3300, 4600, 800] },
+  { dimensions: '50×60×90', fees: [4400, 6100, 1000] },
+];
 const shortcutIcons = {
   checkin: 'M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4',
   checkout: 'M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4',
@@ -52,6 +58,29 @@ function renderCheckinSchedule(concierge, escape) {
               <dd><time datetime="16:00">${escape(concierge.checkinHint)}</time></dd>
             </div>
           </dl>`;
+}
+
+function renderLockerGuide(locker, locale, escape) {
+  const currency = new Intl.NumberFormat(locale);
+  return `<div class="locker-guide">
+            <h5>${escape(locker.title)}</h5>
+            <p>${escape(locker.location)}</p>
+            <ul class="locker-hours" role="list">
+              ${locker.hours.map((hours) => `<li>${escape(hours)}</li>`).join('')}
+            </ul>
+            <table class="locker-fees">
+              <caption>${escape(locker.feeCaption)}</caption>
+              <thead><tr>${locker.feeColumns.map((column) => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead>
+              <tbody>
+${lockerRates.map(({ dimensions, fees }, index) => `                <tr>
+                  <th scope="row">${escape(locker.sizes[index])}<span>${dimensions} cm</span></th>
+                  ${fees.map((fee) => `<td>${currency.format(fee)}</td>`).join('')}
+                </tr>`).join('\n')}
+              </tbody>
+            </table>
+            <p class="locker-note">${escape(locker.feeNote)}</p>
+            <div class="map-links"><a class="map-link" href="${lockerDetailsUrl}">${escape(locker.details)}</a></div>
+          </div>`;
 }
 
 function renderStayStages(copy, concierge, escape) {
@@ -193,6 +222,7 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   const searchLinks = [
     { href: '#arrival', title: concierge.directions, hint: concierge.directionsHint, keywords: '주소 길찾기 지도 네이버맵 구글맵 오시는길 약도 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 address Naver Google map directions 住宿地址 地图 路线 龙头站 1号出口 住所 地図 龍頭駅 1番出口' },
     { href: '#luggage', title: concierge.luggage, hint: concierge.luggageHint, keywords: '짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
+    { href: '#checkout-luggage', title: concierge.luggageAfterCheckout, hint: concierge.locker.title, keywords: '체크아웃 퇴실 보관함 용두역 또타라커 luggage locker T-Locker 退房 龙头站 ロッカー' },
     { href: '#airport', title: concierge.airport, hint: concierge.airportHint, keywords: '인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港' },
     ...shortcuts,
     { href: '#check-in', title: copy.checkIn, hint: `${concierge.codeSendDay} ${concierge.codeSendTime} · ${concierge.checkinHint}`, keywords: '입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード' },
@@ -215,6 +245,7 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     { id: 'incheon-airport', title: concierge.incheon, code: 'ICN', ride: concierge.incheonRoute },
     { id: 'gimpo-airport', title: concierge.gimpo, code: 'GMP', ride: concierge.gimpoRoute },
   ];
+  const airportTransfers = [...concierge.transferSteps, [concierge.directionsHint, concierge.exitNotice]];
   const wifiFields = [
     { label: '5 GHz', value: 'SK_WiFiGIGA4D44_5G' },
     { label: '2.4 GHz', value: 'SK_WiFiGIGA4D44_2.4G' },
@@ -291,7 +322,8 @@ ${renderAppPanels(key)}
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('directions', concierge.directions, concierge.directionsHint, escape)}
         <div class="arrival-topic-body" id="arrival">
-          <p class="arrival-intro">${escape(concierge.directionsNote)}</p>
+          <p class="arrival-exit-notice">${escape(concierge.exitNotice)}</p>
+          <p class="arrival-intro">${escape(concierge.standardWalk)} ${escape(concierge.taxiAddressNote)}</p>
           <div class="address-panel" id="stay-address">
             <div class="arrival-address">
               <h4>${copy.address}</h4>
@@ -334,7 +366,8 @@ ${renderWalkingRoute(key, escape)}
             <section class="travel-panel" id="travel" aria-labelledby="travel-tab">
               <section class="travel-card" aria-labelledby="station-title">
                 <h3 id="station-title">${escape(concierge.directionsHint)}</h3>
-                <p>${escape(concierge.walkTime)}</p>
+                <p class="arrival-exit-notice">${escape(concierge.exitNotice)}</p>
+                <p>${escape(concierge.standardWalk)}</p>
                 <div class="map-links">
                   <a class="map-link" href="#walking-steps">${escape(concierge.walkLink)}</a>
                   <a class="map-link" href="#stay-address">${escape(concierge.addressMapLink)}</a>
@@ -346,7 +379,7 @@ ${renderWalkingRoute(key, escape)}
 ${airportRoutes.map(({ id, title, code, ride }) => `                  <article id="${id}">
                     <h4>${escape(title)} <span>${code}</span></h4>
                     <ol class="airport-transfer">
-${[[concierge.airportRail, ride], ...concierge.transferSteps].map(([station, instruction]) => `                      <li><strong>${escape(station)}</strong><p>${escape(instruction)}</p></li>`).join('\n')}
+${[[concierge.airportRail, ride], ...airportTransfers].map(([station, instruction]) => `                      <li><strong>${escape(station)}</strong><p>${escape(instruction)}</p></li>`).join('\n')}
                     </ol>
                   </article>`).join('\n')}
                 </div>
@@ -383,7 +416,8 @@ ${parkingLocations.map(({ key, address, placeId }) => {
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('luggage', concierge.luggage, concierge.luggageHint, escape)}
         <div class="arrival-topic-body" id="luggage">
-          <p>${escape(concierge.luggageNote)}</p>
+          <p>${escape(concierge.luggageLocation)}</p>
+          <img class="luggage-photo" src="assets/home/luggage-under-stairs.jpg" width="1024" height="768" alt="${escape(concierge.luggagePhotoAlt)}" loading="lazy" decoding="async">
         </div>
       </details>
     </section>
@@ -415,10 +449,11 @@ ${manualLinks(wasteGuides)}
       <section class="stay-part checkout-panel" id="checkout" aria-labelledby="checkout-title">
         <h3 id="checkout-title">${copy.checkOut}</h3>
         <p>${copy.checkoutNote}</p>
-        <details class="fold checkout-luggage">
-          <summary>${escape(concierge.luggageAfterCheckout)}</summary>
-          <p>${escape(concierge.luggageNote)}</p>
-        </details>
+        <section class="checkout-luggage" id="checkout-luggage" aria-labelledby="checkout-luggage-title">
+          <h4 id="checkout-luggage-title">${escape(concierge.luggageAfterCheckout)}</h4>
+          <p>${escape(concierge.checkoutLuggageNote)}</p>
+          ${renderLockerGuide(concierge.locker, language.tag, escape)}
+        </section>
       </section>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">

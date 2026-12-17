@@ -589,6 +589,20 @@ html:has(.guest-page) {
 }
 .arrival-topic-body > p, .transport-panel p, .travel-card p { color: var(--muted); }
 .arrival-guide:lang(ko) p { word-break: keep-all; }
+.arrival-guide .arrival-exit-notice {
+  margin-block: .45rem .65rem;
+  padding: .55rem .72rem;
+  border-radius: var(--control-radius);
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 630;
+}
+.luggage-photo {
+  width: min(100%, 30rem);
+  height: auto;
+  margin-top: .8rem;
+  border-radius: var(--control-radius);
+}
 .arrival-topic .address-panel { border-radius: var(--control-radius); }
 .transport-tabs {
   display: grid;
@@ -737,7 +751,33 @@ html:has(.guest-page) {
   background: var(--surface);
 }
 .wifi-panel, .checkout-panel { padding: .9rem 1rem; }
-.checkout-luggage { margin-top: .75rem; }
+.checkout-luggage {
+  margin-top: 1rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.15rem;
+}
+.checkout-luggage h4, .locker-guide h5 { margin: 0 0 .3rem; font-size: 1rem; line-height: 1.45; }
+.locker-guide {
+  margin-top: .8rem;
+  padding: clamp(.85rem, 3vw, 1rem);
+  border-radius: var(--control-radius);
+  background: var(--paper);
+}
+.locker-hours { margin: .55rem 0 0; padding: 0; list-style: none; font-size: .88rem; }
+.locker-fees {
+  width: 100%;
+  margin-top: .65rem;
+  border-collapse: collapse;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+}
+.locker-fees caption { padding-bottom: .3rem; color: var(--wood); font-weight: 650; text-align: start; }
+.locker-fees :is(th, td) { padding: .38rem .2rem; border-top: 1px solid var(--line); text-align: end; }
+.locker-fees :is(th, td):first-child { text-align: start; padding-inline-start: 0; }
+.locker-fees th span { display: block; color: var(--muted); font-size: .72rem; font-weight: 400; white-space: nowrap; }
+.locker-fees td { white-space: nowrap; }
+.locker-note { margin-top: .6rem; font-size: .84rem; }
 .wifi-panel .copy-value { color: var(--ink); }
 .wifi-qr { margin-top: .55rem; }
 .wifi-qr img { width: min(100%, 29rem); height: auto; margin-bottom: .65rem; }
