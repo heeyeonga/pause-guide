@@ -682,6 +682,7 @@ html:has(.guest-page) {
   border-radius: var(--card-radius);
   -webkit-tap-highlight-color: transparent;
 }
+.fold.walking-route:not([open]) > summary { background: transparent; }
 .fold.walking-route[open] > summary {
   border-bottom: 1px solid var(--line);
   border-radius: var(--card-radius) var(--card-radius) 0 0;
