@@ -576,16 +576,6 @@ html:has(.guest-page) {
 }
 .arrival-overview .checkin-schedule > div { padding: 0; background: none; }
 .arrival-overview time { font-size: clamp(1.1rem, 4.6vw, 1.55rem); line-height: 1.3; }
-.arrival-overview-address {
-  margin-top: .85rem;
-  padding-top: .7rem;
-  border-top: 1px solid var(--line);
-}
-.arrival-overview-address > p:first-child {
-  color: var(--wood);
-  font-size: .81rem;
-}
-.arrival-overview-address > p + p { margin-top: .12rem; font-weight: 600; }
 .arrival-topic {
   margin-bottom: .65rem;
   border: 1px solid var(--line);

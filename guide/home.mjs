@@ -2,7 +2,7 @@ import { homeCopy } from './home-content.mjs';
 import { renderLanguageMenu } from './language-menu.mjs';
 import { nearbyCopy, places } from './nearby-content.mjs';
 import { winterCopy, winterPlaces } from './winter-content.mjs';
-import { renderAppPanels, renderCopyAddresses, renderCopyFields, shortEnglishAddress, street } from './guest-apps.mjs';
+import { renderAppPanels, renderCopyAddresses, renderCopyFields, street } from './guest-apps.mjs';
 import { conciergeCopy } from './concierge-content.mjs';
 import { renderWalkingRoute, walkingRoute } from './walking-route.mjs';
 
@@ -238,7 +238,6 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   const key = language.key;
   const copy = homeCopy[key];
   const concierge = conciergeCopy[key];
-  const summaryAddress = key === 'ko' ? `${street.replace('서울특별시', '서울')}, 1층` : shortEnglishAddress;
   const winter = winterCopy[key];
   const manualLinks = (items) => items.map(({ route, titles, shortTitles }) => `          <li><a href="${route}/${key}/">${escape(shortTitles?.[key] ?? titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const guestManuals = appliances.filter(({ floor }) => floor === undefined || floor === 1);
@@ -344,10 +343,6 @@ ${renderAppPanels(key)}
       <h1 id="before-stay-title">${escape(concierge.before)}</h1>
       <div class="arrival-overview">
         ${renderCheckinSchedule(concierge, escape)}
-        <div class="arrival-overview-address">
-          <p>${copy.address}</p>
-          <p lang="${key === 'ko' ? 'ko' : 'en'}">${escape(summaryAddress)}</p>
-        </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
         ${arrivalSummary('directions', concierge.directions, `${concierge.naverMap} · ${concierge.googleMaps}`, escape)}
