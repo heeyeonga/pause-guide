@@ -350,7 +350,7 @@ html:has(.guest-page) {
 .stay-stage-copy strong { font-size: 1.04rem; font-weight: 660; }
 .stay-stage-copy span { font-size: .81rem; }
 .stay-stage-arrow { flex: none; }
-.service-links {
+.guide-shortcuts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .55rem;
@@ -358,7 +358,7 @@ html:has(.guest-page) {
   padding: 0;
   list-style: none;
 }
-.service-links a {
+.guide-shortcuts a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -376,8 +376,8 @@ html:has(.guest-page) {
   line-height: 1.35;
   text-wrap: balance;
 }
-.service-links a:hover { border-color: #b49c86; background: var(--paper); }
-.service-links svg { flex: none; width: 1.15rem; height: 1.15rem; }
+.guide-shortcuts a:hover { border-color: #b49c86; background: var(--paper); }
+.guide-shortcuts svg { flex: none; width: 1.15rem; height: 1.15rem; }
 
 .map-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
 .map-link {

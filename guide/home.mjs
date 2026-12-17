@@ -15,8 +15,11 @@ const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
 const shortcutIcons = {
   checkin: 'M13 4h6v16h-6 M3 12h12m-4-4 4 4-4 4',
   checkout: 'M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4',
+  wifi: 'M3 8.5a14 14 0 0 1 18 0 M6 12a9.5 9.5 0 0 1 12 0 M9 15.5a4.8 4.8 0 0 1 6 0 M12 19h.01',
+  transport: 'M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1',
   taxi: 'M5 17v2m14-2v2M4 11l2-5h12l2 5M4 11h16v6H4zM7 14h1m8 0h1M10 6V4h4v2',
   delivery: 'M5 8h14l1 12H4L5 8ZM9 10V6a3 3 0 0 1 6 0v4',
+  faq: 'M20 11.5a8 8 0 0 1-8 8c-1.1 0-2.1-.2-3-.6L4 21l1.4-5A8 8 0 1 1 20 11.5Z M9.6 9a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.9M12 16h.01',
 };
 
 function shortcutIcon(icon) {
@@ -39,8 +42,8 @@ ${stages.map(([id, icon, title, hint]) => `        <li>
       </ul>`;
 }
 
-function renderServiceLinks(links, escape) {
-  return `      <ul class="service-links" role="list">
+function renderGuideShortcuts(links, escape) {
+  return `      <ul class="guide-shortcuts" role="list">
 ${links.map(({ icon, href, title }) => `        <li><a href="${href}">${shortcutIcon(icon)}<span>${escape(title)}</span></a></li>`).join('\n')}
       </ul>`;
 }
@@ -53,7 +56,7 @@ function renderGuideSearch(copy, links, escape) {
       <div class="guide-search-results" id="guide-search-results" data-count="${escape(copy.results)}" data-empty="${escape(copy.empty)}" hidden>
         <p role="status"></p>
         <ul>
-${links.map(({ href, title, hint, keywords }) => `          <li data-keywords="${escape(keywords ? `${hint} ${keywords}` : hint)}" hidden><a href="${escape(href)}">${escape(title)}<span aria-hidden="true">→</span></a></li>`).join('\n')}
+${links.map(({ href, title, hint = '', keywords = '' }) => `          <li data-keywords="${escape(`${hint} ${keywords}`.trim())}" hidden><a href="${escape(href)}">${escape(title)}<span aria-hidden="true">→</span></a></li>`).join('\n')}
         </ul>
       </div>`;
 }
@@ -151,18 +154,20 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
   const wasteGuides = appliances.filter(({ type }) => type === 'waste');
-  const services = [
+  const shortcuts = [
+    { icon: 'wifi', href: '#wifi', title: concierge.wifi, hint: concierge.wifiHint, keywords: '와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード' },
+    { icon: 'transport', href: '#transport', title: concierge.transport, keywords: '교통편 주차장 자동차 대중교통 parking transit car 停车 交通 駐車場' },
     { icon: 'taxi', href: '#taxi-apps', title: copy.taxi, hint: copy.taxiService, keywords: '택시 우버 카카오 택시호출 taxi cab 打车 出租车 タクシー 配車' },
     { icon: 'delivery', href: '#delivery-apps', title: copy.delivery, hint: copy.deliveryService, keywords: '음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー' },
+    { icon: 'checkout', href: '#checkout', title: concierge.checkoutGuide, hint: concierge.checkoutHint, keywords: '퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室' },
+    { icon: 'faq', href: '#help', title: copy.faq, keywords: 'FAQ 질문 답변 questions answers 问答 よくある質問' },
   ];
   const searchLinks = [
     { href: '#arrival', title: concierge.directions, hint: concierge.directionsHint, keywords: '주소 길찾기 지도 네이버맵 구글맵 오시는길 약도 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 address Naver Google map directions 住宿地址 地图 路线 龙头站 1号出口 住所 地図 龍頭駅 1番出口' },
     { href: '#luggage', title: concierge.luggage, hint: concierge.luggageHint, keywords: '짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり' },
-    { href: '#wifi', title: concierge.wifi, hint: concierge.wifiHint, keywords: '와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード' },
     { href: '#airport', title: concierge.airport, hint: concierge.airportHint, keywords: '인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港' },
-    ...services,
+    ...shortcuts,
     { href: '#check-in', title: copy.checkIn, hint: concierge.checkinHint, keywords: '입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード' },
-    { href: '#checkout', title: copy.checkOut, hint: concierge.checkoutHint, keywords: '퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室' },
     { href: '#door-locks', title: copy.door, hint: copy.doorAnswer, keywords: '입구 자물쇠 keypad door lock 门锁 开门 ドアロック' },
     { href: '#incheon-airport', title: concierge.incheon, hint: 'ICN · AREX' },
     { href: '#gimpo-airport', title: concierge.gimpo, hint: 'GMP · AREX' },
@@ -222,7 +227,7 @@ ${siteHeader(language, { languages, logo })}
       <p class="quick-links-intro">${escape(concierge.intro)}</p>
 ${renderGuideSearch(concierge, searchLinks, escape)}
 ${renderStayStages(copy, concierge, escape)}
-${renderServiceLinks(services, escape)}
+${renderGuideShortcuts(shortcuts, escape)}
     </nav>
 ${renderAppPanels(key)}
     <section class="section room-tour" id="tour" aria-labelledby="tour-title">
@@ -271,6 +276,14 @@ ${renderWalkingRoute(key, escape)}
       <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
         <h3 id="luggage-title">${escape(concierge.luggage)}</h3>
         <p>${escape(concierge.luggageNote)}</p>
+      </section>
+      <section class="stay-part arrival-part" id="transport" aria-labelledby="transport-title">
+        <h3 id="transport-title">${escape(concierge.transport)}</h3>
+        <p>${escape(concierge.parkingNote)}</p>
+        <div class="place-links">
+          <a class="place-link" href="#arrival">${escape(concierge.directions)} <span aria-hidden="true">↑</span></a>
+          <a class="place-link" href="#airport">${escape(concierge.airport)} <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
       <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
         <h3 id="airport-title">${escape(concierge.airport)}</h3>

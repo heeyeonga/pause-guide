@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=17c897679131">
+  <link rel="stylesheet" href="assets/css/home.css?v=d56b162bd069">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=94ed2180bfb5"></script>
@@ -89,12 +89,14 @@
         <ul>
           <li data-keywords="龍頭駅1番出口 주소 길찾기 지도 네이버맵 구글맵 오시는길 약도 용두역 용두역1번출구 1번 출구 도보 Yongdu Exit 1 address Naver Google map directions 住宿地址 地图 路线 龙头站 1号出口 住所 地図 龍頭駅 1番出口" hidden><a href="#arrival">アクセス<span aria-hidden="true">→</span></a></li>
           <li data-keywords="ホストへ確認 짐맡기기 수하물 캐리어 여행가방 luggage storage baggage 行李寄存 行李箱 荷物 預かり" hidden><a href="#luggage">荷物預かり<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="接続方法 와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード" hidden><a href="#wifi">Wi-Fi<span aria-hidden="true">→</span></a></li>
           <li data-keywords="仁川・金浦 인천공항 김포공항 공항철도 AREX airport transport ICN GMP 仁川国际机场 金浦机场 仁川空港 金浦空港" hidden><a href="#airport">空港からの交通<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="接続方法 와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード" hidden><a href="#wifi">Wi-Fi<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="교통편 주차장 자동차 대중교통 parking transit car 停车 交通 駐車場" hidden><a href="#transport">交通・駐車場<span aria-hidden="true">→</span></a></li>
           <li data-keywords="Uber · k.ride 택시 우버 카카오 택시호출 taxi cab 打车 出租车 タクシー 配車" hidden><a href="#taxi-apps">タクシー・移動<span aria-hidden="true">→</span></a></li>
           <li data-keywords="Shuttle · Baemin 음식배달 배민 셔틀 takeout delivery 外卖 送餐 出前 デリバリー" hidden><a href="#delivery-apps">フードデリバリー<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="午前11時まで 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">チェックアウト案内<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="FAQ 질문 답변 questions answers 问答 よくある質問" hidden><a href="#help">よくある質問<span aria-hidden="true">→</span></a></li>
           <li data-keywords="午後4時から 입실 시간 체크인 몇 시 도어락 비밀번호 check-in arrival code 入住 入室 时间 パスコード" hidden><a href="#check-in">チェックイン<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="午前11時まで 퇴실 시간 체크아웃 몇 시 check-out departure 退房 退室" hidden><a href="#checkout">チェックアウト<span aria-hidden="true">→</span></a></li>
           <li data-keywords="先に住宅の正門を開け、その先にある PAUSE 1階の玄関ドアからお入りください。開け方は到着時のご案内にあります。 입구 자물쇠 keypad door lock 门锁 开门 ドアロック" hidden><a href="#door-locks">ドアロック<span aria-hidden="true">→</span></a></li>
           <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川空港<span aria-hidden="true">→</span></a></li>
           <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦空港<span aria-hidden="true">→</span></a></li>
@@ -126,9 +128,13 @@
           </a>
         </li>
       </ul>
-      <ul class="service-links" role="list">
+      <ul class="guide-shortcuts" role="list">
+        <li><a href="#wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 8.5a14 14 0 0 1 18 0 M6 12a9.5 9.5 0 0 1 12 0 M9 15.5a4.8 4.8 0 0 1 6 0 M12 19h.01"/></svg><span>Wi-Fi</span></a></li>
+        <li><a href="#transport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 11l2-5h12l2 5M4 11h16v6H4zM5 17v2m14-2v2M7 14h1m8 0h1"/></svg><span>交通・駐車場</span></a></li>
         <li><a href="#taxi-apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 17v2m14-2v2M4 11l2-5h12l2 5M4 11h16v6H4zM7 14h1m8 0h1M10 6V4h4v2"/></svg><span>タクシー・移動</span></a></li>
         <li><a href="#delivery-apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8ZM9 10V6a3 3 0 0 1 6 0v4"/></svg><span>フードデリバリー</span></a></li>
+        <li><a href="#checkout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4"/></svg><span>チェックアウト案内</span></a></li>
+        <li><a href="#help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8c-1.1 0-2.1-.2-3-.6L4 21l1.4-5A8 8 0 1 1 20 11.5Z M9.6 9a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.9M12 16h.01"/></svg><span>よくある質問</span></a></li>
       </ul>
     </nav>
     <section class="app-panel" id="taxi-apps" aria-labelledby="taxi-apps-title">
@@ -338,6 +344,14 @@
       <section class="stay-part arrival-part" id="luggage" aria-labelledby="luggage-title">
         <h3 id="luggage-title">荷物預かり</h3>
         <p>チェックイン前やチェックアウト後に荷物を預けたい場合は、予約サイトのメッセージ機能から事前にホストへご確認ください。</p>
+      </section>
+      <section class="stay-part arrival-part" id="transport" aria-labelledby="transport-title">
+        <h3 id="transport-title">交通・駐車場</h3>
+        <p>お車でお越しの場合は、予約サイトのメッセージ機能から、駐車できるか事前にホストへご確認ください。</p>
+        <div class="place-links">
+          <a class="place-link" href="#arrival">アクセス <span aria-hidden="true">↑</span></a>
+          <a class="place-link" href="#airport">空港からの交通 <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
       <section class="stay-part arrival-part" id="airport" aria-labelledby="airport-title">
         <h3 id="airport-title">空港からの交通</h3>
