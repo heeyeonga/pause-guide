@@ -567,6 +567,7 @@ html:has(.guest-page) {
 .arrival-facts dd { margin-top: .18rem; font-weight: 630; }
 .arrival-facts time { font-size: clamp(1.24rem, 5vw, 1.75rem); line-height: 1.25; }
 .arrival-facts a, .arrival-entrance a { text-underline-offset: .22em; text-decoration-color: #ad9181; }
+.arrival-facts a { word-break: keep-all; }
 .arrival-facts a:hover, .arrival-entrance a:hover { color: var(--wood); }
 .arrival-entrance {
   margin-top: .85rem;
@@ -639,7 +640,6 @@ html:has(.guest-page) {
 .door-figure { width: min(100% - 1.5rem, 25rem); aspect-ratio: 2 / 1; margin: 0 auto .75rem; overflow: hidden; }
 .door-figure img { width: 100%; height: auto; }
 .door-copy { padding: .8rem .85rem; }
-.door-copy h4 span { color: var(--wood); margin-inline-end: .2rem; }
 .door-copy p, .wifi-panel p, .checkout-panel p, .faq p, .contact-panel p { color: var(--muted); }
 .stay-part + .stay-part { margin-top: 1.55rem; }
 .stay-part h3, .contact-panel h3 { margin-bottom: .55rem; }

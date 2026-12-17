@@ -159,7 +159,7 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   const key = language.key;
   const copy = homeCopy[key];
   const concierge = conciergeCopy[key];
-  const summaryAddress = key === 'ko' ? `${street}, 1층` : shortEnglishAddress;
+  const summaryAddress = key === 'ko' ? `${street.replace('서울특별시', '서울')}, 1층` : shortEnglishAddress;
   const winter = winterCopy[key];
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
@@ -293,11 +293,11 @@ ${renderWalkingRoute(key, escape)}
           <p>${escape(concierge.checkin)}</p>
           <ol class="door-grid" id="door-locks" role="list">
             <li class="door-card">
-              <div class="door-copy"><h4><span aria-hidden="true">1.</span> ${copy.gate}</h4><p>${copy.gateSteps}</p></div>
+              <div class="door-copy"><h4>${copy.gate}</h4><p>${copy.gateSteps}</p></div>
               <div class="door-figure"><img src="assets/home/main-gate.webp" width="680" height="682" alt="" loading="lazy"></div>
             </li>
             <li class="door-card">
-              <div class="door-copy"><h4><span aria-hidden="true">2.</span> ${copy.room}</h4><p>${copy.roomSteps}</p></div>
+              <div class="door-copy"><h4>${copy.room}</h4><p>${copy.roomSteps}</p></div>
               <div class="door-figure"><img src="assets/home/first-floor-door.webp" width="568" height="568" alt="" loading="lazy"></div>
             </li>
           </ol>
