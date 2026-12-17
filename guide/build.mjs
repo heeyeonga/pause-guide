@@ -3,7 +3,9 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appliances, languages } from './catalog.mjs';
-import { homePath, renderHome, renderLanguagePicker } from './home.mjs';
+import { homePath, nearbyPath, renderHome, renderLanguagePicker, renderNearby } from './home.mjs';
+import { renderLanguageMenu } from './language-menu.mjs';
+import { airConditioner } from './air-conditioner.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
@@ -17,8 +19,8 @@ const escape = (value) => value.replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
 const assetVersion = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12);
-const [homeStyle, guideStyle, viewerScript] = await Promise.all(
-  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js'].map(
+const [homeStyle, guideStyle, viewerScript, languageStyle] = await Promise.all(
+  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js', 'assets/css/language-menu.css'].map(
     async (path) => assetVersion(await readFile(join(root, path))),
   ),
 );
@@ -46,7 +48,7 @@ async function imageAsset(directory, stem) {
   };
 }
 
-function shell({ lang, base, title, body, logo, viewer = false, manual = false }) {
+function shell({ lang, base, title, body, logo, viewer = false, languageMenu = '' }) {
   const wordmark = logo
     ? `<div class="brand-logo-frame"><img class="brand-logo" src="${base}assets/brand/${logo.url}" alt="PAUSE — INSPIRED KOREAN STAY"></div>`
     : '<span class="wordmark">PAUSE</span><p lang="en" class="brand-line">INSPIRED KOREAN STAY</p>';
@@ -57,12 +59,12 @@ function shell({ lang, base, title, body, logo, viewer = false, manual = false }
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FBF7F4">
   <title>${escape(title)} | PAUSE</title>
-  <link rel="stylesheet" href="${base}assets/css/guide.css${manual ? `?v=${guideStyle}` : ''}">
+  <link rel="stylesheet" href="${base}assets/css/guide.css${languageMenu ? `?v=${guideStyle}` : ''}">${languageMenu ? `\n  <link rel="stylesheet" href="${base}assets/css/language-menu.css?v=${languageStyle}">` : ''}
   ${viewer ? `<script src="${base}assets/js/viewer.js?v=${viewerScript}" defer></script>` : ''}
 </head>
 <body>
-  <header class="brand${viewer ? ' brand--manual' : ''}">
-    ${wordmark}
+  <header class="brand${languageMenu ? ' brand--manual' : ''}">
+    ${wordmark}${languageMenu ? `\n    ${languageMenu}` : ''}
   </header>
 ${body}
 </body>
@@ -115,6 +117,20 @@ function imageViewer(title, language, image) {
     </dialog>`;
 }
 
+function airConditionerInstructions(copy) {
+  if (!copy) return '';
+  const items = copy.steps.map((step) => `        <li>${escape(step)}</li>`).join('\n');
+  return `    <section class="manual-instructions" aria-labelledby="instructions-title">
+      <h2 id="instructions-title">${copy.stepsTitle}</h2>
+      <ol>
+${items}
+      </ol>
+      <p class="recommended-temperature">${copy.temperature}</p>
+    </section>
+    <h2 class="diagram-title">${copy.imageTitle}</h2>
+`;
+}
+
 async function output(path, html) {
   const destination = resolve(root, path);
   if (check) {
@@ -157,25 +173,28 @@ for (const appliance of appliances) {
   }));
   for (const { language, image } of guides.filter((guide) => guide.appliance === appliance)) {
     const title = appliance.titles[language.key];
+    const instructions = appliance.type === 'ac' ? airConditioner[language.key] : null;
     const nextLink = nextGuide
       ? `\n    <a class="language-return next-guide" href="${manualBase}${nextGuide.route}/${language.key}/">${escape(nextGuide.titles[language.key])}</a>`
       : '';
-    const body = `  <main class="manual">
+    const body = `  <main class="manual${instructions ? ' manual--ac' : ''}">
     <div class="manual-navigation">
       <a class="language-return" id="back-to-guide" href="${manualBase}${homePath(language.key)}#${homeSection}"><span aria-hidden="true">←</span> ${language.guideBack}</a>
       <a class="language-return" href="../">${language.back}</a>
     </div>
     <h1>${escape(title)}</h1>
-${imageViewer(title, language, image)}${nextLink}
+${airConditionerInstructions(instructions)}${imageViewer(title, language, image)}${nextLink}
   </main>`;
     await output(`${appliance.route}/${language.key}/index.html`, shell({
-      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image), manual: true,
+      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image),
+      languageMenu: renderLanguageMenu(languages, language, (key) => `../${key}/`),
     }));
   }
 }
-await output('index.html', renderLanguagePicker({ languages, logo, homeStyle }));
+await output('index.html', renderLanguagePicker({ languages, logo, homeStyle, languageStyle }));
 for (const language of languages) {
-  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape, homeStyle }));
+  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle }));
+  await output(nearbyPath(language.key), renderNearby(language, { languages, logo, escape, homeStyle, languageStyle }));
 }
 
-console.log(`${check ? 'Checked' : 'Generated'} ${appliances.length + guides.length + languages.length + 1} pages${preview ? ' (preview)' : ''}.`);
+console.log(`${check ? 'Checked' : 'Generated'} ${appliances.length + guides.length + 2 * languages.length + 1} pages${preview ? ' (preview)' : ''}.`);

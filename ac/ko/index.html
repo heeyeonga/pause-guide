@@ -5,19 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FBF7F4">
   <title>에어컨 사용 안내 | PAUSE</title>
-  <link rel="stylesheet" href="../../assets/css/guide.css?v=8903e7abfa6a">
+  <link rel="stylesheet" href="../../assets/css/guide.css?v=05fec6aa280a">
+  <link rel="stylesheet" href="../../assets/css/language-menu.css?v=91620379d604">
   <script src="../../assets/js/viewer.js?v=819ca3a77dbb" defer></script>
 </head>
 <body>
   <header class="brand brand--manual">
     <div class="brand-logo-frame"><img class="brand-logo" src="../../assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE — INSPIRED KOREAN STAY"></div>
+    <details class="language-menu">
+        <summary aria-label="언어 선택 · 한국어">
+          <span class="language-flag" aria-hidden="true">🇰🇷</span>
+          <span>한국어</span>
+        </summary>
+        <nav class="language-options" aria-label="언어 선택">
+          <a href="../ko/" lang="ko" hreflang="ko" aria-current="page">
+            <span class="language-flag" aria-hidden="true">🇰🇷</span>
+            <span>한국어</span>
+          </a>
+          <a href="../zh-cn/" lang="zh-Hans" hreflang="zh-Hans">
+            <span class="language-flag" aria-hidden="true">🇨🇳</span>
+            <span>简体中文</span>
+          </a>
+          <a href="../ja/" lang="ja" hreflang="ja">
+            <span class="language-flag" aria-hidden="true">🇯🇵</span>
+            <span>日本語</span>
+          </a>
+          <a href="../en/" lang="en" hreflang="en">
+            <span class="language-flag" aria-hidden="true">🇺🇸</span>
+            <span>English</span>
+          </a>
+        </nav>
+      </details>
   </header>
-  <main class="manual">
+  <main class="manual manual--ac">
     <div class="manual-navigation">
       <a class="language-return" id="back-to-guide" href="../../ko.html#facilities"><span aria-hidden="true">←</span> 숙소 가이드로 돌아가기</a>
       <a class="language-return" href="../">언어 다시 선택하기</a>
     </div>
     <h1>에어컨 사용 안내</h1>
+    <section class="manual-instructions" aria-labelledby="instructions-title">
+      <h2 id="instructions-title">리모컨으로 냉방 켜기</h2>
+      <ol>
+        <li>주황색 전원 버튼을 눌러 에어컨을 켜세요.</li>
+        <li>운전 모드에서 냉방(❄)을 선택하세요.</li>
+        <li>▲ / ▼로 온도를 맞추고, ‘바람 세기’ 버튼으로 풍량을 조절하세요.</li>
+      </ol>
+      <p class="recommended-temperature">권장 실내 온도는 24–26°C예요.</p>
+    </section>
+    <h2 class="diagram-title">리모컨 그림 안내</h2>
     <a class="sheet" href="../images/ko.png?v=2448b2bb888f" id="open-zoom">
       <span class="zoom-label"><span aria-hidden="true" class="zoom-icon"></span>이미지 확대</span>
       <img id="guide-image" src="../images/ko.png?v=2448b2bb888f" width="1080" height="1560" alt="에어컨 사용 안내" decoding="async" fetchpriority="high">

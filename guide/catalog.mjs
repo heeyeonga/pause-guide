@@ -1,6 +1,7 @@
 export const languages = [
   {
     key: 'ko', tag: 'ko', name: '한국어', back: '언어 다시 선택하기',
+    flag: '🇰🇷', selectLanguage: '언어 선택',
     guideBack: '숙소 가이드로 돌아가기',
     zoom: '이미지 확대', decrease: '축소', increase: '확대', close: '닫기',
     pending: '안내서 이미지가 아직 등록되지 않았습니다.',
@@ -8,12 +9,14 @@ export const languages = [
   },
   {
     key: 'zh-cn', tag: 'zh-Hans', name: '简体中文', back: '重新选择语言',
+    flag: '🇨🇳', selectLanguage: '选择语言',
     guideBack: '返回住宿指南',
     zoom: '放大图片', decrease: '缩小', increase: '放大', close: '关闭',
     pending: '使用指南图片尚未上传。', failed: '无法加载使用指南图片，请重新打开。',
   },
   {
     key: 'ja', tag: 'ja', name: '日本語', back: '言語を選び直す',
+    flag: '🇯🇵', selectLanguage: '言語を選ぶ',
     guideBack: '宿泊ガイドに戻る',
     zoom: '画像を拡大', decrease: '縮小', increase: '拡大', close: '閉じる',
     pending: '案内画像はまだ登録されていません。',
@@ -21,6 +24,7 @@ export const languages = [
   },
   {
     key: 'en', tag: 'en', name: 'English', back: 'Choose another language',
+    flag: '🇺🇸', selectLanguage: 'Choose a language',
     guideBack: 'Back to the guest guide',
     zoom: 'Enlarge image', decrease: 'Zoom out', increase: 'Zoom in', close: 'Close',
     pending: 'The guide image has not been added yet.',

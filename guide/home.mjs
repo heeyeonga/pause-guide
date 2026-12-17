@@ -1,4 +1,6 @@
 import { homeCopy } from './home-content.mjs';
+import { renderLanguageMenu } from './language-menu.mjs';
+import { nearbyCopy, places } from './nearby-content.mjs';
 
 const street = '서울시 동대문구 천호대로29가길 38-2';
 const lot = '서울시 동대문구 용두동 39-515';
@@ -7,6 +9,10 @@ const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/di
 
 export function homePath(key) {
   return `${key}.html`;
+}
+
+export function nearbyPath(key) {
+  return `nearby-${key}.html`;
 }
 
 function homeBrand(logo) {
@@ -22,7 +28,7 @@ function roomPhoto(photoAlt, sizes) {
         sizes="${sizes}" width="1600" height="1200" alt="${photoAlt}" fetchpriority="high">`;
 }
 
-function pageHeader(title, lang, homeStyle) {
+function pageHeader(title, lang, homeStyle, languageStyle) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -32,12 +38,36 @@ function pageHeader(title, lang, homeStyle) {
   <title>${title}</title>
   <link rel="stylesheet" href="${pretendard}" crossorigin>
   <link rel="stylesheet" href="assets/css/home.css?v=${homeStyle}">
+  <link rel="stylesheet" href="assets/css/language-menu.css?v=${languageStyle}">
 </head>`;
 }
 
-export function renderLanguagePicker({ languages, logo, homeStyle }) {
-  const links = languages.map(({ key, tag, name }) => `        <li><a href="${homePath(key)}" lang="${tag}" hreflang="${tag}">${name}<span aria-hidden="true">›</span></a></li>`).join('\n');
-  return `${pageHeader('PAUSE · 숙소 가이드 / Guest guide', 'ko', homeStyle)}
+function siteHeader(language, { languages, logo }, nearby = false) {
+  const copy = homeCopy[language.key];
+  const prefix = nearby ? homePath(language.key) : '';
+  const currentPage = nearby ? ' aria-current="page"' : '';
+  return `  <header class="site-header wrap">
+    ${homeBrand(logo)}
+    <nav class="site-tabs" aria-label="PAUSE">
+      <a class="stay-tab" href="${prefix || '#top'}">${copy.homeTab}</a>
+      <a href="${nearbyPath(language.key)}"${currentPage}>${copy.nearbyTab}</a>
+      <a class="guide-tab" href="${prefix}#stay">${copy.facilitiesTab}</a>
+      <a class="faq-tab" href="${prefix}#help">${copy.helpTab}</a>
+    </nav>
+    ${renderLanguageMenu(languages, language, nearby ? nearbyPath : homePath)}
+  </header>`;
+}
+
+function siteFooter(copy) {
+  return `  <footer class="site-footer wrap">
+    <span lang="en">PAUSE · INSPIRED KOREAN STAY</span>
+    <a href="#top">${copy.top} <span aria-hidden="true">↑</span></a>
+  </footer>`;
+}
+
+export function renderLanguagePicker({ languages, logo, homeStyle, languageStyle }) {
+  const links = languages.map(({ key, tag, name, flag }) => `        <li><a href="${homePath(key)}" lang="${tag}" hreflang="${tag}"><span class="language-flag" aria-hidden="true">${flag}</span> <span>${name}</span><span aria-hidden="true">›</span></a></li>`).join('\n');
+  return `${pageHeader('PAUSE · 숙소 가이드 / Guest guide', 'ko', homeStyle, languageStyle)}
 <body class="start">
   <header class="site-header wrap">${homeBrand(logo)}</header>
   <main class="wrap">
@@ -57,13 +87,9 @@ ${links}
 `;
 }
 
-export function renderHome(language, { languages, appliances, logo, escape, homeStyle }) {
+export function renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle }) {
   const key = language.key;
   const copy = homeCopy[key];
-  const languageLinks = languages.map((item) => {
-    const current = item.key === key ? ' aria-current="page"' : '';
-    return `<a href="${homePath(item.key)}" lang="${item.tag}" hreflang="${item.tag}"${current}>${item.name}</a>`;
-  }).join('\n        ');
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
   const wasteGuides = appliances.filter(({ type }) => type === 'waste');
@@ -73,14 +99,9 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     [copy.heatingQuestion, copy.heatingAnswer],
   ];
 
-  return `${pageHeader(copy.title, language.tag, homeStyle)}
+  return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle)}
 <body class="guest-page" id="top">
-  <header class="site-header wrap">
-    ${homeBrand(logo)}
-    <nav class="languages" aria-label="${language.name} / Language">
-        ${languageLinks}
-    </nav>
-  </header>
+${siteHeader(language, { languages, logo })}
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
       <div class="welcome-heading">
@@ -170,16 +191,42 @@ ${questions.map(([question, answer]) => `        <details class="fold"><summary>
       </div>
     </section>
   </main>
-  <footer class="site-footer wrap">
-    <span lang="en">PAUSE · INSPIRED KOREAN STAY</span>
-    <a href="#top">${copy.top} <span aria-hidden="true">↑</span></a>
-  </footer>
-  <nav class="bottom-nav" aria-label="${copy.navigation}">
-    <a href="#top">${copy.homeTab}</a>
-    <a href="#arrival">${copy.arrivalTab}</a>
-    <a href="#facilities">${copy.facilitiesTab}</a>
-    <a href="#help">${copy.helpTab}</a>
-  </nav>
+${siteFooter(copy)}
+</body>
+</html>
+`;
+}
+
+export function renderNearby(language, { languages, logo, escape, homeStyle, languageStyle }) {
+  const key = language.key;
+  const copy = nearbyCopy[key];
+  const home = homeCopy[key];
+  const sections = ['food', 'experience'].map((section) => {
+    const entries = places.filter((place) => place.section === section).map((place) => {
+      const [name, description] = place.copy[key];
+      const korean = key === 'ko' ? '' : `\n          <p class="place-name" lang="ko">${place.koreanName}</p>`;
+      return `      <article class="place">
+        <h3>${escape(name)}</h3>${korean}
+        <p>${escape(description)}</p>
+        <a class="place-link" href="${escape(place.url)}">${copy.details} <span aria-hidden="true">↗</span></a>
+      </article>`;
+    }).join('\n');
+    return `    <section class="nearby-section" aria-labelledby="${section}-title">
+      <h2 id="${section}-title">${copy[section]}</h2>
+${entries}
+    </section>`;
+  }).join('\n');
+  return `${pageHeader(escape(copy.title) + ' | PAUSE', language.tag, homeStyle, languageStyle)}
+<body class="guest-page nearby-page" id="top">
+${siteHeader(language, { languages, logo }, true)}
+  <main class="wrap">
+    <div class="nearby-heading">
+      <p class="location">${home.location}</p>
+      <h1>${copy.title}</h1>
+    </div>
+${sections}
+  </main>
+${siteFooter(home)}
 </body>
 </html>
 `;

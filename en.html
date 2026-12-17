@@ -6,17 +6,42 @@
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE Guest Guide</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/home.css?v=ca40fc8e3565">
+  <link rel="stylesheet" href="assets/css/home.css?v=86d816e236e4">
+  <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
 </head>
 <body class="guest-page" id="top">
   <header class="site-header wrap">
     <a class="brand" href="./"><span class="brand-image"><img src="assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE"></span></a>
-    <nav class="languages" aria-label="English / Language">
-        <a href="ko.html" lang="ko" hreflang="ko">한국어</a>
-        <a href="zh-cn.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
-        <a href="ja.html" lang="ja" hreflang="ja">日本語</a>
-        <a href="en.html" lang="en" hreflang="en" aria-current="page">English</a>
+    <nav class="site-tabs" aria-label="PAUSE">
+      <a class="stay-tab" href="#top">Stay</a>
+      <a href="nearby-en.html">Explore</a>
+      <a class="guide-tab" href="#stay">Guide</a>
+      <a class="faq-tab" href="#help">FAQ</a>
     </nav>
+    <details class="language-menu">
+        <summary aria-label="Choose a language · English">
+          <span class="language-flag" aria-hidden="true">🇺🇸</span>
+          <span>English</span>
+        </summary>
+        <nav class="language-options" aria-label="Choose a language">
+          <a href="ko.html" lang="ko" hreflang="ko">
+            <span class="language-flag" aria-hidden="true">🇰🇷</span>
+            <span>한국어</span>
+          </a>
+          <a href="zh-cn.html" lang="zh-Hans" hreflang="zh-Hans">
+            <span class="language-flag" aria-hidden="true">🇨🇳</span>
+            <span>简体中文</span>
+          </a>
+          <a href="ja.html" lang="ja" hreflang="ja">
+            <span class="language-flag" aria-hidden="true">🇯🇵</span>
+            <span>日本語</span>
+          </a>
+          <a href="en.html" lang="en" hreflang="en" aria-current="page">
+            <span class="language-flag" aria-hidden="true">🇺🇸</span>
+            <span>English</span>
+          </a>
+        </nav>
+      </details>
   </header>
   <main class="wrap">
     <section class="welcome" aria-labelledby="page-title">
@@ -122,11 +147,5 @@
     <span lang="en">PAUSE · INSPIRED KOREAN STAY</span>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
-  <nav class="bottom-nav" aria-label="Quick links">
-    <a href="#top">Home</a>
-    <a href="#arrival">Arrival</a>
-    <a href="#facilities">Equipment</a>
-    <a href="#help">Help</a>
-  </nav>
 </body>
 </html>
