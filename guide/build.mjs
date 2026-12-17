@@ -19,8 +19,8 @@ const escape = (value) => value.replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
 const assetVersion = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12);
-const [homeStyle, guideStyle, viewerScript, languageStyle] = await Promise.all(
-  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js', 'assets/css/language-menu.css'].map(
+const [homeStyle, guideStyle, viewerScript, languageStyle, weatherScript] = await Promise.all(
+  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js', 'assets/css/language-menu.css', 'assets/js/weather.js'].map(
     async (path) => assetVersion(await readFile(join(root, path))),
   ),
 );
@@ -193,7 +193,7 @@ ${airConditionerInstructions(instructions)}${imageViewer(title, language, image)
 }
 await output('index.html', renderLanguagePicker({ languages, logo, homeStyle, languageStyle }));
 for (const language of languages) {
-  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle }));
+  await output(homePath(language.key), renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle, weatherScript }));
   await output(nearbyPath(language.key), renderNearby(language, { languages, logo, escape, homeStyle, languageStyle }));
 }
 

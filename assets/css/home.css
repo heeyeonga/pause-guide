@@ -67,27 +67,43 @@ h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
   max-width: none;
   filter: contrast(1.22) brightness(1.12);
 }
-.site-tabs { display: flex; justify-content: center; align-items: stretch; gap: .35rem 1.45rem; }
+.guest-page {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+html:has(.guest-page) {
+  scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+.tab-bar {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.site-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 39rem);
+}
 .site-tabs a {
+  position: relative;
   display: grid;
   place-items: center;
-  min-height: 2.75rem;
-  padding: .15rem 0;
+  min-height: 3.25rem;
+  padding: .15rem .2rem;
   color: var(--muted);
   font-size: .9rem;
   font-weight: 580;
   text-align: center;
   text-decoration: none;
 }
-.site-tabs a:hover,
-.site-tabs a[aria-current="page"],
-.guest-page:not(.nearby-page):not(:has(:is(#stay, #wifi, #facilities, #waste, #checkout, #help):target)) .stay-tab,
-.guest-page:has(:is(#stay, #wifi, #facilities, #waste, #checkout):target) .guide-tab,
-.guest-page:has(#help:target) .faq-tab {
+.site-tabs a:focus-visible { outline-offset: -3px; }
+.site-tabs a:hover { background: var(--paper); color: var(--ink); }
+.site-tabs :is(a[aria-current="page"], .guest-page:not(.nearby-page):not(:has(:is(#stay, #wifi, #facilities, #waste, #checkout, #help):target)) .stay-tab, .guest-page:has(:is(#stay, #wifi, #facilities, #waste, #checkout):target) .guide-tab, .guest-page:has(#help:target) .faq-tab) {
   color: var(--wood);
-  text-decoration: underline;
-  text-underline-offset: .37em;
-  text-decoration-thickness: 1px;
+  font-weight: 690;
+  box-shadow: inset 0 2px var(--wood);
 }
 
 .hero-photo {
@@ -129,7 +145,7 @@ h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
 .welcome {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
-  grid-template-areas: "heading photo" "weather photo" "times photo";
+  grid-template-areas: "heading photo" "weather photo" "times photo" "winter winter";
   align-items: center;
   gap: 1.15rem 2.4rem;
   margin-top: 2rem;
@@ -145,23 +161,64 @@ h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
   text-wrap: pretty;
 }
 .welcome .hero-photo { grid-area: photo; }
-.seoul-weather { grid-area: weather; min-width: 0; max-width: 480px; }
-.seoul-weather iframe {
-  display: block;
-  width: 100%;
-  height: 56px;
+.seoul-weather { grid-area: weather; min-width: 0; }
+.seoul-date { color: var(--muted); font-size: .88rem; }
+.weather-strip {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .35rem;
+  min-height: 3.25rem;
+  padding-inline: .75rem .45rem;
   border: 1px solid var(--line);
-  border-radius: .25rem;
-  background: var(--surface);
+  border-radius: .48rem;
+  background: #eee7db;
 }
-.seoul-weather a {
-  display: block;
-  margin-top: .15rem;
+.weather-icon { flex: none; color: var(--wood); font-size: 1.35rem; line-height: 1; }
+.weather-values:not([hidden]), .weather-range:not([hidden]) { display: flex; align-items: baseline; }
+.weather-values { flex: 1; flex-wrap: wrap; gap: .06rem .55rem; font-size: .86rem; min-width: 0; }
+.weather-temperature {
+  font-size: 1.26rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.weather-range { flex-wrap: wrap; gap: 0 .45rem; color: var(--muted); font-size: .77rem; }
+.weather-range > span { white-space: nowrap; }
+.weather-source:not([hidden]) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 1.75rem;
+  min-height: 2.75rem;
   color: var(--muted);
-  font-size: .74rem;
-  text-align: end;
-  text-underline-offset: .2em;
+  text-decoration: none;
 }
+.weather-fallback { color: var(--wood); font-size: .88rem; text-underline-offset: .2em; }
+
+.winter-card {
+  grid-area: winter;
+  margin-block: .25rem .4rem;
+  padding: clamp(1.15rem, 4vw, 2.15rem);
+  border: 1px solid #584736;
+  border-radius: .5rem;
+  background: radial-gradient(ellipse at 95% 0%, #594735 0%, transparent 68%), #382c24;
+  color: #f9f3e8;
+}
+.winter-season { margin-bottom: .55rem; color: #eacfa9; font-size: .82rem; font-weight: 630; letter-spacing: .055em; }
+.winter-card h2 { font-size: clamp(1.61rem, 4.9vw, 2.65rem); letter-spacing: -.03em; }
+.winter-intro { margin-top: .55rem; max-width: 32rem; color: #eee2d2; word-break: keep-all; }
+.winter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 2.75rem;
+  margin-top: .35rem;
+  color: #fff0d9;
+  font-weight: 630;
+  text-underline-offset: .35em;
+}
+.winter-link:focus-visible { outline-color: #eacfa9; }
 .stay-times {
   grid-area: times;
   align-self: start;
@@ -314,6 +371,9 @@ h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
 .nearby-heading h1 { font-size: clamp(1.95rem, 4.7vw, 3.25rem); letter-spacing: -.035em; }
 .nearby-section { margin-block: 1.7rem 2.5rem; }
 .nearby-section h2 { margin-bottom: .8rem; font-size: clamp(1.5rem, 3.5vw, 2.15rem); }
+.winter-places { scroll-margin-top: 1.2rem; }
+.place .winter-date { color: var(--wood); font-weight: 620; font-size: .88rem; }
+.place-links { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
 .place { padding: 1rem 0 .85rem; border-top: 1px solid var(--line); }
 .place p { margin-top: .35rem; color: var(--muted); }
 .place .place-name { font-size: .84rem; }
@@ -329,14 +389,12 @@ h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
 }
 
 @media (max-width: 700px) {
-  html { scroll-padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); }
-  .guest-page { padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); }
   .wrap { width: calc(100% - 2.5rem); }
   .site-header { min-height: 4.45rem; }
   .brand-image { width: 3.6rem; }
   .welcome {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "heading" "photo" "weather" "times";
+    grid-template-areas: "heading" "photo" "weather" "winter" "times";
     gap: .8rem;
     margin-top: 1.25rem;
   }
@@ -355,22 +413,7 @@ h3 { font-size: 1.05rem; line-height: 1.35; font-weight: 640; }
   .quick-pills a { font-size: .82rem; }
   .door-grid, .manual-links { grid-template-columns: minmax(0, 1fr); }
   .address-panel { align-items: flex-start; flex-direction: column; }
-  .site-tabs {
-    position: fixed;
-    z-index: 5;
-    inset: auto 0 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    padding: .15rem .55rem calc(.15rem + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    background: var(--paper);
-  }
-  .site-tabs a {
-    padding-inline: .2rem;
-    font-size: .84rem;
-  }
-  .site-tabs a:hover { background: var(--tint); }
+  .site-tabs a { font-size: .84rem; }
 }
 @media (max-width: 365px) {
   .wrap { width: calc(100% - 1.75rem); }

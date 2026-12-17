@@ -1,12 +1,12 @@
 import { homeCopy } from './home-content.mjs';
 import { renderLanguageMenu } from './language-menu.mjs';
 import { nearbyCopy, places } from './nearby-content.mjs';
+import { winterCopy, winterPlaces } from './winter-content.mjs';
 
 const street = '서울시 동대문구 천호대로29가길 38-2';
 const lot = '서울시 동대문구 용두동 39-515';
 const mapUrl = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(street)}`;
 const pretendard = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
-const weatherUrl = 'https://currentweather.org/w?city=seoul&amp;layout=compact&amp;theme=light&amp;unit=c&amp;accent=72513f&amp;corners=square';
 
 export function homePath(key) {
   return `${key}.html`;
@@ -29,7 +29,7 @@ function roomPhoto(photoAlt, sizes) {
         sizes="${sizes}" width="1600" height="1200" alt="${photoAlt}" fetchpriority="high">`;
 }
 
-function pageHeader(title, lang, homeStyle, languageStyle) {
+function pageHeader(title, lang, homeStyle, languageStyle, weatherScript) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -39,24 +39,29 @@ function pageHeader(title, lang, homeStyle, languageStyle) {
   <title>${title}</title>
   <link rel="stylesheet" href="${pretendard}" crossorigin>
   <link rel="stylesheet" href="assets/css/home.css?v=${homeStyle}">
-  <link rel="stylesheet" href="assets/css/language-menu.css?v=${languageStyle}">
+  <link rel="stylesheet" href="assets/css/language-menu.css?v=${languageStyle}">${weatherScript ? `\n  <script type="module" src="assets/js/weather.js?v=${weatherScript}"></script>` : ''}
 </head>`;
 }
 
 function siteHeader(language, { languages, logo }, nearby = false) {
+  return `  <header class="site-header wrap">
+    ${homeBrand(logo)}
+    ${renderLanguageMenu(languages, language, nearby ? nearbyPath : homePath)}
+  </header>`;
+}
+
+function siteTabs(language, nearby = false) {
   const copy = homeCopy[language.key];
   const prefix = nearby ? homePath(language.key) : '';
   const currentPage = nearby ? ' aria-current="page"' : '';
-  return `  <header class="site-header wrap">
-    ${homeBrand(logo)}
-    <nav class="site-tabs" aria-label="PAUSE">
+  return `  <nav class="tab-bar" aria-label="${copy.tabs}">
+    <div class="site-tabs wrap">
       <a class="stay-tab" href="${prefix || '#top'}">${copy.homeTab}</a>
       <a href="${nearbyPath(language.key)}"${currentPage}>${copy.nearbyTab}</a>
       <a class="guide-tab" href="${prefix}#stay">${copy.facilitiesTab}</a>
       <a class="faq-tab" href="${prefix}#help">${copy.helpTab}</a>
-    </nav>
-    ${renderLanguageMenu(languages, language, nearby ? nearbyPath : homePath)}
-  </header>`;
+    </div>
+  </nav>`;
 }
 
 function siteFooter(copy) {
@@ -88,9 +93,10 @@ ${links}
 `;
 }
 
-export function renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle }) {
+export function renderHome(language, { languages, appliances, logo, escape, homeStyle, languageStyle, weatherScript }) {
   const key = language.key;
   const copy = homeCopy[key];
+  const winter = winterCopy[key];
   const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
   const facilities = appliances.filter(({ type }) => type !== 'waste');
   const wasteGuides = appliances.filter(({ type }) => type === 'waste');
@@ -100,7 +106,7 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     [copy.heatingQuestion, copy.heatingAnswer],
   ];
 
-  return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle)}
+  return `${pageHeader(copy.title, language.tag, homeStyle, languageStyle, weatherScript)}
 <body class="guest-page" id="top">
 ${siteHeader(language, { languages, logo })}
   <main class="wrap">
@@ -111,10 +117,28 @@ ${siteHeader(language, { languages, logo })}
         <p class="welcome-intro">${copy.intro}</p>
       </div>
       ${roomPhoto(copy.photoAlt, '(max-width: 700px) calc(100vw - 2.5rem), 520px')}
-      <div class="seoul-weather">
-        <iframe src="${weatherUrl}" title="${copy.weatherTitle}" width="480" height="56" referrerpolicy="no-referrer"></iframe>
-        <a href="https://currentweather.org/seoul">${copy.weatherCredit} <span lang="en">CurrentWeather</span><span aria-hidden="true"> ↗</span></a>
-      </div>
+      <section class="seoul-weather" aria-label="${copy.weatherTitle}" data-language="${key}">
+        <time class="seoul-date" hidden></time>
+        <div class="weather-strip">
+          <span class="weather-icon" aria-hidden="true">☼</span>
+          <a class="weather-fallback" href="https://wttr.in/Seoul">${copy.weatherLink} <span aria-hidden="true">↗</span></a>
+          <div class="weather-values" hidden>
+            <span class="weather-condition"></span>
+            <strong class="weather-temperature"></strong>
+            <span class="weather-range" hidden>
+              <span>${copy.high} <span class="weather-high"></span></span>
+              <span>${copy.low} <span class="weather-low"></span></span>
+            </span>
+          </div>
+          <a class="weather-source" href="https://wttr.in/Seoul" aria-label="${copy.weatherLink} (wttr.in)" hidden>↗</a>
+        </div>
+      </section>
+      <section class="winter-card" aria-labelledby="winter-card-title">
+        <p class="winter-season">${winter.season}</p>
+        <h2 id="winter-card-title">${winter.title}</h2>
+        <p class="winter-intro">${winter.intro}</p>
+        <a class="winter-link" href="${nearbyPath(key)}#winter">${winter.link} <span aria-hidden="true">→</span></a>
+      </section>
       <dl class="stay-times">
         <div><dt>${copy.checkIn}</dt><dd><time datetime="16:00">${copy.inTime}</time></dd></div>
         <div><dt>${copy.checkOut}</dt><dd><time datetime="11:00">${copy.outTime}</time></dd></div>
@@ -198,6 +222,7 @@ ${questions.map(([question, answer]) => `        <details class="fold"><summary>
     </section>
   </main>
 ${siteFooter(copy)}
+${siteTabs(language)}
 </body>
 </html>
 `;
@@ -207,6 +232,7 @@ export function renderNearby(language, { languages, logo, escape, homeStyle, lan
   const key = language.key;
   const copy = nearbyCopy[key];
   const home = homeCopy[key];
+  const winter = winterCopy[key];
   const sections = ['food', 'experience'].map((section) => {
     const entries = places.filter((place) => place.section === section).map((place) => {
       const [name, description] = place.copy[key];
@@ -222,6 +248,25 @@ export function renderNearby(language, { languages, logo, escape, homeStyle, lan
 ${entries}
     </section>`;
   }).join('\n');
+  const formatDate = new Intl.DateTimeFormat(language.tag, {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+  });
+  const winterEntries = winterPlaces.map(({ mapName, start, end, official, copy: translations }) => {
+    const [name, description] = translations[key];
+    const date = (day) => `<time datetime="${day}">${formatDate.format(new Date(day))}</time>`;
+    const schedule = start
+      ? `${date(start)} — ${date(end)}`
+      : end && winter.through.replace('{date}', date(end));
+    return `      <article class="place">
+        <h3>${escape(name)}</h3>${schedule ? `\n        <p class="winter-date">${schedule}</p>` : ''}
+        <p>${escape(description)}</p>
+        <p class="place-name" lang="ko">${mapName}</p>
+        <div class="place-links">
+          <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(mapName + ' 서울')}">${home.map} <span aria-hidden="true">↗</span></a>
+          <a class="place-link" href="${escape(official[key] ?? official.ko)}">${copy.details} <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>`;
+  }).join('\n');
   return `${pageHeader(escape(copy.title) + ' | PAUSE', language.tag, homeStyle, languageStyle)}
 <body class="guest-page nearby-page" id="top">
 ${siteHeader(language, { languages, logo }, true)}
@@ -231,8 +276,14 @@ ${siteHeader(language, { languages, logo }, true)}
       <h1>${copy.title}</h1>
     </div>
 ${sections}
+    <section class="nearby-section winter-places" id="winter" aria-labelledby="winter-title">
+      <p class="location">${winter.season}</p>
+      <h2 id="winter-title">${winter.title}</h2>
+${winterEntries}
+    </section>
   </main>
 ${siteFooter(home)}
+${siteTabs(language, true)}
 </body>
 </html>
 `;
