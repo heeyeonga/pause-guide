@@ -351,7 +351,6 @@ ${renderAppPanels(key)}
         </div>
         <div class="map-links">
           <a class="map-link" href="#stay-address">${escape(concierge.addressMapLink)}</a>
-          <a class="map-link" href="#door-locks">${escape(concierge.doorLink)}</a>
         </div>
       </div>
       <details class="fold arrival-topic" name="arrival-topics">
