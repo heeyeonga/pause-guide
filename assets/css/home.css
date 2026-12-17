@@ -84,7 +84,7 @@ html:has(.guest-page) {
 }
 .site-tabs a:focus-visible { outline-offset: -3px; }
 .site-tabs a:hover { background: var(--paper); color: var(--ink); }
-.site-tabs :is(a[aria-current="page"], .home-page:not(:has(.stay-view:target, .stay-view :target, #help:target)) .stay-tab, .home-page:has(.stay-view:target, .stay-view :target) .guide-tab, .home-page:has(#help:target) .faq-tab) {
+.site-tabs :is(a[aria-current="page"], .home-page:not(:has(#facilities:target, #help:target)) .stay-tab, .home-page:has(#facilities:target) .guide-tab, .home-page:has(#help:target) .faq-tab) {
   color: var(--wood);
   font-weight: 690;
   box-shadow: inset 0 2px var(--wood);

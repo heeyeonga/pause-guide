@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 숙소 가이드</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=42e1b31266ac">
+  <link rel="stylesheet" href="assets/css/home.css?v=f7eb034553ed">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -102,15 +102,14 @@
           <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">인천공항에서 용두역까지<span aria-hidden="true">→</span></a></li>
           <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">김포공항에서 용두역까지<span aria-hidden="true">→</span></a></li>
           <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">쓰레기 배출<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/ko/">에어컨 사용 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="heating/ko/">온돌·난방 사용 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="heating/2f-room/ko/">2층 객실 난방 사용 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="ceiling-fan/ko/">실링팬·조명 사용 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="tv/ko/">TV 리모컨 사용 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="waste/ko/">객실 내 쓰레기 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="waste/outdoor/ko/">외부 쓰레기 배출 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="washer/ko/">세탁기 사용 안내<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="dryer/ko/">건조기 사용 안내<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン 에어컨 사용 안내" hidden><a href="ac/ko/">에어컨<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="온돌·난방 사용 안내" hidden><a href="heating/ko/">온돌 난방<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="실링팬·조명 사용 안내" hidden><a href="ceiling-fan/ko/">실링팬·조명<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="TV 리모컨 사용 안내" hidden><a href="tv/ko/">TV 리모컨<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="객실 내 쓰레기 안내" hidden><a href="waste/ko/">객실 내 쓰레기 안내<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="외부 쓰레기 배출 안내" hidden><a href="waste/outdoor/ko/">외부 쓰레기 배출 안내<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="세탁기 사용 안내" hidden><a href="washer/ko/">세탁기<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="건조기 사용 안내" hidden><a href="dryer/ko/">건조기<span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
       <ul class="stay-stages" role="list">
@@ -559,18 +558,7 @@
           <p>객실에 있는 1층 Wi-Fi 안내문의 QR 코드를 휴대폰 카메라로 스캔해 연결해 주세요.</p>
         </details>
       </section>
-      <section class="stay-part" id="facilities" aria-labelledby="facilities-title">
-        <h3 id="facilities-title">시설 사용 안내</h3>
-        <ul class="manual-links">
-          <li><a href="ac/ko/">에어컨 사용 안내<span aria-hidden="true">↗</span></a></li>
-          <li><a href="heating/ko/">온돌·난방 사용 안내<span aria-hidden="true">↗</span></a></li>
-          <li><a href="heating/2f-room/ko/">2층 객실 난방 사용 안내<span aria-hidden="true">↗</span></a></li>
-          <li><a href="ceiling-fan/ko/">실링팬·조명 사용 안내<span aria-hidden="true">↗</span></a></li>
-          <li><a href="tv/ko/">TV 리모컨 사용 안내<span aria-hidden="true">↗</span></a></li>
-          <li><a href="washer/ko/">세탁기 사용 안내<span aria-hidden="true">↗</span></a></li>
-          <li><a href="dryer/ko/">건조기 사용 안내<span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </section>
+      <div class="stay-part"><a class="map-link" href="#facilities">시설 사용 안내</a></div>
       <section class="stay-part" id="waste" aria-labelledby="waste-title">
         <h3 id="waste-title">쓰레기 배출</h3>
         <ul class="manual-links">
@@ -614,12 +602,24 @@
         </section>
       </section>
     </section>
+    <section class="section stay-view" id="facilities" aria-labelledby="facilities-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 안내 메뉴</a>
+      <h1 id="facilities-title">시설 가이드</h1>
+      <ul class="manual-links" role="list">
+          <li><a href="ac/ko/">에어컨<span aria-hidden="true">↗</span></a></li>
+          <li><a href="heating/ko/">온돌 난방<span aria-hidden="true">↗</span></a></li>
+          <li><a href="ceiling-fan/ko/">실링팬·조명<span aria-hidden="true">↗</span></a></li>
+          <li><a href="tv/ko/">TV 리모컨<span aria-hidden="true">↗</span></a></li>
+          <li><a href="washer/ko/">세탁기<span aria-hidden="true">↗</span></a></li>
+          <li><a href="dryer/ko/">건조기<span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
     <section class="section" id="help" aria-labelledby="help-title">
       <h2 id="help-title">자주 묻는 질문</h2>
       <div class="faq">
         <details class="fold"><summary>어느 문으로 들어가나요?</summary><p>주택 현관을 먼저 열고, 안쪽 PAUSE 1층 현관문으로 들어오세요. 두 도어락의 사용법은 도착 안내에 있어요.</p></details>
         <details class="fold"><summary>Wi-Fi 연결 정보는 어디에 있나요?</summary><p>객실에 있는 1층 Wi-Fi 안내문의 QR 코드를 휴대폰 카메라로 스캔해 연결해 주세요.</p></details>
-        <details class="fold"><summary>어떤 난방 안내를 보면 되나요?</summary><p>1층은 온돌·난방 안내를, 2층 객실의 TCM-300 조절기는 2층 객실 난방 안내를 확인해 주세요.</p></details>
+        <details class="fold"><summary>어떤 난방 안내를 보면 되나요?</summary><p>1층 온돌은 시설 가이드에서 ‘온돌 난방’을 확인해 주세요.</p></details>
       </div>
       <div class="contact-panel">
         <h3>호스트에게 문의</h3>
@@ -635,7 +635,7 @@
     <div class="site-tabs wrap">
       <a class="stay-tab" href="#top">숙소</a>
       <a href="nearby-ko.html">맛집·체험</a>
-      <a class="guide-tab" href="#stay">가이드</a>
+      <a class="guide-tab" href="#facilities">시설 가이드</a>
       <a class="faq-tab" href="#help">FAQ</a>
     </div>
   </nav>

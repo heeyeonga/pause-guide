@@ -201,7 +201,7 @@ function siteTabs(language, nearby = false) {
     <div class="site-tabs wrap">
       <a class="stay-tab" href="${prefix || '#top'}">${copy.homeTab}</a>
       <a href="${nearbyPath(language.key)}"${currentPage}>${copy.nearbyTab}</a>
-      <a class="guide-tab" href="${prefix}#stay">${copy.facilitiesTab}</a>
+      <a class="guide-tab" href="${prefix}#facilities">${copy.facilitiesTab}</a>
       <a class="faq-tab" href="${prefix}#help">${copy.helpTab}</a>
     </div>
   </nav>`;
@@ -242,9 +242,10 @@ export function renderHome(language, { languages, appliances, logo, escape, home
   const concierge = conciergeCopy[key];
   const summaryAddress = key === 'ko' ? `${street.replace('서울특별시', '서울')}, 1층` : shortEnglishAddress;
   const winter = winterCopy[key];
-  const manualLinks = (items) => items.map(({ route, titles }) => `          <li><a href="${route}/${key}/">${escape(titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
-  const facilities = appliances.filter(({ type }) => type !== 'waste');
-  const wasteGuides = appliances.filter(({ type }) => type === 'waste');
+  const manualLinks = (items) => items.map(({ route, titles, shortTitles }) => `          <li><a href="${route}/${key}/">${escape(shortTitles?.[key] ?? titles[key])}<span aria-hidden="true">↗</span></a></li>`).join('\n');
+  const guestManuals = appliances.filter(({ floor }) => floor === undefined || floor === 1);
+  const facilities = guestManuals.filter(({ type }) => type !== 'waste');
+  const wasteGuides = guestManuals.filter(({ type }) => type === 'waste');
   const shortcuts = [
     { icon: 'wifi', href: '#wifi', title: concierge.wifi, hint: concierge.wifiHint, keywords: '와이파이 비밀번호 무선 인터넷 wifi internet network password 无线网络 密码 パスワード' },
     { icon: 'transport', href: '#transport', title: concierge.transport, keywords: '교통편 주차장 자동차 대중교통 parking transit car 停车 交通 駐車場' },
@@ -264,9 +265,10 @@ export function renderHome(language, { languages, appliances, logo, escape, home
     { href: '#incheon-airport', title: concierge.incheon, hint: 'ICN · AREX' },
     { href: '#gimpo-airport', title: concierge.gimpo, hint: 'GMP · AREX' },
     { href: '#waste', title: copy.waste, hint: '실내 실외 분리수거 recycling garbage 垃圾 ゴミ' },
-    ...appliances.map(({ route, type, titles }) => ({
+    ...guestManuals.map(({ route, type, titles, shortTitles }) => ({
       href: `${route}/${key}/`,
-      title: titles[key],
+      title: shortTitles?.[key] ?? titles[key],
+      keywords: titles[key],
       hint: type === 'ac' ? '에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン' : '',
     })),
   ];
@@ -457,12 +459,7 @@ ${parkingLocations.map(({ key, address, placeId }) => {
           <p>${copy.wifiSteps}</p>
         </details>
       </section>
-      <section class="stay-part" id="facilities" aria-labelledby="facilities-title">
-        <h3 id="facilities-title">${copy.facilities}</h3>
-        <ul class="manual-links">
-${manualLinks(facilities)}
-        </ul>
-      </section>
+      <div class="stay-part"><a class="map-link" href="#facilities">${copy.facilities}</a></div>
       <section class="stay-part" id="waste" aria-labelledby="waste-title">
         <h3 id="waste-title">${copy.waste}</h3>
         <ul class="manual-links">
@@ -478,6 +475,13 @@ ${manualLinks(wasteGuides)}
           ${renderLockerGuide(concierge.locker, language.tag, escape)}
         </section>
       </section>
+    </section>
+    <section class="section stay-view" id="facilities" aria-labelledby="facilities-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> ${escape(concierge.backToGuide)}</a>
+      <h1 id="facilities-title">${copy.facilitiesTab}</h1>
+      <ul class="manual-links" role="list">
+${manualLinks(facilities)}
+      </ul>
     </section>
     <section class="section" id="help" aria-labelledby="help-title">
       <h2 id="help-title">${copy.faq}</h2>

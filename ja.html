@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ee">
   <title>PAUSE 宿泊ガイド</title>
-  <link rel="stylesheet" href="assets/css/home.css?v=42e1b31266ac">
+  <link rel="stylesheet" href="assets/css/home.css?v=f7eb034553ed">
   <link rel="stylesheet" href="assets/css/language-menu.css?v=91620379d604">
   <script type="module" src="assets/js/weather.js?v=d83af6f54137"></script>
   <script type="module" src="assets/js/address.js?v=b0d34581e913"></script>
@@ -102,15 +102,14 @@
           <li data-keywords="ICN · AREX" hidden><a href="#incheon-airport">仁川空港から龍頭駅まで<span aria-hidden="true">→</span></a></li>
           <li data-keywords="GMP · AREX" hidden><a href="#gimpo-airport">金浦空港から龍頭駅まで<span aria-hidden="true">→</span></a></li>
           <li data-keywords="실내 실외 분리수거 recycling garbage 垃圾 ゴミ" hidden><a href="#waste">ゴミの出し方<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン" hidden><a href="ac/ja/">エアコンの使い方<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="heating/ja/">暖房の操作方法<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="heating/2f-room/ja/">2階客室の床暖房ガイド<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="ceiling-fan/ja/">シーリングファン（照明付き）操作ガイド<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="tv/ja/">テレビリモコンの使い方<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="waste/ja/">生ゴミの処理方法<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="waste/outdoor/ja/">屋外でのゴミの出し方<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="washer/ja/">洗濯機の使い方<span aria-hidden="true">→</span></a></li>
-          <li data-keywords="" hidden><a href="dryer/ja/">乾燥機の使い方<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="에어컨 냉방 리모컨 ac remote air conditioning 空调 遥控 エアコン エアコンの使い方" hidden><a href="ac/ja/">エアコン<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="暖房の操作方法" hidden><a href="heating/ja/">オンドル暖房<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="シーリングファン（照明付き）操作ガイド" hidden><a href="ceiling-fan/ja/">シーリングファン・照明<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="テレビリモコンの使い方" hidden><a href="tv/ja/">テレビリモコン<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="生ゴミの処理方法" hidden><a href="waste/ja/">生ゴミの処理方法<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="屋外でのゴミの出し方" hidden><a href="waste/outdoor/ja/">屋外でのゴミの出し方<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="洗濯機の使い方" hidden><a href="washer/ja/">洗濯機<span aria-hidden="true">→</span></a></li>
+          <li data-keywords="乾燥機の使い方" hidden><a href="dryer/ja/">乾燥機<span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
       <ul class="stay-stages" role="list">
@@ -559,18 +558,7 @@
           <p>客室にある1階の Wi-Fi 案内のQRコードをスマートフォンのカメラで読み取って接続してください。</p>
         </details>
       </section>
-      <section class="stay-part" id="facilities" aria-labelledby="facilities-title">
-        <h3 id="facilities-title">設備の使い方</h3>
-        <ul class="manual-links">
-          <li><a href="ac/ja/">エアコンの使い方<span aria-hidden="true">↗</span></a></li>
-          <li><a href="heating/ja/">暖房の操作方法<span aria-hidden="true">↗</span></a></li>
-          <li><a href="heating/2f-room/ja/">2階客室の床暖房ガイド<span aria-hidden="true">↗</span></a></li>
-          <li><a href="ceiling-fan/ja/">シーリングファン（照明付き）操作ガイド<span aria-hidden="true">↗</span></a></li>
-          <li><a href="tv/ja/">テレビリモコンの使い方<span aria-hidden="true">↗</span></a></li>
-          <li><a href="washer/ja/">洗濯機の使い方<span aria-hidden="true">↗</span></a></li>
-          <li><a href="dryer/ja/">乾燥機の使い方<span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </section>
+      <div class="stay-part"><a class="map-link" href="#facilities">設備の使い方</a></div>
       <section class="stay-part" id="waste" aria-labelledby="waste-title">
         <h3 id="waste-title">ゴミの出し方</h3>
         <ul class="manual-links">
@@ -614,12 +602,24 @@
         </section>
       </section>
     </section>
+    <section class="section stay-view" id="facilities" aria-labelledby="facilities-title">
+      <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> 宿泊ガイド</a>
+      <h1 id="facilities-title">設備ガイド</h1>
+      <ul class="manual-links" role="list">
+          <li><a href="ac/ja/">エアコン<span aria-hidden="true">↗</span></a></li>
+          <li><a href="heating/ja/">オンドル暖房<span aria-hidden="true">↗</span></a></li>
+          <li><a href="ceiling-fan/ja/">シーリングファン・照明<span aria-hidden="true">↗</span></a></li>
+          <li><a href="tv/ja/">テレビリモコン<span aria-hidden="true">↗</span></a></li>
+          <li><a href="washer/ja/">洗濯機<span aria-hidden="true">↗</span></a></li>
+          <li><a href="dryer/ja/">乾燥機<span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
     <section class="section" id="help" aria-labelledby="help-title">
       <h2 id="help-title">よくある質問</h2>
       <div class="faq">
         <details class="fold"><summary>どのドアから入りますか？</summary><p>先に住宅の正門を開け、その先にある PAUSE 1階の玄関ドアからお入りください。開け方は到着時のご案内にあります。</p></details>
         <details class="fold"><summary>Wi-Fi の接続方法はどこで確認できますか？</summary><p>客室にある1階の Wi-Fi 案内のQRコードをスマートフォンのカメラで読み取って接続してください。</p></details>
-        <details class="fold"><summary>どの暖房ガイドを見ればよいですか？</summary><p>1階はオンドル・暖房ガイドをご覧ください。TCM-300 を使う2階客室は、2階客室の床暖房ガイドをご覧ください。</p></details>
+        <details class="fold"><summary>どの暖房ガイドを見ればよいですか？</summary><p>1階の暖房は、設備ガイドの「オンドル暖房」をご覧ください。</p></details>
       </div>
       <div class="contact-panel">
         <h3>ホストへの連絡</h3>
@@ -635,7 +635,7 @@
     <div class="site-tabs wrap">
       <a class="stay-tab" href="#top">宿泊</a>
       <a href="nearby-ja.html">グルメ・体験</a>
-      <a class="guide-tab" href="#stay">ガイド</a>
+      <a class="guide-tab" href="#facilities">設備ガイド</a>
       <a class="faq-tab" href="#help">FAQ</a>
     </div>
   </nav>
