@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { appliances, languages } from './catalog.mjs';
 import { homePath, nearbyPath, renderHome, renderLanguagePicker, renderNearby } from './home.mjs';
 import { renderLanguageMenu } from './language-menu.mjs';
-import { airConditioner } from './air-conditioner.mjs';
+import { facilityInstructions } from './facility-instructions.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
@@ -117,17 +117,16 @@ function imageViewer(title, language, image) {
     </dialog>`;
 }
 
-function airConditionerInstructions(copy) {
+function renderManualInstructions(copy) {
   if (!copy) return '';
   const items = copy.steps.map((step) => `        <li>${escape(step)}</li>`).join('\n');
   return `    <section class="manual-instructions" aria-labelledby="instructions-title">
-      <h2 id="instructions-title">${copy.stepsTitle}</h2>
+      <h2 id="instructions-title">${escape(copy.stepsTitle)}</h2>
       <ol>
 ${items}
-      </ol>
-      <p class="recommended-temperature">${copy.temperature}</p>
+      </ol>${copy.note ? `\n      <p class="manual-note">${escape(copy.note)}</p>` : ''}
     </section>
-    <h2 class="diagram-title">${copy.imageTitle}</h2>
+    <h2 class="diagram-title">${escape(copy.imageTitle)}</h2>
 `;
 }
 
@@ -175,17 +174,17 @@ for (const appliance of appliances) {
   }));
   for (const { language, image } of guides.filter((guide) => guide.appliance === appliance)) {
     const title = appliance.titles[language.key];
-    const instructions = appliance.type === 'ac' ? airConditioner[language.key] : null;
+    const instructions = facilityInstructions[appliance.route]?.[language.key];
     const nextLink = nextGuide
       ? `\n    <a class="language-return next-guide" href="${manualBase}${nextGuide.route}/${language.key}/">${escape(nextGuide.titles[language.key])}</a>`
       : '';
-    const body = `  <main class="manual${instructions ? ' manual--ac' : ''}">
+    const body = `  <main class="manual${instructions ? ' manual--illustrated' : ''}">
     <div class="manual-navigation">
       <a class="language-return" id="back-to-guide" href="${manualBase}${homePath(language.key)}#${homeSection}"><span aria-hidden="true">←</span> ${language.guideBack}</a>
       <a class="language-return" href="../">${language.back}</a>
     </div>
     <h1>${escape(title)}</h1>
-${airConditionerInstructions(instructions)}${imageViewer(title, language, image)}${nextLink}
+${renderManualInstructions(instructions)}${imageViewer(title, language, image)}${nextLink}
   </main>`;
     await output(`${appliance.route}/${language.key}/index.html`, shell({
       lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image),

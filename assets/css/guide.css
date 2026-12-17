@@ -139,9 +139,9 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
 }
 .manual { max-width: 53rem; }
 .manual h1 { margin: .9rem 0 .25rem; }
-.manual--ac h1 { margin-top: 1.15rem; font-size: clamp(1.75rem, 5vw, 2.35rem); }
-.manual--ac h1:lang(ko) { font-family: "Maru Buri", AppleMyungjo, Batang, serif; font-weight: 400; }
-.manual--ac h1:lang(en) { font-family: Baskerville, Georgia, serif; font-weight: 400; }
+.manual--illustrated h1 { margin-top: 1.15rem; font-size: clamp(1.75rem, 5vw, 2.35rem); }
+.manual--illustrated h1:lang(ko) { font-family: "Maru Buri", AppleMyungjo, Batang, serif; font-weight: 400; }
+.manual--illustrated h1:lang(en) { font-family: Baskerville, Georgia, serif; font-weight: 400; }
 .manual-instructions {
   margin-top: 1.3rem;
   padding: 1rem clamp(.9rem, 3vw, 1.55rem);
@@ -152,7 +152,7 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
 .manual-instructions ol { margin: .55rem 0; padding-inline-start: 1.35rem; }
 .manual-instructions li + li { margin-top: .32rem; }
 .manual-instructions li::marker { color: var(--wood); font-weight: 650; }
-.recommended-temperature { margin: .55rem 0 0; font-weight: 650; color: var(--wood); }
+.manual-note { margin: .55rem 0 0; font-weight: 650; color: var(--wood); }
 .diagram-title { margin-top: 1.55rem; }
 .manual-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
 .manual-navigation #back-to-guide { gap: .4rem; color: #fffdf9; background: var(--wood); }
