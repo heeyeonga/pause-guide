@@ -125,8 +125,9 @@ def build(code, c):
             f'<div class="facility-guide-copy"><h3>{heading}</h3><ol>{steps}</ol>'
             + (f'<p class="facility-guide-note">{note}</p>' if note else '')
             + f'</div><figure class="facility-diagram"><figcaption>{diagram_title}</figcaption>'
+            f'<a href="../{folder}/images/{code}.png" target="_blank" rel="noopener noreferrer" aria-label="{t("open_full_image")} · {escape(diagram_title, quote=True)}">'
             f'<img src="../{folder}/images/{code}.png" width="1080" height="1560" alt="{escape(diagram_title, quote=True)}" loading="lazy" decoding="async">'
-            f'</figure></div></details>'
+            f'<span>{t("open_full_image")} ↗</span></a></figure></div></details>'
         )
     facilities = "\n".join(facilities)
     address_html = escape(KOREAN_ADDRESS).replace(
@@ -200,6 +201,11 @@ def build(code, c):
           <a href="#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
           <a href="#delivery">{t('mobile_intercom')} <span aria-hidden="true">↗</span></a>
         </nav>
+        <dl class="hero-mobile-facts">
+          <div><dt>{t('checkin')}</dt><dd>16:00</dd></div>
+          <div><dt>{t('hero_code_short')}</dt><dd>15:00 <small>{t('hero_code_day')}</small></dd></div>
+          <div><dt>{t('hero_parking_short')}</dt><dd>{t('hero_no_parking')}</dd></div>
+        </dl>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
         <p class="hero-meaning">{t("hero_meaning")}</p>
         <div class="hero-actions">
@@ -299,8 +305,8 @@ def build(code, c):
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>{t('waste_title')}</h3><p>{t('waste_intro')}</p>
           <div class="waste-guides">
-            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_inside_summary')}</p><img src="../waste/images/{code}.png" width="1080" height="1560" alt="{t('waste_inside')}" loading="lazy" decoding="async"></div></details>
-            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_outside_summary')}</p><img src="../waste/outdoor/images/{code}.png" width="1080" height="1560" alt="{t('waste_outside')}" loading="lazy" decoding="async"></div></details>
+            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_inside_summary')}</p><a class="waste-poster" href="../waste/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/images/{code}.png" width="1080" height="1560" alt="{t('waste_inside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_outside_summary')}</p><a class="waste-poster" href="../waste/outdoor/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/outdoor/images/{code}.png" width="1080" height="1560" alt="{t('waste_outside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
           </div>
         </article>
       </div>
