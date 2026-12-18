@@ -143,6 +143,7 @@ if (spaceLinks.length) {
       'assets/home/gallery/overview-v2-1-1600.webp',
       'assets/home/gallery/overview-3-1600.webp',
       'assets/home/gallery/overview-2-1600.webp',
+      'assets/home/gallery/dining-v2-1-1600.webp',
     ],
     dining: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/dining-v3-${index + 1}-1600.webp`),
     kitchen: [
