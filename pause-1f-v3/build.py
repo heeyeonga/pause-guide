@@ -114,13 +114,14 @@ def build(code, c):
         <div class="hero-mobile-address">
           <span>{t('address_label')}</span>
           <div><p lang="ko">{address_html}</p><button type="button" class="copy-button" data-copy="{escape(KOREAN_ADDRESS, quote=True)}" aria-label="{t('copy')} · {t('address_label')}">{t('copy')}</button></div>
+          <a class="hero-mobile-map" href="{escape(NAVER_MAP if code == 'ko' else GOOGLE_MAP, quote=True)}" target="_blank" rel="noopener noreferrer">{t('mobile_map')} <span aria-hidden="true">↗</span></a>
           <p class="hero-copy-status" role="status" aria-live="polite"></p>
         </div>
         <nav class="hero-mobile-actions" aria-label="{t('mobile_nav')}">
-          <a href="{escape(NAVER_MAP if code == 'ko' else GOOGLE_MAP, quote=True)}" target="_blank" rel="noopener noreferrer">{t('mobile_map')} <span aria-hidden="true">↗</span></a>
           <a href="#checkin">{t('mobile_checkin')} <span aria-hidden="true">↗</span></a>
           <a href="{guide}#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
           <a href="#delivery">{t('mobile_intercom')} <span aria-hidden="true">↗</span></a>
+          <a href="#checkout">{t('mobile_checkout')} <span aria-hidden="true">↗</span></a>
         </nav>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
         <p class="hero-meaning">{t("hero_meaning")}</p>
@@ -128,7 +129,7 @@ def build(code, c):
           <a class="hero-primary" href="#checkin">{t("arrival_cta")} <span aria-hidden="true">↗</span></a>
           <a class="hero-secondary" href="#address">{t("address_cta")} <span aria-hidden="true">→</span></a>
         </div>
-        <dl class="hero-times"><div><dt>{t("checkin")}</dt><dd>16:00</dd></div><div><dt>{t("checkout")}</dt><dd><a href="#checkout">11:00 <span aria-hidden="true">↗</span></a></dd></div></dl>
+        <dl class="hero-times"><div><dt>{t("checkin")}</dt><dd>16:00</dd></div><div><dt>{t("checkout")}</dt><dd>11:00</dd></div></dl>
       </div>
     </section>
 
