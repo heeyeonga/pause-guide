@@ -114,6 +114,8 @@ if (spaceLinks.length) {
       'assets/home/pause-room-1600.webp',
       'assets/home/gallery/dining-2-1600.webp',
       'assets/home/gallery/dining-3-1600.webp',
+      'assets/home/gallery/dining-4-1600.webp',
+      'assets/home/gallery/dining-5-1600.webp',
     ],
     kitchen: [
       'assets/home/gallery/kitchen-1600.webp',
