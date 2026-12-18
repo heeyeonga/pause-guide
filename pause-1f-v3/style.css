@@ -217,3 +217,10 @@ footer>span{letter-spacing:.1em}
   .hero-times{order:6;margin-top:1.25rem;padding-top:.9rem}
   .hero-times dd{font-size:1.15rem}
 }
+
+/* A brief explanation of the name, secondary to the hero statement. */
+.hero-meaning{margin-top:.9rem;color:#c8bdaf;font-family:"SUIT",sans-serif;font-size:.84rem;line-height:1.6;word-break:keep-all}
+@media(max-width:600px){
+  .hero-meaning{order:6;margin-top:.55rem;font-size:.76rem}
+  .hero-times{order:7}
+}

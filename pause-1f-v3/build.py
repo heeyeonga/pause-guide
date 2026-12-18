@@ -119,6 +119,7 @@ def build(code, c):
         </nav>
         <p class="hero-copy-status" role="status" aria-live="polite"></p>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
+        <p class="hero-meaning">{t("hero_meaning")}</p>
         <div class="hero-actions">
           <a class="hero-primary" href="#checkin">{t("arrival_cta")} <span aria-hidden="true">↗</span></a>
           <a class="hero-secondary" href="#address">{t("address_cta")} <span aria-hidden="true">→</span></a>

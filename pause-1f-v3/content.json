@@ -11,8 +11,8 @@
     "nav_guide": "투숙 안내",
     "eyebrow": "PRIVATE STAY · DONGDAEMUN",
     "brand_korean": "파우제",
-    "hero_1": "나무 격자 사이로",
-    "hero_2": "볕이 드는 1층.",
+    "hero_1": "잠시 멈추어,",
+    "hero_2": "쉬면서 머무는 곳.",
     "lead_1": "나무 격자 사이로 빛이 스며드는 1층.",
     "lead_2": "여행의 속도를 잠시 늦추는 공간.",
     "explore": "공간 둘러보기",
@@ -160,7 +160,8 @@
     "parking_lot_1_info": "평일 09:00–18:00 · 최초 30분 무료, 이후 요금 부과",
     "parking_lot_2_info": "매일 24시간 · 5분당 250원",
     "parking_verify": "운영시간과 요금은 방문 전 지도에서 다시 확인해 주세요.",
-    "checkout_locker_location": "용두역 1번과 3번 출입구 사이 통로에 물품보관함이 있어요."
+    "checkout_locker_location": "용두역 1번과 3번 출입구 사이 통로에 물품보관함이 있어요.",
+    "hero_meaning": "독일어로 휴식·쉼·멈춤을 뜻합니다."
   },
   "en": {
     "file": "en.html",
@@ -174,8 +175,8 @@
     "nav_guide": "Guest guide",
     "eyebrow": "PRIVATE STAY · DONGDAEMUN",
     "brand_korean": "파우제",
-    "hero_1": "Daylight through timber,",
-    "hero_2": "a home in Dongdaemun.",
+    "hero_1": "A place to pause,",
+    "hero_2": "rest, and stay awhile.",
     "lead_1": "Sunlight moves across the wood and linen of our first floor.",
     "lead_2": "A place to slow down for a while.",
     "explore": "Explore the space",
@@ -323,7 +324,8 @@
     "parking_lot_1_info": "Weekdays 09:00–18:00 · first 30 min free; fees apply after",
     "parking_lot_2_info": "Open 24 hours · ₩250 per 5 min",
     "parking_verify": "Check current hours and rates on the map before you go.",
-    "checkout_locker_location": "The lockers are in the corridor between Exits 1 and 3 at Yongdu Station."
+    "checkout_locker_location": "The lockers are in the corridor between Exits 1 and 3 at Yongdu Station.",
+    "hero_meaning": "The German word Pause means rest, a break, and a moment to stop."
   },
   "ja": {
     "file": "ja.html",
@@ -337,8 +339,8 @@
     "nav_guide": "宿泊ガイド",
     "eyebrow": "PRIVATE STAY · DONGDAEMUN",
     "brand_korean": "パウゼ",
-    "hero_1": "木の格子を通して、",
-    "hero_2": "光が差す1階。",
+    "hero_1": "少し立ち止まり、",
+    "hero_2": "くつろいで過ごす場所。",
     "lead_1": "木の格子の間を、やわらかな光が通り抜ける1階。",
     "lead_2": "旅の歩みを少しゆるめる場所です。",
     "explore": "空間を見る",
@@ -486,7 +488,8 @@
     "parking_lot_1_info": "平日 09:00–18:00 · 最初の30分無料、以降有料",
     "parking_lot_2_info": "毎日24時間 · 5分ごとに250ウォン",
     "parking_verify": "営業時間と料金は出発前に地図で再確認してください。",
-    "checkout_locker_location": "龍頭駅1番出口と3番出口の間の通路にコインロッカーがあります。"
+    "checkout_locker_location": "龍頭駅1番出口と3番出口の間の通路にコインロッカーがあります。",
+    "hero_meaning": "ドイツ語の Pause は、休息・ひと休み・立ち止まることを意味します。"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -500,8 +503,8 @@
     "nav_guide": "入住指南",
     "eyebrow": "PRIVATE STAY · DONGDAEMUN",
     "brand_korean": "PAUSE · 파우제",
-    "hero_1": "阳光穿过木格，",
-    "hero_2": "照进东大门的一层居所。",
+    "hero_1": "暂时停下脚步，",
+    "hero_2": "在这里休憩停留。",
     "lead_1": "阳光穿过木格栅，洒进一楼空间。",
     "lead_2": "在这里放慢旅行的脚步。",
     "explore": "探索空间",
@@ -649,6 +652,7 @@
     "parking_lot_1_info": "工作日 09:00–18:00 · 前30分钟免费，之后收费",
     "parking_lot_2_info": "每天24小时 · 每5分钟250韩元",
     "parking_verify": "出发前请在地图上再次确认营业时间和费用。",
-    "checkout_locker_location": "龙头站1号与3号出口之间的通道设有行李寄存柜。"
+    "checkout_locker_location": "龙头站1号与3号出口之间的通道设有行李寄存柜。",
+    "hero_meaning": "德语 Pause 意为休息、放松与暂停。"
   }
 }
