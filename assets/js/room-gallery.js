@@ -110,9 +110,21 @@ if (spaceLinks.length) {
   ];
   const photos = {
     room1: roomPhotos(1), room2: roomPhotos(2), room3: roomPhotos(3),
-    dining: ['assets/home/pause-room-1600.webp'],
-    kitchen: ['assets/home/gallery/kitchen-1600.webp'],
-    bathroom: ['assets/home/gallery/bathroom-1600.webp'],
+    dining: [
+      'assets/home/pause-room-1600.webp',
+      'assets/home/gallery/dining-2-1600.webp',
+      'assets/home/gallery/dining-3-1600.webp',
+    ],
+    kitchen: [
+      'assets/home/gallery/kitchen-1600.webp',
+      'assets/home/gallery/kitchen-2-1600.webp',
+      'assets/home/gallery/kitchen-3-1600.webp',
+    ],
+    bathroom: [
+      'assets/home/gallery/bathroom-1600.webp',
+      'assets/home/gallery/bathroom-2-1600.webp',
+      'assets/home/gallery/bathroom-3-1600.webp',
+    ],
     laundry: ['assets/home/gallery/laundry-1600.webp'],
   };
 
