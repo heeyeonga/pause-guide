@@ -1,3 +1,5 @@
+import './room-gallery.js';
+
 const form = document.querySelector('.guide-search');
 const query = form.querySelector('input');
 const results = document.querySelector('.guide-search-results');
