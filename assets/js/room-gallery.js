@@ -40,6 +40,19 @@ if (bedroom) {
 const tourLink = document.querySelector('.room-tour-link');
 const overviewTitles = { ko: '전경', en: 'Overview', 'zh-Hans': '全景', ja: '全景' };
 const diningTitles = { ko: '다이닝', en: 'Dining', 'zh-Hans': '餐厅', ja: 'ダイニング' };
+const photoCountLabels = {
+  ko: (count) => `사진 ${count}장 보기`,
+  en: (count) => `View ${count} photos`,
+  'zh-Hans': (count) => `查看 ${count} 张照片`,
+  ja: (count) => `写真${count}枚を見る`,
+};
+function showPhotoCount(link, count) {
+  const action = link.querySelector('.room-tour-caption > span');
+  if (!action) return;
+  const arrow = action.querySelector('[aria-hidden="true"]');
+  const label = (photoCountLabels[locale] ?? photoCountLabels.en)(count);
+  action.replaceChildren(document.createTextNode(`${label} `), ...(arrow ? [arrow] : []));
+}
 let diningLink;
 
 if (tourLink && gallery) {
@@ -50,6 +63,7 @@ if (tourLink && gallery) {
     tourImage.src = 'assets/home/gallery/overview-v2-1-800.webp';
     tourImage.srcset = 'assets/home/gallery/overview-v2-1-800.webp 800w, assets/home/gallery/overview-v2-1-1600.webp 1600w';
     tourTitle.textContent = overviewTitles[locale] ?? overviewTitles.en;
+    showPhotoCount(tourLink, 4);
   }
 
   diningLink = tourLink.cloneNode(true);
@@ -59,6 +73,7 @@ if (tourLink && gallery) {
   diningImage.src = 'assets/home/gallery/dining-v3-1-800.webp';
   diningImage.srcset = 'assets/home/gallery/dining-v3-1-800.webp 800w, assets/home/gallery/dining-v3-1-1600.webp 1600w';
   diningLink.querySelector('.room-tour-caption strong').textContent = diningTitles[locale] ?? diningTitles.en;
+  showPhotoCount(diningLink, 5);
   tourLink.after(diningLink);
 }
 
@@ -141,9 +156,9 @@ if (spaceLinks.length) {
     room1: roomPhotos(1), room2: roomPhotos(2), room3: roomPhotos(3),
     overview: [
       'assets/home/gallery/overview-v2-1-1600.webp',
+      'assets/home/gallery/dining-v2-1-1600.webp',
       'assets/home/gallery/overview-3-1600.webp',
       'assets/home/gallery/overview-2-1600.webp',
-      'assets/home/gallery/dining-v2-1-1600.webp',
     ],
     dining: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/dining-v3-${index + 1}-1600.webp`),
     kitchen: [
