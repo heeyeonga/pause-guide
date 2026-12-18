@@ -428,9 +428,9 @@ footer>span{letter-spacing:.1em}
   .more-guide h2{margin-top:.85rem}
 }
 
-/* Overview and dining receive equal space on desktop. */
+/* Overview and dining form one vertical photo story on desktop. */
 @media(min-width:901px){
-  .photo-story{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .photo-narrow{margin-top:0}
+  .photo-story{display:block;max-width:54rem;margin-left:auto;margin-right:auto}
+  .photo-narrow{margin-top:3.5rem}
   .photo-story img{aspect-ratio:4/3;object-fit:cover}
 }
