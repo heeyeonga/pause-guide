@@ -1234,7 +1234,7 @@ html:has(.guest-page) {
 .home-page .welcome-photo {
   left: 52%;
   width: 48%;
-  background: #e9e5db url("../home/gallery/overview-v2-1-1600.webp") center / cover no-repeat;
+  background: #e9e5db url("../home/gallery/dining-v3-2-1600.webp") center / cover no-repeat;
 }
 .home-page .welcome-photo .hero-photo { display: none; }
 .home-page .welcome {
@@ -1416,7 +1416,7 @@ html:has(.guest-page) {
     top: 4.45rem;
     left: 0;
     width: 100%;
-    background-image: url("../home/gallery/overview-v2-1-800.webp");
+    background-image: url("../home/gallery/dining-v3-2-1600.webp");
     background-position: center 55%;
   }
   .home-page .welcome {
