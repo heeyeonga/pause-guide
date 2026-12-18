@@ -403,3 +403,14 @@ footer>span{letter-spacing:.1em}
   .delivery-block .delivery-steps{margin-top:1.1rem}
   .delivery-block .delivery-steps li{font-size:.9rem}
 }
+
+/* The arrival guide uses one reading column on desktop as well as mobile. */
+@media(min-width:901px){
+  .arrival .section-heading,.arrival-body,.airport-block,.luggage-block{width:100%;max-width:54rem;margin-left:auto;margin-right:auto}
+  .arrival .section-heading{display:block}
+  .arrival .section-heading h2{margin-top:.85rem}
+  .arrival .section-heading p{margin-top:.65rem}
+  .arrival-body{display:block}
+  .transport-block{margin-top:3.2rem}
+  .airport-block,.luggage-block{margin-top:3.2rem}
+}
