@@ -960,6 +960,27 @@ html:has(.guest-page) {
 .manual-links a { padding: .58rem .1rem; border-bottom: 1px solid var(--line); }
 .manual-links a span { color: var(--wood); flex: none; }
 .manual-links a:hover, .fold summary:hover { background: var(--tint); }
+#facilities .manual-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+}
+#facilities .manual-links li { min-width: 0; }
+#facilities .manual-links a {
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  min-height: 4.2rem;
+  padding: .72rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  line-height: 1.35;
+  text-align: center;
+}
+#facilities .manual-links a:hover { border-color: #b49c86; background: var(--paper); }
+#facilities .manual-links a > span[aria-hidden] { display: none; }
+#facilities .manual-links .manual-icon { flex: none; width: 1.4rem; height: 1.4rem; color: var(--wood); }
+#facilities .manual-links .manual-label { flex: 0 1 auto; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
 .faq { overflow: hidden; }
 .faq > .fold:first-child { border-top: 0; }
 .faq summary { padding-inline: 1rem; }
@@ -1014,6 +1035,7 @@ html:has(.guest-page) {
   .welcome-photo .hero-photo { object-position: 62% 56%; }
   .room-tour-link .hero-photo { aspect-ratio: 1.65; }
   .door-grid, .manual-links { grid-template-columns: minmax(0, 1fr); }
+  #facilities .manual-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
   .site-tabs a { font-size: .875rem; }
 }
 @media (max-width: 365px) {

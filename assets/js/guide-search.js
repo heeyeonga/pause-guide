@@ -14,6 +14,37 @@ function keepGuideSectionOnLanguageChange() {
 keepGuideSectionOnLanguageChange();
 window.addEventListener('hashchange', keepGuideSectionOnLanguageChange);
 
+const facilityIcons = {
+  ac: 'M12 2v20 M2 12h20 M4.9 4.9l14.2 14.2 M19.1 4.9 4.9 19.1',
+  heating: 'M3 19h18 M6 16c-2-2 2-3 0-5s0-3 1-5 M12 16c-2-2 2-3 0-5s0-3 1-5 M18 16c-2-2 2-3 0-5s0-3 1-5',
+  'ceiling-fan': 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z M12 10c-4-6 1-9 4-5 M14 12c7-1 8 5 4 7 M11 14c-3 6-8 5-8 0',
+  tv: 'M3 4h18v14H3z M8 21h8 M12 18v3',
+  washer: 'M4 3h16v18H4z M7 6h.01 M10 6h.01 M12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
+  dryer: 'M4 3h16v18H4z M7 6h.01 M10 6h.01 M12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z M10 14c1-1 3-1 4 0',
+};
+for (const link of document.querySelectorAll('#facilities .manual-links a')) {
+  const route = link.getAttribute('href')?.split('/')[0];
+  const path = facilityIcons[route];
+  if (!path) continue;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('manual-icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.6');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  outline.setAttribute('d', path);
+  svg.append(outline);
+  const label = document.createElement('span');
+  label.className = 'manual-label';
+  label.textContent = link.textContent.replace('↗', '').trim();
+  link.replaceChildren(svg, label);
+}
+
 const deliveryPanel = document.querySelector('#delivery-apps');
 if (deliveryPanel) {
   const notices = {
