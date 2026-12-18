@@ -418,6 +418,7 @@ footer>span{letter-spacing:.1em}
 /* One desktop reading edge for arrival, luggage, and the later guide sections. */
 @media(min-width:901px){
   .section-heading,.checkin-body,.wifi-info,.facility-guides,.daily-grid,.checkout-body{width:100%;max-width:54rem;margin-left:auto;margin-right:auto}
+  .quick-index{width:100%;max-width:54rem;margin-left:auto;margin-right:auto}
   .section-heading{display:block}
   .section-heading h2{margin-top:.85rem}
   .section-heading p{margin-top:.65rem}
