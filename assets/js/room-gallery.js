@@ -46,33 +46,20 @@ if (tourLink && gallery) {
   const tourImage = tourLink.querySelector('img');
   const tourTitle = tourLink.querySelector('.room-tour-caption strong');
   if (tourImage && tourTitle) {
-    tourLink.href = 'assets/home/gallery/overview-1-1600.webp';
-    tourImage.src = 'assets/home/gallery/overview-1-800.webp';
-    tourImage.srcset = 'assets/home/gallery/overview-1-800.webp 800w, assets/home/gallery/overview-1-1600.webp 1600w';
+    tourLink.href = 'assets/home/gallery/overview-v2-1-1600.webp';
+    tourImage.src = 'assets/home/gallery/overview-v2-1-800.webp';
+    tourImage.srcset = 'assets/home/gallery/overview-v2-1-800.webp 800w, assets/home/gallery/overview-v2-1-1600.webp 1600w';
     tourTitle.textContent = overviewTitles[locale] ?? overviewTitles.en;
   }
 
-  const item = document.createElement('li');
-  item.className = 'room-gallery-dining';
-  diningLink = document.createElement('a');
-  diningLink.href = 'assets/home/gallery/dining-v2-1-1600.webp';
-  const image = document.createElement('img');
-  image.src = 'assets/home/gallery/dining-v2-1-720.webp';
-  image.width = 720;
-  image.height = 540;
-  image.alt = '';
-  image.loading = 'lazy';
-  image.decoding = 'async';
-  const caption = document.createElement('span');
-  caption.className = 'room-gallery-caption';
-  caption.append(document.createTextNode(diningTitles[locale] ?? diningTitles.en));
-  const arrow = document.createElement('span');
-  arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '↗';
-  caption.append(arrow);
-  diningLink.append(image, caption);
-  item.append(diningLink);
-  gallery.prepend(item);
+  diningLink = tourLink.cloneNode(true);
+  diningLink.classList.add('room-tour-dining');
+  diningLink.href = 'assets/home/gallery/dining-v3-1-1600.webp';
+  const diningImage = diningLink.querySelector('img');
+  diningImage.src = 'assets/home/gallery/dining-v3-1-800.webp';
+  diningImage.srcset = 'assets/home/gallery/dining-v3-1-800.webp 800w, assets/home/gallery/dining-v3-1-1600.webp 1600w';
+  diningLink.querySelector('.room-tour-caption strong').textContent = diningTitles[locale] ?? diningTitles.en;
+  tourLink.after(diningLink);
 }
 
 const roomLinks = [...(gallery?.querySelectorAll('a') ?? [])]
@@ -152,8 +139,8 @@ if (spaceLinks.length) {
   ];
   const photos = {
     room1: roomPhotos(1), room2: roomPhotos(2), room3: roomPhotos(3),
-    overview: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/overview-${index + 1}-1600.webp`),
-    dining: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/dining-v2-${index + 1}-1600.webp`),
+    overview: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/overview-v2-${index + 1}-1600.webp`),
+    dining: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/dining-v3-${index + 1}-1600.webp`),
     kitchen: [
       'assets/home/gallery/kitchen-1600.webp',
       'assets/home/gallery/kitchen-2-1600.webp',
