@@ -427,3 +427,10 @@ footer>span{letter-spacing:.1em}
   .more-guide>.section-index,.more-guide>div{display:block;max-width:54rem;margin-left:auto;margin-right:auto}
   .more-guide h2{margin-top:.85rem}
 }
+
+/* Overview and dining receive equal space on desktop. */
+@media(min-width:901px){
+  .photo-story{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo-narrow{margin-top:0}
+  .photo-story img{aspect-ratio:4/3;object-fit:cover}
+}
