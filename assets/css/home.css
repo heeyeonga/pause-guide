@@ -425,6 +425,16 @@ html:has(.guest-page) {
   text-underline-offset: .24em;
 }
 .app-panel h2 { margin-block: .15rem .75rem; font-size: clamp(1.5rem, 4.5vw, 2.05rem); }
+.delivery-gate-note {
+  margin: .25rem 0 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--tint);
+}
+.delivery-gate-note h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.delivery-gate-note p { margin: .35rem 0 0; font-size: .92rem; line-height: 1.6; }
+.delivery-gate-note .delivery-gate-guide { color: var(--muted); font-size: .85rem; }
 .app-downloads { margin: 0; padding: 0; list-style: none; }
 .app-downloads li {
   display: flex;
