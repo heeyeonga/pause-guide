@@ -161,7 +161,10 @@
     "parking_lot_2_info": "매일 24시간 · 5분당 250원",
     "parking_verify": "운영시간과 요금은 방문 전 지도에서 다시 확인해 주세요.",
     "checkout_locker_location": "용두역 1번과 3번 출입구 사이 통로에 물품보관함이 있어요.",
-    "hero_meaning": "독일어로 휴식·쉼·멈춤을 뜻합니다."
+    "hero_meaning": "독일어로 휴식·쉼·멈춤을 뜻합니다.",
+    "mobile_map": "지도 열기",
+    "mobile_intercom": "배달원 대문 열기",
+    "delivery_action": "벨이 울리면 화면에서 배달원인지 확인하고, 왼쪽 은색 인터폰의 위쪽 큰 버튼으로 대문을 열어 주세요."
   },
   "en": {
     "file": "en.html",
@@ -325,7 +328,10 @@
     "parking_lot_2_info": "Open 24 hours · ₩250 per 5 min",
     "parking_verify": "Check current hours and rates on the map before you go.",
     "checkout_locker_location": "The lockers are in the corridor between Exits 1 and 3 at Yongdu Station.",
-    "hero_meaning": "The German word Pause means rest, a break, and a moment to stop."
+    "hero_meaning": "The German word Pause means rest, a break, and a moment to stop.",
+    "mobile_map": "Open map",
+    "mobile_intercom": "Open for delivery",
+    "delivery_action": "When the bell rings, confirm the rider on the screen, then press the large top button on the silver intercom to open the gate."
   },
   "ja": {
     "file": "ja.html",
@@ -489,7 +495,10 @@
     "parking_lot_2_info": "毎日24時間 · 5分ごとに250ウォン",
     "parking_verify": "営業時間と料金は出発前に地図で再確認してください。",
     "checkout_locker_location": "龍頭駅1番出口と3番出口の間の通路にコインロッカーがあります。",
-    "hero_meaning": "ドイツ語の Pause は、休息・ひと休み・立ち止まることを意味します。"
+    "hero_meaning": "ドイツ語の Pause は、休息・ひと休み・立ち止まることを意味します。",
+    "mobile_map": "地図を見る",
+    "mobile_intercom": "配達員に門を開ける",
+    "delivery_action": "ベルが鳴ったら画面で配達員を確認し、左側の銀色のインターホンにある上の大きなボタンで門を開けてください。"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -653,6 +662,9 @@
     "parking_lot_2_info": "每天24小时 · 每5分钟250韩元",
     "parking_verify": "出发前请在地图上再次确认营业时间和费用。",
     "checkout_locker_location": "龙头站1号与3号出口之间的通道设有行李寄存柜。",
-    "hero_meaning": "德语 Pause 意为休息、放松与暂停。"
+    "hero_meaning": "德语 Pause 意为休息、放松与暂停。",
+    "mobile_map": "打开地图",
+    "mobile_intercom": "给外卖员开门",
+    "delivery_action": "门铃响时，先通过屏幕确认是外卖员，再按左侧银色对讲机上方的大按钮打开大门。"
   }
 }

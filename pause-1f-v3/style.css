@@ -224,3 +224,31 @@ footer>span{letter-spacing:.1em}
   .hero-meaning{order:6;margin-top:.55rem;font-size:.76rem}
   .hero-times{order:7}
 }
+
+/* Put the guest's next action ahead of explanatory copy. */
+.hero-mobile-address{display:none}
+.hero-times a{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;border-bottom:1px solid #81776c}
+.hero-times a span{font-family:"SUIT",sans-serif;font-size:.75rem}
+.hero-times a:hover,.hero-times a:focus-visible{color:#e5c7a2}
+.door-steps article>div{padding:0 0 1rem}
+@media(max-width:600px){
+  .hero-mobile-address{order:3;display:block;margin-top:1.05rem;padding-top:.8rem;border-top:1px solid #6d655d}
+  .hero-mobile-address>span{display:block;color:#b5aa9b;font-size:.68rem}
+  .hero-mobile-address>div{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-top:.35rem}
+  .hero-mobile-address p{min-width:0;color:var(--ivory);font-size:1rem;font-weight:550;line-height:1.5;word-break:keep-all}
+  .hero-mobile-address .copy-button{min-width:3.15rem;min-height:2.75rem;padding:.3rem .45rem;border:1px solid #8e8274;background:transparent;color:var(--ivory);font-size:.78rem}
+  .hero-mobile-address .copy-button:hover,.hero-mobile-address .copy-button:focus-visible{background:#3b342d}
+  .hero-mobile-actions{order:4;margin-top:.85rem}
+  .hero-copy-status{order:5}
+  .hero-statement{order:6}
+  .hero-meaning{order:7}
+  .hero-times{order:8}
+  .checkin-body{display:flex;flex-direction:column}
+  .checkin-body .door-steps{order:1;margin-top:0}
+  .checkin-body .checkin-times{order:2;margin-top:2rem}
+  .checkin-body .text-link{order:3}
+  .essentials.section-pad{padding-top:3rem}
+  .essentials .section-heading{margin-bottom:1.5rem}
+  .essentials .section-heading p{display:none}
+  .essentials .section-heading h2{font-size:2rem}
+}

@@ -68,7 +68,7 @@ def build(code, c):
         '<div class="quick-group">'
         + f'<h3><span>{group_number:02}</span>{t(group_key)}</h3>'
         + ''.join(
-            f'<a href="#{target}"><span>{t(key)}</span><b aria-hidden="true">↗</b></a>'
+            f'<a href="{guide + "#wifi" if target == "wifi" else "#" + target}"><span>{t(key)}</span><b aria-hidden="true">↗</b></a>'
             for target, key in items
         )
         + '</div>'
@@ -111,20 +111,24 @@ def build(code, c):
       <div class="hero-panel">
         <p class="eyebrow">SEOUL <span>/</span> DONGDAEMUN <span>/</span> 1F</p>
         <h1 id="hero-title">PAUSE <small>{t("brand_korean")}</small></h1>
+        <div class="hero-mobile-address">
+          <span>{t('address_label')}</span>
+          <div><p lang="ko">{address_html}</p><button type="button" class="copy-button" data-copy="{escape(KOREAN_ADDRESS, quote=True)}" aria-label="{t('copy')} · {t('address_label')}">{t('copy')}</button></div>
+          <p class="hero-copy-status" role="status" aria-live="polite"></p>
+        </div>
         <nav class="hero-mobile-actions" aria-label="{t('mobile_nav')}">
-          <button type="button" class="copy-button" data-copy="{escape(KOREAN_ADDRESS, quote=True)}">{t('mobile_copy_address')} <span aria-hidden="true">↗</span></button>
+          <a href="{escape(NAVER_MAP if code == 'ko' else GOOGLE_MAP, quote=True)}" target="_blank" rel="noopener noreferrer">{t('mobile_map')} <span aria-hidden="true">↗</span></a>
           <a href="#checkin">{t('mobile_checkin')} <span aria-hidden="true">↗</span></a>
-          <a href="#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
-          <a href="#checkout">{t('mobile_checkout')} <span aria-hidden="true">↗</span></a>
+          <a href="{guide}#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
+          <a href="#delivery">{t('mobile_intercom')} <span aria-hidden="true">↗</span></a>
         </nav>
-        <p class="hero-copy-status" role="status" aria-live="polite"></p>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
         <p class="hero-meaning">{t("hero_meaning")}</p>
         <div class="hero-actions">
           <a class="hero-primary" href="#checkin">{t("arrival_cta")} <span aria-hidden="true">↗</span></a>
           <a class="hero-secondary" href="#address">{t("address_cta")} <span aria-hidden="true">→</span></a>
         </div>
-        <dl class="hero-times"><div><dt>{t("checkin")}</dt><dd>16:00</dd></div><div><dt>{t("checkout")}</dt><dd>11:00</dd></div></dl>
+        <dl class="hero-times"><div><dt>{t("checkin")}</dt><dd>16:00</dd></div><div><dt>{t("checkout")}</dt><dd><a href="#checkout">11:00 <span aria-hidden="true">↗</span></a></dd></div></dl>
       </div>
     </section>
 
@@ -173,8 +177,8 @@ def build(code, c):
       <div class="checkin-body">
         <dl class="checkin-times"><div><dt>{t("code_time_label")}</dt><dd>{t("code_time")}</dd></div><div><dt>{t("entry_time_label")}</dt><dd>{t("entry_time")}</dd></div></dl>
         <div class="door-steps">
-          <article><img src="assets/main-gate.webp" width="680" height="682" alt="{t("gate_title")}" loading="lazy"><div><span>01</span><h3>{t("gate_title")}</h3><p>{t("gate_text")}</p></div></article>
-          <article><img src="assets/first-floor-door.webp" width="568" height="568" alt="{t("door_title")}" loading="lazy"><div><span>02</span><h3>{t("door_title")}</h3><p>{t("door_text")}</p></div></article>
+          <article><div><span>01</span><h3>{t("gate_title")}</h3><p>{t("gate_text")}</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="{t("gate_title")}" loading="lazy"></article>
+          <article><div><span>02</span><h3>{t("door_title")}</h3><p>{t("door_text")}</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="{t("door_title")}" loading="lazy"></article>
         </div>
         <a class="text-link" href="{guide}#airport">{t("detailed_arrival")} <span aria-hidden="true">↗</span></a>
       </div>
@@ -195,10 +199,9 @@ def build(code, c):
       <div class="daily-grid">
         <article class="delivery-block" id="delivery">
           <span class="sub-index">01 / DELIVERY</span><h3>{t('delivery_title')}</h3>
-          <p class="delivery-action">{t('delivery_step2')}</p>
-          <p>{t('delivery_intro')}</p>
-          <p>{t('delivery_step1')}</p>
+          <p class="delivery-action">{t('delivery_action')}</p>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><span>{t('delivery_photo_caption')} ↗</span></a>
+          <p>{t('delivery_intro')}</p>
           <a class="line-link" href="{guide}#delivery-apps">{t('delivery_app_link')} ↗</a>
         </article>
         <article class="waste-block" id="waste">

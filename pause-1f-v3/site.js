@@ -9,6 +9,7 @@ document.addEventListener('click', async (event) => {
   if (!button) return;
 
   const original = button.innerHTML;
+  const isHeroAddress = Boolean(button.closest('.hero-mobile-address'));
   const section = button.closest('.address-block, .hero-panel');
   const status = section?.querySelector('.copy-status, .hero-copy-status');
 
@@ -26,9 +27,12 @@ document.addEventListener('click', async (event) => {
       field.remove();
       if (!copied) throw new Error('Copy failed');
     }
-    button.textContent = document.body.dataset.copied;
+    if (!isHeroAddress) button.textContent = document.body.dataset.copied;
     if (status) status.textContent = document.body.dataset.copied;
-    window.setTimeout(() => { button.innerHTML = original; }, 2200);
+    window.setTimeout(() => {
+      button.innerHTML = original;
+      if (isHeroAddress && status) status.textContent = '';
+    }, 2200);
   } catch {
     if (status) status.textContent = document.body.dataset.copyError;
   }
