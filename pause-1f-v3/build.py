@@ -15,6 +15,14 @@ KOREAN_ADDRESS = "서울특별시 동대문구 천호대로29가길 38-2, 1층"
 ENGLISH_ADDRESS = "1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea"
 NAVER_MAP = "https://map.naver.com/p/search/" + quote(KOREAN_ADDRESS.split(",")[0])
 GOOGLE_MAP = "https://www.google.com/maps/search/?api=1&query=" + quote(KOREAN_ADDRESS.split(",")[0])
+DEVICE_CROPS = {
+    "ac": [(55, 535, 410, 440)],
+    "heating": [(120, 590, 335, 365)],
+    "ceiling-fan": [(565, 510, 255, 350)],
+    "tv": [(125, 345, 250, 460), (120, 810, 275, 355)],
+    "washer": [(175, 390, 400, 275), (620, 380, 400, 290)],
+    "dryer": [(175, 390, 400, 275), (620, 380, 400, 290)],
+}
 LANGUAGE_ROUTER = """<script>
   (() => {
     // The shared directory URL chooses a language; explicit page URLs do not.
@@ -101,6 +109,9 @@ def build(code, c):
     def t(key):
         return escape(c[key], quote=True)
 
+    def rules(key):
+        return "".join(f"<li>{escape(item)}</li>" for item in c[key])
+
     filename = c["file"]
     wifi_fields = existing_wifi_fields(c["guide"])
     airport_title, airport_intro, airport_routes = existing_airport_routes(c["guide"])
@@ -118,15 +129,23 @@ def build(code, c):
         ("washer", "facility_washer"), ("dryer", "facility_dryer"),
     ], 1):
         heading, steps, note, diagram_title = existing_facility_guide(folder, code)
+        diagram_path = f"../{folder}/images/{code}.png"
+        device_crops = "".join(
+            f'<svg viewBox="{x} {y} {width} {height}" aria-hidden="true" focusable="false">'
+            f'<image href="{diagram_path}" width="1080" height="1560"/></svg>'
+            for x, y, width, height in DEVICE_CROPS[folder]
+        )
         facilities.append(
             f'<details class="facility-guide" id="facility-{folder}">'
             f'<summary><span>{number:02}</span><strong>{t(key)}</strong><b aria-hidden="true">⌄</b></summary>'
             f'<div class="facility-guide-body">'
-            f'<div class="facility-guide-copy"><h3>{heading}</h3><ol>{steps}</ol>'
+            f'<div class="facility-guide-copy"><h3>{heading}</h3>'
+            f'<figure class="facility-mobile-visual"><div class="device-crops device-crops--{len(DEVICE_CROPS[folder])}">{device_crops}</div>'
+            f'<figcaption>{t("device_photo_caption")}</figcaption></figure><ol>{steps}</ol>'
             + (f'<p class="facility-guide-note">{note}</p>' if note else '')
             + f'</div><figure class="facility-diagram"><figcaption>{diagram_title}</figcaption>'
             f'<a href="../{folder}/images/{code}.png" target="_blank" rel="noopener noreferrer" aria-label="{t("open_full_image")} · {escape(diagram_title, quote=True)}">'
-            f'<img src="../{folder}/images/{code}.png" width="1080" height="1560" alt="{escape(diagram_title, quote=True)}" loading="lazy" decoding="async">'
+            f'<img src="{diagram_path}" width="1080" height="1560" alt="{escape(diagram_title, quote=True)}" loading="lazy" decoding="async">'
             f'<span>{t("open_full_image")} ↗</span></a></figure></div></details>'
         )
     facilities = "\n".join(facilities)
@@ -268,7 +287,6 @@ def build(code, c):
           <article><div><span>01</span><h3>{t("gate_title")}</h3><p>{t("gate_text")}</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="{t("gate_title")}" loading="lazy"></article>
           <article><div><span>02</span><h3>{t("door_title")}</h3><p>{t("door_text")}</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="{t("door_title")}" loading="lazy"></article>
         </div>
-        <a class="text-link" href="#airport">{t("detailed_arrival")} <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -290,8 +308,8 @@ def build(code, c):
       <div class="daily-grid">
         <article class="delivery-block" id="delivery">
           <span class="sub-index">01 / DELIVERY</span><h3>{t('delivery_title')}</h3>
-          <p class="delivery-action">{t('delivery_action')}</p>
-          <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><span>{t('delivery_photo_caption')} ↗</span></a>
+          <ol class="delivery-steps"><li>{t('delivery_step1')}</li><li>{t('delivery_step2')}</li></ol>
+          <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><span class="intercom-image"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><i class="intercom-target" aria-hidden="true"></i></span><span class="intercom-caption">{t('delivery_photo_caption')} ↗</span></a>
           <p>{t('delivery_intro')}</p>
           <details class="delivery-app-guide" id="delivery-apps">
             <summary>{t('delivery_app_link')} <span aria-hidden="true">⌄</span></summary>
@@ -305,8 +323,8 @@ def build(code, c):
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>{t('waste_title')}</h3><p>{t('waste_intro')}</p>
           <div class="waste-guides">
-            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_inside_summary')}</p><a class="waste-poster" href="../waste/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/images/{code}.png" width="1080" height="1560" alt="{t('waste_inside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
-            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_outside_summary')}</p><a class="waste-poster" href="../waste/outdoor/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/outdoor/images/{code}.png" width="1080" height="1560" alt="{t('waste_outside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
+            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_inside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_inside_photo_caption')}</figcaption></figure><a class="waste-poster" href="../waste/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/images/{code}.png" width="1080" height="1560" alt="{t('waste_inside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_outside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_outside_photo_caption')}</figcaption></figure><a class="waste-poster" href="../waste/outdoor/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/outdoor/images/{code}.png" width="1080" height="1560" alt="{t('waste_outside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
           </div>
         </article>
       </div>

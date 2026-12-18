@@ -369,3 +369,37 @@ footer>span{letter-spacing:.1em}
   .hero-meaning{order:8}
   .hero-times{display:none}
 }
+
+/* Show the actual controls first on phones; keep the complete posters available. */
+.facility-mobile-visual,.waste-quick-photo{display:none}
+.intercom-image{display:block;position:relative}
+.intercom-photo .intercom-image{margin:0}
+.intercom-target{position:absolute;left:26.8%;top:47.6%;width:4.6%;aspect-ratio:1;border:3px solid #f7e8b3;border-radius:50%;box-shadow:0 0 0 2px #5b3827,0 0 0 5px #f7e8b388;pointer-events:none}
+.intercom-photo .intercom-target{display:block;margin:0}
+.intercom-photo .intercom-caption{display:block;margin-top:.5rem;font-size:.8rem;color:var(--soft)}
+.delivery-block .delivery-steps{list-style:none;counter-reset:step;margin:1.2rem 0 0;padding:0}
+.delivery-block .delivery-steps li{counter-increment:step;display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.75rem;align-items:start;margin:0;padding:.75rem 0;border-top:1px solid var(--line);font-size:.94rem;line-height:1.6}
+.delivery-block .delivery-steps li::before{content:counter(step,decimal-leading-zero);color:#886d52;font-family:"MaruBuri",Georgia,serif;font-size:.81rem}
+.delivery-block .delivery-steps li:last-child{border-bottom:1px solid var(--line)}
+.waste-brief{list-style:none;margin:0 0 1rem;padding:0}
+.waste-brief li{padding:.68rem 0;border-top:1px solid var(--line);color:#403b35;font-size:.88rem;line-height:1.6;overflow-wrap:anywhere}
+.waste-brief li:first-child{border-top:0}
+.waste-brief li::before{content:"·";margin-right:.5rem;color:#866d54;font-weight:700}
+@media(max-width:600px){
+  .hero-photo{height:clamp(7.5rem,32vw,10rem)}
+  .facility-mobile-visual{display:block;margin:1.2rem 0 1.1rem}
+  .device-crops{display:grid;gap:.55rem;align-items:center}
+  .device-crops--1{max-width:16rem;grid-template-columns:1fr}
+  .device-crops--2{max-width:22rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .device-crops svg,.waste-quick-photo svg{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+  .facility-mobile-visual figcaption,.waste-quick-photo figcaption{margin-top:.4rem;color:#6d6154;font-size:.75rem;line-height:1.45}
+  .facility-diagram{margin-top:1rem}
+  .facility-diagram figcaption,.facility-diagram img,.waste-poster img{display:none}
+  .facility-diagram a>span,.waste-poster>span{margin-top:0;font-size:.86rem}
+  .waste-quick-photo{display:block;margin:1rem 0 1.15rem}
+  .waste-quick-photo--inside{max-width:13rem}
+  .waste-quick-photo--outside{width:100%}
+  .waste-guide>div{padding-bottom:1.2rem}
+  .delivery-block .delivery-steps{margin-top:1.1rem}
+  .delivery-block .delivery-steps li{font-size:.9rem}
+}
