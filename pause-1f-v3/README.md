@@ -14,3 +14,7 @@ the established guide.
 The four static language pages are generated from `content.json` with
 `python pause-1f-v3/build.py`. `site.js` handles the copy buttons.
 V3 carries `noindex` while the designs are being compared.
+
+Typography: headlines use locally hosted Maru Buri Light/Regular, and
+navigation and practical information use locally hosted SUIT Variable.
+Font sources and credits are in `assets/fonts/NOTICE.md`.
