@@ -9,7 +9,7 @@
   
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9f97477ad4">
+  <link rel="stylesheet" href="style.css?v=f12242e143">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="コピーしました" data-copy-error="コピーできませんでした。住所を選択してコピーしてください。">
@@ -99,6 +99,73 @@
           </div>
         </div>
       </div>
+      <div class="airport-block" id="airport">
+        <span class="sub-index">AIRPORT TRANSFER</span><h3>空港からの交通</h3><p>出発する空港を選び、龍頭駅までの乗り換えをご確認ください。1番出口からは下の徒歩ルートをご覧ください。</p>
+        <div class="v3-airport-routes"><details class="v3-airport-route" id="incheon-airport" name="airport-routes">
+                    <summary><span>仁川空港から龍頭駅まで <span class="airport-code">ICN</span></span></summary>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">仁川空港 第1・第2ターミナル</strong> <span class="airport-station-sign" lang="ko">인천공항 1·2터미널</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">水色 · 空港鉄道 AREX</span>
+                          <strong>ソウル駅行き</strong>
+                        </div>
+                        <p>一般列車または直通列車に乗り、ソウル駅で降ります。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">ソウル駅</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">濃紺 · 地下鉄1号線</span>
+                          <strong>市庁・清涼里方面</strong>
+                        </div>
+                        <p>新設洞駅に停まる1号線の列車に乗り換え、7駅先の新設洞駅で降ります。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">新設洞駅</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">緑色 · 地下鉄2号線 聖水支線</span>
+                          <strong>聖水行き</strong>
+                        </div>
+                        <p>聖水行きに乗り換え、次の龍頭駅で降ります。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">龍頭駅1番出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                      </li>
+                    </ol>
+                  </details>
+<details class="v3-airport-route" id="gimpo-airport" name="airport-routes">
+                    <summary><span>金浦空港から龍頭駅まで <span class="airport-code">GMP</span></span></summary>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">金浦空港駅</strong> <span class="airport-station-sign" lang="ko">김포공항역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">水色 · 空港鉄道 AREX</span>
+                          <strong>ソウル駅行き</strong>
+                        </div>
+                        <p>一般列車に乗り、ソウル駅で降ります。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">ソウル駅</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">濃紺 · 地下鉄1号線</span>
+                          <strong>市庁・清涼里方面</strong>
+                        </div>
+                        <p>新設洞駅に停まる1号線の列車に乗り換え、7駅先の新設洞駅で降ります。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">新設洞駅</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">緑色 · 地下鉄2号線 聖水支線</span>
+                          <strong>聖水行き</strong>
+                        </div>
+                        <p>聖水行きに乗り換え、次の龍頭駅で降ります。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">龍頭駅1番出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                      </li>
+                    </ol>
+                  </details></div>
+      </div>
       <div class="luggage-block" id="luggage">
         <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>チェックイン前の荷物預かり</h3><p>チェックイン当日に住宅の門の暗証番号を受け取った後、門の左側にある2階への階段下に荷物を置けます。</p><p class="luggage-shared">1階・2階共用のスペースです。ほかの宿泊者の荷物がある場合があります。</p></div>
         <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="住宅の門の左側、階段下にある共用荷物置き場" loading="lazy">
@@ -113,7 +180,7 @@
           <article><div><span>01</span><h3>01 · 住宅の門</h3><p>カバーを上げて暗証番号を入力し、カバーを下ろしてください。</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="01 · 住宅の門" loading="lazy"></article>
           <article><div><span>02</span><h3>02 · PAUSE 1階の玄関</h3><p>画面に触れて数字キーを表示し、暗証番号を入力してください。</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="02 · PAUSE 1階の玄関" loading="lazy"></article>
         </div>
-        <a class="text-link" href="../ja.html#airport">空港からのアクセス <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#airport">空港からのアクセス <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -180,11 +247,39 @@
           <p class="delivery-action">ベルが鳴ったら画面で配達員を確認し、左側の銀色のインターホンにある上の大きなボタンで門を開けてください。</p>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="室内インターホンと壁の案内。銀色の機器の上の大きなボタンで門を開けます。" loading="lazy"><span>インターホンの写真を拡大 ↗</span></a>
           <p>住宅の門は施錠されています。門を開けないと配達員は中に入れず、料理を届けられません。</p>
-          <a class="line-link" href="../ja.html#delivery-apps">出前アプリと住所を見る ↗</a>
+          <details class="delivery-app-guide" id="delivery-apps">
+            <summary>出前アプリと住所を見る <span aria-hidden="true">⌄</span></summary>
+            <div class="delivery-app-body">
+              <ul class="app-downloads">
+        <li>
+          <strong>Shuttle Delivery</strong>
+          <img class="app-icon" src="../assets/brand/shuttle-icon.jpg" width="72" height="72" alt="" loading="lazy" decoding="async">
+          <span class="store-links">
+            <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/shuttle-food-delivery-korea/id1220751968" aria-label="Shuttle Delivery · App Store">App Store</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.goshuttle" aria-label="Shuttle Delivery · Google Play">Google Play</a>
+          </span>
+        </li>
+        <li>
+          <strong>Baemin（배달의민족）</strong>
+          <img class="app-icon" src="../assets/brand/baemin-icon.jpg" width="72" height="72" alt="" loading="lazy" decoding="async">
+          <span class="store-links">
+            <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/kr/app/id378084485" aria-label="Baemin（배달의민족） · App Store">App Store</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.sampleapp" aria-label="Baemin（배달의민족） · Google Play">Google Play</a>
+          </span>
+        </li>
+      </ul>
+              <p class="app-note">アプリを入手できるかどうかは、ストアアカウントの国や地域によって異なります。</p>
+<p class="app-note">Baeminの言語は「마이배민」→「환경설정」→「언어 설정 및 변경」で切り替えられます。</p>
+              <div class="delivery-app-address"><span>出前アプリに入力する韓国語の住所</span><div class="copy-row"><p lang="ko">서울특별시 동대문구 천호대로29가길 <span class="nowrap">38-2, 1층</span></p><button type="button" class="copy-button" data-copy="서울특별시 동대문구 천호대로29가길 38-2, 1층" aria-label="コピー · 出前アプリに入力する韓国語の住所" hidden>コピー</button></div><p class="copy-status" role="status" aria-live="polite"></p></div>
+            </div>
+          </details>
         </article>
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>ゴミ出し</h3><p>室内での分別方法と屋外の排出場所をそれぞれご確認ください。</p>
-          <nav aria-label="ゴミ出し"><a href="../waste/ja/">室内のゴミ案内 ↗</a><a href="../waste/outdoor/ja/">屋外のゴミ出し案内 ↗</a></nav>
+          <div class="waste-guides">
+            <details class="waste-guide" id="waste-inside"><summary>室内のゴミ案内 <span aria-hidden="true">⌄</span></summary><div><p>生ごみ容器のふたを閉め、少なくとも2日に1回捨ててください。においが気になる場合は密封して冷凍庫で保管し、一般ごみと資源ごみは分けてください。</p><img src="../waste/images/ja.png" width="1080" height="1560" alt="室内のゴミ案内" loading="lazy" decoding="async"></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>屋外のゴミ出し案内 <span aria-hidden="true">⌄</span></summary><div><p>ごみがいっぱいになるか、においが出たときに出してください。玄関のすぐ外にあるオレンジ色の容器は生ごみ用、塀の前は一般ごみ・資源ごみの置き場です。</p><img src="../waste/outdoor/images/ja.png" width="1080" height="1560" alt="屋外のゴミ出し案内" loading="lazy" decoding="async"></div></details>
+          </div>
         </article>
       </div>
     </section>

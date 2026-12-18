@@ -31,11 +31,15 @@ LANGUAGE_ROUTER = """<script>
   </script>"""
 
 
-def existing_wifi_fields(guide_file):
+def existing_guide_html(guide_file):
     source = ROOT.parent / "source" / guide_file
     if not source.exists():
         source = ROOT.parent / guide_file
-    html = source.read_text(encoding="utf-8")
+    return source.read_text(encoding="utf-8")
+
+
+def existing_wifi_fields(guide_file):
+    html = existing_guide_html(guide_file)
     wifi_start = html.index('<section class="stay-part wifi-panel" id="wifi"')
     fields_start = html.index('<div class="copy-fields"', wifi_start)
     qr_start = html.index('<details class="fold wifi-qr">', fields_start)
@@ -43,6 +47,32 @@ def existing_wifi_fields(guide_file):
     if len(re.findall(r'class="copy-field"', fields)) != 3:
         raise ValueError(f"Unexpected Wi-Fi field count in {guide_file}")
     return fields
+
+
+def existing_airport_routes(guide_file):
+    html = existing_guide_html(guide_file)
+    start = html.index('<section class="travel-card" id="airport"')
+    section = html[start:html.index('</section>', start)]
+    heading = re.search(r'<h3 id="airport-title">(.*?)</h3>', section, re.DOTALL)
+    intro = re.search(r'<p>(.*?)</p>', section, re.DOTALL)
+    routes = re.findall(r'<details class="fold airport-route"[^>]*>.*?</details>', section, re.DOTALL)
+    if not heading or not intro or len(routes) != 2:
+        raise ValueError(f"Incomplete airport guide in {guide_file}")
+    routes = [route.replace('class="fold airport-route"', 'class="v3-airport-route"', 1) for route in routes]
+    return heading.group(1).strip(), intro.group(1).strip(), "\n".join(routes)
+
+
+def existing_delivery_apps(guide_file):
+    html = existing_guide_html(guide_file)
+    start = html.index('<section class="app-panel" id="delivery-apps"')
+    section = html[start:html.index('</section>', start)]
+    app_list = re.search(r'<ul class="app-downloads">.*?</ul>', section, re.DOTALL)
+    notes = re.findall(r'<p class="app-note">(.*?)</p>', section, re.DOTALL)
+    if not app_list or len(re.findall(r'<li\b', app_list.group())) != 2 or len(notes) != 2:
+        raise ValueError(f"Incomplete delivery app guide in {guide_file}")
+    app_list = app_list.group().replace('src="assets/', 'src="../assets/')
+    app_list = app_list.replace('<a href="https://', '<a target="_blank" rel="noopener noreferrer" href="https://')
+    return app_list, "\n".join(f'<p class="app-note">{note.strip()}</p>' for note in notes)
 
 
 def existing_facility_guide(folder, code):
@@ -72,8 +102,9 @@ def build(code, c):
         return escape(c[key], quote=True)
 
     filename = c["file"]
-    guide = "../" + c["guide"]
     wifi_fields = existing_wifi_fields(c["guide"])
+    airport_title, airport_intro, airport_routes = existing_airport_routes(c["guide"])
+    delivery_apps, delivery_notes = existing_delivery_apps(c["guide"])
     language_options = "\n".join(
         f'<a href="{value["file"]}" lang="{value["lang"]}" hreflang="{value["lang"]}" data-site-language="{key}"'
         + (' aria-current="page"' if key == code else "")
@@ -213,6 +244,10 @@ def build(code, c):
           </div>
         </div>
       </div>
+      <div class="airport-block" id="airport">
+        <span class="sub-index">AIRPORT TRANSFER</span><h3>{airport_title}</h3><p>{airport_intro}</p>
+        <div class="v3-airport-routes">{airport_routes}</div>
+      </div>
       <div class="luggage-block" id="luggage">
         <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>{t('luggage_title')}</h3><p>{t('luggage_text')}</p><p class="luggage-shared">{t('luggage_shared')}</p></div>
         <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="{t('luggage_photo_alt')}" loading="lazy">
@@ -227,7 +262,7 @@ def build(code, c):
           <article><div><span>01</span><h3>{t("gate_title")}</h3><p>{t("gate_text")}</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="{t("gate_title")}" loading="lazy"></article>
           <article><div><span>02</span><h3>{t("door_title")}</h3><p>{t("door_text")}</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="{t("door_title")}" loading="lazy"></article>
         </div>
-        <a class="text-link" href="{guide}#airport">{t("detailed_arrival")} <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#airport">{t("detailed_arrival")} <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -252,11 +287,21 @@ def build(code, c):
           <p class="delivery-action">{t('delivery_action')}</p>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><span>{t('delivery_photo_caption')} ↗</span></a>
           <p>{t('delivery_intro')}</p>
-          <a class="line-link" href="{guide}#delivery-apps">{t('delivery_app_link')} ↗</a>
+          <details class="delivery-app-guide" id="delivery-apps">
+            <summary>{t('delivery_app_link')} <span aria-hidden="true">⌄</span></summary>
+            <div class="delivery-app-body">
+              {delivery_apps}
+              {delivery_notes}
+              <div class="delivery-app-address"><span>{t('delivery_address_label')}</span><div class="copy-row"><p lang="ko">{address_html}</p><button type="button" class="copy-button" data-copy="{escape(KOREAN_ADDRESS, quote=True)}" aria-label="{t('copy')} · {t('delivery_address_label')}" hidden>{t('copy')}</button></div><p class="copy-status" role="status" aria-live="polite"></p></div>
+            </div>
+          </details>
         </article>
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>{t('waste_title')}</h3><p>{t('waste_intro')}</p>
-          <nav aria-label="{t('waste_title')}"><a href="../waste/{code}/">{t('waste_inside')} ↗</a><a href="../waste/outdoor/{code}/">{t('waste_outside')} ↗</a></nav>
+          <div class="waste-guides">
+            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_inside_summary')}</p><img src="../waste/images/{code}.png" width="1080" height="1560" alt="{t('waste_inside')}" loading="lazy" decoding="async"></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><p>{t('waste_outside_summary')}</p><img src="../waste/outdoor/images/{code}.png" width="1080" height="1560" alt="{t('waste_outside')}" loading="lazy" decoding="async"></div></details>
+          </div>
         </article>
       </div>
     </section>

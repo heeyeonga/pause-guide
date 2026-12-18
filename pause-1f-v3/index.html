@@ -22,7 +22,7 @@
   </script>
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9f97477ad4">
+  <link rel="stylesheet" href="style.css?v=f12242e143">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="복사했어요" data-copy-error="복사할 수 없어요. 주소를 길게 눌러 복사해 주세요.">
@@ -112,6 +112,73 @@
           </div>
         </div>
       </div>
+      <div class="airport-block" id="airport">
+        <span class="sub-index">AIRPORT TRANSFER</span><h3>공항 교통편</h3><p>출발 공항의 환승 경로를 확인하고, 용두역 1번 출구부터는 아래 도보 안내를 따라오세요.</p>
+        <div class="v3-airport-routes"><details class="v3-airport-route" id="incheon-airport" name="airport-routes">
+                    <summary><span>인천공항에서 용두역까지 <span class="airport-code">ICN</span></span></summary>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">인천공항 1·2터미널</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">하늘색 · 공항철도 AREX</span>
+                          <strong>서울역행</strong>
+                        </div>
+                        <p>일반열차 또는 직통열차를 타고 서울역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">서울역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">남색 · 1호선</span>
+                          <strong>시청·청량리 방면</strong>
+                        </div>
+                        <p>1호선으로 갈아타세요. 신설동역에 정차하는 열차를 타고 7정거장 뒤 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">신설동역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">초록색 · 2호선 성수지선</span>
+                          <strong>성수행</strong>
+                        </div>
+                        <p>2호선 성수행으로 갈아타고 바로 다음 역인 용두역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">용두역 1번 출구</strong>
+                      </li>
+                    </ol>
+                  </details>
+<details class="v3-airport-route" id="gimpo-airport" name="airport-routes">
+                    <summary><span>김포공항에서 용두역까지 <span class="airport-code">GMP</span></span></summary>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">김포공항역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">하늘색 · 공항철도 AREX</span>
+                          <strong>서울역행</strong>
+                        </div>
+                        <p>일반열차를 타고 서울역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">서울역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">남색 · 1호선</span>
+                          <strong>시청·청량리 방면</strong>
+                        </div>
+                        <p>1호선으로 갈아타세요. 신설동역에 정차하는 열차를 타고 7정거장 뒤 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">신설동역</strong>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">초록색 · 2호선 성수지선</span>
+                          <strong>성수행</strong>
+                        </div>
+                        <p>2호선 성수행으로 갈아타고 바로 다음 역인 용두역에서 내리세요.</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">용두역 1번 출구</strong>
+                      </li>
+                    </ol>
+                  </details></div>
+      </div>
       <div class="luggage-block" id="luggage">
         <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>체크인 전 짐 보관</h3><p>체크인 당일 대문 비밀번호를 받은 뒤, 대문 안 왼쪽 2층 계단 아래에 짐을 맡길 수 있어요.</p><p class="luggage-shared">1·2층 공용 공간으로, 다른 손님의 짐이 놓여 있을 수 있어요.</p></div>
         <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="주택 대문 안쪽 왼편 계단 아래의 공용 짐 보관 공간" loading="lazy">
@@ -126,7 +193,7 @@
           <article><div><span>01</span><h3>01 · 주택 대문</h3><p>커버를 위로 올리고 비밀번호를 입력한 뒤, 커버를 내려주세요.</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="01 · 주택 대문" loading="lazy"></article>
           <article><div><span>02</span><h3>02 · PAUSE 1층 현관문</h3><p>화면을 터치해 숫자 키패드가 켜지면 비밀번호를 입력해 주세요.</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="02 · PAUSE 1층 현관문" loading="lazy"></article>
         </div>
-        <a class="text-link" href="../ko.html#airport">공항에서 오는 교통편 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#airport">공항에서 오는 교통편 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -193,11 +260,39 @@
           <p class="delivery-action">벨이 울리면 화면에서 배달원인지 확인하고, 왼쪽 은색 인터폰의 위쪽 큰 버튼으로 대문을 열어 주세요.</p>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="실내 인터폰과 벽면 안내문. 화면 왼쪽 은색 장치의 위쪽 큰 버튼이 대문 열기 버튼입니다." loading="lazy"><span>인터폰 사진 크게 보기 ↗</span></a>
           <p>주택 대문은 잠겨 있어요. 대문을 열어 주지 않으면 배달원이 안으로 들어와 음식을 전달할 수 없습니다.</p>
-          <a class="line-link" href="../ko.html#delivery-apps">음식 배달 앱과 주소 보기 ↗</a>
+          <details class="delivery-app-guide" id="delivery-apps">
+            <summary>음식 배달 앱과 주소 보기 <span aria-hidden="true">⌄</span></summary>
+            <div class="delivery-app-body">
+              <ul class="app-downloads">
+        <li>
+          <strong>Shuttle Delivery</strong>
+          <img class="app-icon" src="../assets/brand/shuttle-icon.jpg" width="72" height="72" alt="" loading="lazy" decoding="async">
+          <span class="store-links">
+            <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/shuttle-food-delivery-korea/id1220751968" aria-label="Shuttle Delivery · App Store">App Store</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.goshuttle" aria-label="Shuttle Delivery · Google Play">Google Play</a>
+          </span>
+        </li>
+        <li>
+          <strong>배달의민족</strong>
+          <img class="app-icon" src="../assets/brand/baemin-icon.jpg" width="72" height="72" alt="" loading="lazy" decoding="async">
+          <span class="store-links">
+            <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/kr/app/id378084485" aria-label="배달의민족 · App Store">App Store</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.sampleapp" aria-label="배달의민족 · Google Play">Google Play</a>
+          </span>
+        </li>
+      </ul>
+              <p class="app-note">앱 설치 가능 여부는 스토어 계정의 국가나 지역에 따라 달라질 수 있어요.</p>
+<p class="app-note">배민의 언어는 마이배민 → 환경설정 → 언어 설정 및 변경에서 바꿀 수 있어요.</p>
+              <div class="delivery-app-address"><span>배달 앱에 입력할 한글 주소</span><div class="copy-row"><p lang="ko">서울특별시 동대문구 천호대로29가길 <span class="nowrap">38-2, 1층</span></p><button type="button" class="copy-button" data-copy="서울특별시 동대문구 천호대로29가길 38-2, 1층" aria-label="복사 · 배달 앱에 입력할 한글 주소" hidden>복사</button></div><p class="copy-status" role="status" aria-live="polite"></p></div>
+            </div>
+          </details>
         </article>
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>쓰레기 배출</h3><p>객실 안에서의 분리와 외부 배출 위치를 각각 확인해 주세요.</p>
-          <nav aria-label="쓰레기 배출"><a href="../waste/ko/">객실 내 쓰레기 안내 ↗</a><a href="../waste/outdoor/ko/">외부 쓰레기 배출 안내 ↗</a></nav>
+          <div class="waste-guides">
+            <details class="waste-guide" id="waste-inside"><summary>객실 내 쓰레기 안내 <span aria-hidden="true">⌄</span></summary><div><p>음식물 쓰레기는 뚜껑을 닫고 최소 2일에 한 번 배출하세요. 냄새가 걱정되면 밀봉해 냉동고에 보관하세요. 일반 쓰레기와 재활용품은 분리해 주세요.</p><img src="../waste/images/ko.png" width="1080" height="1560" alt="객실 내 쓰레기 안내" loading="lazy" decoding="async"></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>외부 쓰레기 배출 안내 <span aria-hidden="true">⌄</span></summary><div><p>쓰레기가 가득 차거나 냄새가 날 때만 배출하세요. 현관 밖 바로 앞 주황색 통은 음식물, 담벼락 앞은 일반 쓰레기·재활용품 배출 장소입니다.</p><img src="../waste/outdoor/images/ko.png" width="1080" height="1560" alt="외부 쓰레기 배출 안내" loading="lazy" decoding="async"></div></details>
+          </div>
         </article>
       </div>
     </section>

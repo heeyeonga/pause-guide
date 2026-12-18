@@ -9,7 +9,7 @@
   
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9f97477ad4">
+  <link rel="stylesheet" href="style.css?v=f12242e143">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="已复制" data-copy-error="无法复制。请手动选择地址。">
@@ -99,6 +99,73 @@
           </div>
         </div>
       </div>
+      <div class="airport-block" id="airport">
+        <span class="sub-index">AIRPORT TRANSFER</span><h3>机场交通</h3><p>选择出发机场，查看前往龙头站的换乘路线。从 1 号出口出站后，请参照下方的步行图解。</p>
+        <div class="v3-airport-routes"><details class="v3-airport-route" id="incheon-airport" name="airport-routes">
+                    <summary><span>从仁川机场到龙头站 <span class="airport-code">ICN</span></span></summary>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">仁川机场 1 号或 2 号航站楼</strong> <span class="airport-station-sign" lang="ko">인천공항 1·2터미널</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">浅蓝色 · 机场铁路 AREX</span>
+                          <strong>开往首尔站</strong>
+                        </div>
+                        <p>乘坐普通列车或直达列车，在首尔站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">首尔站</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">深蓝色 · 地铁 1 号线</span>
+                          <strong>市厅、清凉里方向</strong>
+                        </div>
+                        <p>换乘停靠新设洞站的 1 号线列车，乘坐 7 站后在新设洞站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">新设洞站</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">绿色 · 地铁 2 号线圣水支线</span>
+                          <strong>开往圣水</strong>
+                        </div>
+                        <p>换乘开往圣水的列车，在下一站龙头站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">龙头站 1 号出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                      </li>
+                    </ol>
+                  </details>
+<details class="v3-airport-route" id="gimpo-airport" name="airport-routes">
+                    <summary><span>从金浦机场到龙头站 <span class="airport-code">GMP</span></span></summary>
+                    <ol class="airport-route-diagram" role="list">
+                      <li class="airport-stop airport-stop--arex">
+                        <strong class="airport-station">金浦机场站</strong> <span class="airport-station-sign" lang="ko">김포공항역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">浅蓝色 · 机场铁路 AREX</span>
+                          <strong>开往首尔站</strong>
+                        </div>
+                        <p>乘坐普通列车，在首尔站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-1">
+                        <strong class="airport-station">首尔站</strong> <span class="airport-station-sign" lang="ko">서울역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">深蓝色 · 地铁 1 号线</span>
+                          <strong>市厅、清凉里方向</strong>
+                        </div>
+                        <p>换乘停靠新设洞站的 1 号线列车，乘坐 7 站后在新设洞站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2">
+                        <strong class="airport-station">新设洞站</strong> <span class="airport-station-sign" lang="ko">신설동역</span>
+                        <div class="airport-boarding">
+                          <span class="airport-line-label">绿色 · 地铁 2 号线圣水支线</span>
+                          <strong>开往圣水</strong>
+                        </div>
+                        <p>换乘开往圣水的列车，在下一站龙头站下车。</p>
+                      </li>
+                      <li class="airport-stop airport-stop--line-2 airport-stop--destination">
+                        <strong class="airport-station">龙头站 1 号出口</strong> <span class="airport-station-sign" lang="ko">용두역 1번 출구</span>
+                      </li>
+                    </ol>
+                  </details></div>
+      </div>
       <div class="luggage-block" id="luggage">
         <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>入住前寄存行李</h3><p>入住当天收到住宅大门密码后，可以把行李放在大门内左侧通往二楼的楼梯下方。</p><p class="luggage-shared">这是1楼和2楼共用区域，可能有其他住客的行李。</p></div>
         <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="住宅大门内左侧楼梯下的共用行李存放处" loading="lazy">
@@ -113,7 +180,7 @@
           <article><div><span>01</span><h3>01 · 住宅大门</h3><p>向上推开盖子，输入密码后将盖子放下。</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="01 · 住宅大门" loading="lazy"></article>
           <article><div><span>02</span><h3>02 · PAUSE一楼入口</h3><p>触摸屏幕点亮数字键盘，然后输入密码。</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="02 · PAUSE一楼入口" loading="lazy"></article>
         </div>
-        <a class="text-link" href="../zh-cn.html#airport">从机场前来的交通路线 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#airport">从机场前来的交通路线 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -180,11 +247,39 @@
           <p class="delivery-action">门铃响时，先通过屏幕确认是外卖员，再按左侧银色对讲机上方的大按钮打开大门。</p>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="室内对讲机和墙上说明。银色设备上方的大按钮用于打开住宅大门。" loading="lazy"><span>放大查看对讲机照片 ↗</span></a>
           <p>住宅大门是锁着的。不开门的话，外卖员无法进入送餐。</p>
-          <a class="line-link" href="../zh-cn.html#delivery-apps">查看外卖应用和地址 ↗</a>
+          <details class="delivery-app-guide" id="delivery-apps">
+            <summary>查看外卖应用和地址 <span aria-hidden="true">⌄</span></summary>
+            <div class="delivery-app-body">
+              <ul class="app-downloads">
+        <li>
+          <strong>Shuttle Delivery</strong>
+          <img class="app-icon" src="../assets/brand/shuttle-icon.jpg" width="72" height="72" alt="" loading="lazy" decoding="async">
+          <span class="store-links">
+            <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/us/app/shuttle-food-delivery-korea/id1220751968" aria-label="Shuttle Delivery · App Store">App Store</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.goshuttle" aria-label="Shuttle Delivery · Google Play">Google Play</a>
+          </span>
+        </li>
+        <li>
+          <strong>Baemin（배달의민족）</strong>
+          <img class="app-icon" src="../assets/brand/baemin-icon.jpg" width="72" height="72" alt="" loading="lazy" decoding="async">
+          <span class="store-links">
+            <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/kr/app/id378084485" aria-label="Baemin（배달의민족） · App Store">App Store</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.sampleapp" aria-label="Baemin（배달의민족） · Google Play">Google Play</a>
+          </span>
+        </li>
+      </ul>
+              <p class="app-note">应用能否下载取决于应用商店账号所在的国家或地区。</p>
+<p class="app-note">在 Baemin 中，通过「마이배민」→「환경설정」→「언어 설정 및 변경」切换语言。</p>
+              <div class="delivery-app-address"><span>外卖应用中填写的韩文地址</span><div class="copy-row"><p lang="ko">서울특별시 동대문구 천호대로29가길 <span class="nowrap">38-2, 1층</span></p><button type="button" class="copy-button" data-copy="서울특별시 동대문구 천호대로29가길 38-2, 1층" aria-label="复制 · 外卖应用中填写的韩文地址" hidden>复制</button></div><p class="copy-status" role="status" aria-live="polite"></p></div>
+            </div>
+          </details>
         </article>
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>垃圾分类</h3><p>请分别查看室内分类方法和室外投放位置。</p>
-          <nav aria-label="垃圾分类"><a href="../waste/zh-cn/">室内垃圾说明 ↗</a><a href="../waste/outdoor/zh-cn/">室外垃圾投放说明 ↗</a></nav>
+          <div class="waste-guides">
+            <details class="waste-guide" id="waste-inside"><summary>室内垃圾说明 <span aria-hidden="true">⌄</span></summary><div><p>厨余垃圾桶请盖好盖子，至少每两天清理一次。如担心异味，可密封后暂存冷冻室；普通垃圾和可回收物请分类。</p><img src="../waste/images/zh-cn.png" width="1080" height="1560" alt="室内垃圾说明" loading="lazy" decoding="async"></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>室外垃圾投放说明 <span aria-hidden="true">⌄</span></summary><div><p>垃圾装满或出现异味时再拿到室外。出门正前方的橙色桶放厨余垃圾；围墙前放普通垃圾和可回收物。</p><img src="../waste/outdoor/images/zh-cn.png" width="1080" height="1560" alt="室外垃圾投放说明" loading="lazy" decoding="async"></div></details>
+          </div>
         </article>
       </div>
     </section>
