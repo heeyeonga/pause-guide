@@ -37,29 +37,68 @@ if (bedroom) {
   }
 }
 
+const tourLink = document.querySelector('.room-tour-link');
+const overviewTitles = { ko: '전경', en: 'Overview', 'zh-Hans': '全景', ja: '全景' };
+const diningTitles = { ko: '다이닝', en: 'Dining', 'zh-Hans': '餐厅', ja: 'ダイニング' };
+let diningLink;
+
+if (tourLink && gallery) {
+  const tourImage = tourLink.querySelector('img');
+  const tourTitle = tourLink.querySelector('.room-tour-caption strong');
+  if (tourImage && tourTitle) {
+    tourLink.href = 'assets/home/gallery/overview-1-1600.webp';
+    tourImage.src = 'assets/home/gallery/overview-1-800.webp';
+    tourImage.srcset = 'assets/home/gallery/overview-1-800.webp 800w, assets/home/gallery/overview-1-1600.webp 1600w';
+    tourTitle.textContent = overviewTitles[locale] ?? overviewTitles.en;
+  }
+
+  const item = document.createElement('li');
+  item.className = 'room-gallery-dining';
+  diningLink = document.createElement('a');
+  diningLink.href = 'assets/home/gallery/dining-v2-1-1600.webp';
+  const image = document.createElement('img');
+  image.src = 'assets/home/gallery/dining-v2-1-720.webp';
+  image.width = 720;
+  image.height = 540;
+  image.alt = '';
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  const caption = document.createElement('span');
+  caption.className = 'room-gallery-caption';
+  caption.append(document.createTextNode(diningTitles[locale] ?? diningTitles.en));
+  const arrow = document.createElement('span');
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '↗';
+  caption.append(arrow);
+  diningLink.append(image, caption);
+  item.append(diningLink);
+  gallery.prepend(item);
+}
+
 const roomLinks = [...(gallery?.querySelectorAll('a') ?? [])]
   .map((link) => ({ link, number: Number(/^assets\/home\/gallery\/room([1-3])-1600\.webp$/.exec(link.getAttribute('href') ?? '')?.[1]) }))
   .filter(({ number }) => number);
 
 const spaceLinks = [
+  ...(diningLink ? [{ link: diningLink, space: 'dining' }] : []),
   ...roomLinks.map(({ link, number }) => ({ link, space: `room${number}` })),
   ...['kitchen', 'bathroom', 'laundry'].flatMap((space) => {
     const link = gallery?.querySelector(`a[href="assets/home/gallery/${space}-1600.webp"]`);
     return link ? [{ link, space }] : [];
   }),
+  ...(tourLink ? [{ link: tourLink, space: 'overview' }] : []),
 ];
-const diningLink = document.querySelector('.room-tour-link[href="assets/home/pause-room-1600.webp"]');
-if (diningLink) spaceLinks.push({ link: diningLink, space: 'dining' });
 
 if (spaceLinks.length) {
   const translations = {
     ko: {
       close: '사진 닫기', previous: '이전 사진', next: '다음 사진', amenities: '주요 시설·물품',
       spaces: {
+        overview: { title: '전경', items: [] },
         room1: { title: '방 1', items: ['퀸 침대 2개', '서랍장'] },
         room2: { title: '방 2', items: ['침대 1개', '에어컨', '침대 옆 선반'] },
         room3: { title: '방 3', items: ['다다미', '소파', '테이블', 'TV', '에어컨'] },
-        dining: { title: '1층 다이닝', items: ['식탁', '의자', '천장 선풍기'] },
+        dining: { title: '다이닝', items: ['식탁', '의자', '천장 선풍기'] },
         kitchen: { title: '주방', items: ['냉장·냉동고', '전자레인지', '전기주전자', '인덕션', '싱크대', '냄비'] },
         bathroom: { title: '욕실', items: ['샤워기', '세면대', '거울', '샤워용품'] },
         laundry: { title: '세탁 공간', items: ['세탁기', '건조기'] },
@@ -68,10 +107,11 @@ if (spaceLinks.length) {
     en: {
       close: 'Close photos', previous: 'Previous photo', next: 'Next photo', amenities: 'Main amenities',
       spaces: {
+        overview: { title: 'Overview', items: [] },
         room1: { title: 'Room 1', items: ['2 queen beds', 'Chest of drawers'] },
         room2: { title: 'Room 2', items: ['1 bed', 'Air conditioner', 'Bedside shelf'] },
         room3: { title: 'Room 3', items: ['Tatami', 'Sofa', 'Table', 'TV', 'Air conditioner'] },
-        dining: { title: 'First-floor dining', items: ['Dining table', 'Chairs', 'Ceiling fan'] },
+        dining: { title: 'Dining', items: ['Dining table', 'Chairs', 'Ceiling fan'] },
         kitchen: { title: 'Kitchen', items: ['Fridge and freezer', 'Microwave', 'Electric kettle', 'Induction hob', 'Sink', 'Cooking pot'] },
         bathroom: { title: 'Bathroom', items: ['Shower', 'Sink', 'Mirror', 'Shower toiletries'] },
         laundry: { title: 'Laundry', items: ['Washing machine', 'Dryer'] },
@@ -80,10 +120,11 @@ if (spaceLinks.length) {
     'zh-Hans': {
       close: '关闭照片', previous: '上一张照片', next: '下一张照片', amenities: '主要设施与用品',
       spaces: {
+        overview: { title: '全景', items: [] },
         room1: { title: '房间 1', items: ['2 张大床', '抽屉柜'] },
         room2: { title: '房间 2', items: ['1 张床', '空调', '床边置物架'] },
         room3: { title: '房间 3', items: ['榻榻米', '沙发', '茶几', '电视', '空调'] },
-        dining: { title: '一楼餐厅', items: ['餐桌', '椅子', '吊扇'] },
+        dining: { title: '餐厅', items: ['餐桌', '椅子', '吊扇'] },
         kitchen: { title: '厨房', items: ['冰箱与冷冻室', '微波炉', '电热水壶', '电磁炉', '水槽', '锅'] },
         bathroom: { title: '浴室', items: ['淋浴设备', '洗手池', '镜子', '洗浴用品'] },
         laundry: { title: '洗衣区', items: ['洗衣机', '烘干机'] },
@@ -92,10 +133,11 @@ if (spaceLinks.length) {
     ja: {
       close: '写真を閉じる', previous: '前の写真', next: '次の写真', amenities: '主な設備・備品',
       spaces: {
+        overview: { title: '全景', items: [] },
         room1: { title: '部屋 1', items: ['クイーンベッド2台', 'チェスト'] },
         room2: { title: '部屋 2', items: ['ベッド1台', 'エアコン', 'ベッド横の棚'] },
         room3: { title: '部屋 3', items: ['畳', 'ソファ', 'テーブル', 'テレビ', 'エアコン'] },
-        dining: { title: '1階ダイニング', items: ['ダイニングテーブル', '椅子', 'シーリングファン'] },
+        dining: { title: 'ダイニング', items: ['ダイニングテーブル', '椅子', 'シーリングファン'] },
         kitchen: { title: 'キッチン', items: ['冷蔵庫・冷凍室', '電子レンジ', '電気ケトル', 'IHコンロ', 'シンク', '鍋'] },
         bathroom: { title: 'バスルーム', items: ['シャワー', '洗面台', '鏡', 'シャワー用品'] },
         laundry: { title: 'ランドリー', items: ['洗濯機', '乾燥機'] },
@@ -110,13 +152,8 @@ if (spaceLinks.length) {
   ];
   const photos = {
     room1: roomPhotos(1), room2: roomPhotos(2), room3: roomPhotos(3),
-    dining: [
-      'assets/home/pause-room-1600.webp',
-      'assets/home/gallery/dining-2-1600.webp',
-      'assets/home/gallery/dining-3-1600.webp',
-      'assets/home/gallery/dining-4-1600.webp',
-      'assets/home/gallery/dining-5-1600.webp',
-    ],
+    overview: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/overview-${index + 1}-1600.webp`),
+    dining: Array.from({ length: 5 }, (_, index) => `assets/home/gallery/dining-v2-${index + 1}-1600.webp`),
     kitchen: [
       'assets/home/gallery/kitchen-1600.webp',
       'assets/home/gallery/kitchen-2-1600.webp',
@@ -162,6 +199,7 @@ if (spaceLinks.length) {
   const counter = dialog.querySelector('.room-lightbox-counter');
   const previous = dialog.querySelector('.room-lightbox-previous');
   const next = dialog.querySelector('.room-lightbox-next');
+  const amenitiesPanel = dialog.querySelector('.room-lightbox-amenities');
   const amenities = dialog.querySelector('.room-lightbox-amenities-list');
   let activeSpace = 'room1';
   let position = 0;
@@ -196,6 +234,7 @@ if (spaceLinks.length) {
       row.textContent = item;
       return row;
     }));
+    amenitiesPanel.hidden = details.items.length === 0;
     showPhoto(0);
     dialog.showModal();
     document.body.classList.add('room-lightbox-open');

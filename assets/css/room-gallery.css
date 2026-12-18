@@ -101,6 +101,22 @@
   padding-top: .85rem;
   border-top: 1px solid rgb(255 255 255 / 25%);
 }
+.room-lightbox-amenities[hidden] { display: none; }
+
+.room-gallery > li.room-gallery-dining { grid-column: 1 / -1; }
+.room-gallery-dining a { display: flex; }
+.room-gallery-dining img {
+  width: min(40%, 220px);
+  height: auto;
+  flex: none;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.room-gallery-dining .room-gallery-caption {
+  flex: 1;
+  align-items: center;
+  font-size: 1rem;
+}
 
 .room-lightbox-amenities-title {
   margin: 0 0 .65rem;
