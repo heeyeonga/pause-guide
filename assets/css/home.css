@@ -1615,3 +1615,82 @@ html:has(.guest-page) {
   .home-page .arrival-overview .checkin-schedule { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Facilities index: a quiet grid derived from the PAUSE mark. */
+.home-page #facilities > h1 {
+  margin: .1rem 0 clamp(1.6rem, 3vw, 2.4rem);
+  font-family: inherit;
+  font-size: clamp(2.7rem, 5vw, 4.4rem);
+  font-weight: 520;
+  letter-spacing: -.065em;
+  line-height: 1.13;
+}
+.home-page #facilities .arrival-back {
+  margin-block: 1.1rem .45rem;
+  color: #696358;
+  font-size: .88rem;
+}
+.home-page #facilities .manual-links {
+  gap: .75rem;
+  counter-reset: facility;
+}
+.home-page #facilities .manual-links li { counter-increment: facility; }
+.home-page #facilities .manual-links a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: start;
+  justify-content: stretch;
+  aspect-ratio: 1.18;
+  min-height: 10rem;
+  padding: clamp(.9rem, 2vw, 1.5rem);
+  border-color: #c9c5bb;
+  border-radius: 0;
+  background: transparent;
+  color: #282b28;
+  text-align: left;
+  text-decoration: none;
+}
+.home-page #facilities .manual-links a::before {
+  grid-column: 2;
+  grid-row: 1;
+  color: #78776f;
+  font-size: .74rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  content: "0" counter(facility);
+}
+.home-page #facilities .manual-links a::after {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  color: #62645e;
+  font-size: 1.15rem;
+  content: "→";
+}
+.home-page #facilities .manual-links .manual-icon {
+  grid-column: 1;
+  grid-row: 1;
+  width: clamp(1.55rem, 3vw, 2rem);
+  height: clamp(1.55rem, 3vw, 2rem);
+  color: #4c554d;
+}
+.home-page #facilities .manual-links .manual-label {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  font-size: clamp(1.03rem, 2vw, 1.28rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.home-page #facilities .manual-links a:hover {
+  border-color: #8f978c;
+  background: #e9e7df;
+}
+
+@media (max-width: 700px) {
+  .home-page #facilities .manual-links { gap: .6rem; }
+  .home-page #facilities .manual-links a { aspect-ratio: 1.04; min-height: 9rem; padding: .9rem; }
+  .home-page #facilities .manual-links .manual-label { font-size: 1.04rem; }
+}
+
