@@ -272,3 +272,28 @@ footer>span{letter-spacing:.1em}
 .wifi-qr-view[open] summary span{transform:rotate(180deg)}
 .wifi-qr-view img{width:min(100%,29rem);height:auto;margin:1rem 0}
 .wifi-qr-view p{max-width:32rem;margin:0 0 1.5rem;color:var(--soft);font-size:.85rem;line-height:1.7}
+
+/* Facility instructions stay on the V3 page, so the guest never enters the old guide. */
+.facility-guides{margin-left:calc(27% + 2rem);border-top:1px solid var(--line)}
+.facility-guide{border-bottom:1px solid var(--line)}
+.facility-guide summary{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:.8rem;min-height:4.9rem;list-style:none;cursor:pointer}
+.facility-guide summary::-webkit-details-marker{display:none}
+.facility-guide summary:hover,.facility-guide summary:focus-visible{color:#98744e}
+.facility-guide summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.facility-guide summary span{font-family:"MaruBuri",Georgia,serif;font-size:.78rem;color:#8a7865}
+.facility-guide summary strong{min-width:0;font-size:1rem;font-weight:500;overflow-wrap:anywhere}
+.facility-guide summary b{font-size:1.2rem;font-weight:400;transition:transform .15s}
+.facility-guide[open] summary{border-bottom:1px solid var(--line)}
+.facility-guide[open] summary b{transform:rotate(180deg)}
+.facility-guide-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,4rem);padding:2rem 0 2.8rem}
+.facility-guide-copy,.facility-diagram{min-width:0}
+.facility-guide-copy h3{font-family:"MaruBuri","Noto Serif CJK KR","AppleMyungjo",serif;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:400;line-height:1.45;word-break:keep-all}
+.facility-guide-copy ol{margin:1.3rem 0 0;padding-left:1.45rem}
+.facility-guide-copy li{padding-left:.2rem;margin-bottom:.85rem;color:#484139;font-size:.96rem;line-height:1.8;overflow-wrap:anywhere}
+.facility-guide-copy li::marker{color:#88745e}
+.facility-guide-note{margin-top:1.3rem;padding:1rem 1.15rem;background:var(--sand);color:#50483e;font-size:.88rem;line-height:1.75;overflow-wrap:anywhere}
+.facility-diagram figcaption{margin-bottom:.75rem;color:#786a59;font-size:.8rem}
+.facility-diagram img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
+@media(max-width:1100px){.facility-guides{margin-left:calc(23% + 2rem)}}
+@media(max-width:900px){.facility-guides{margin-left:0}}
+@media(max-width:600px){.facility-guide summary{min-height:4.3rem}.facility-guide-body{display:block;padding:1.45rem 0 2rem}.facility-diagram{margin-top:1.7rem}.facility-diagram img{width:min(100%,30rem)}}

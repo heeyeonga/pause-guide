@@ -45,6 +45,28 @@ def existing_wifi_fields(guide_file):
     return fields
 
 
+def existing_facility_guide(folder, code):
+    source = ROOT.parent / "source-facilities" / folder / code / "index.html"
+    if not source.exists():
+        source = ROOT.parent / folder / code / "index.html"
+    html = source.read_text(encoding="utf-8")
+
+    def required(pattern):
+        match = re.search(pattern, html, re.DOTALL)
+        if not match:
+            raise ValueError(f"Incomplete facility guide: {folder}/{code}")
+        return match.group(1).strip()
+
+    heading = required(r'<h2 id="instructions-title">(.*?)</h2>')
+    steps = required(r'<ol>(.*?)</ol>')
+    if len(re.findall(r"<li\b", steps)) < 2:
+        raise ValueError(f"Missing facility steps: {folder}/{code}")
+    note_match = re.search(r'<p class="manual-note">(.*?)</p>', html, re.DOTALL)
+    note = note_match.group(1).strip() if note_match else ""
+    diagram_title = required(r'<h2 class="diagram-title">(.*?)</h2>')
+    return heading, steps, note, diagram_title
+
+
 def build(code, c):
     def t(key):
         return escape(c[key], quote=True)
@@ -58,14 +80,24 @@ def build(code, c):
         + f'>{escape(value["name"])}</a>'
         for key, value in COPY.items()
     )
-    facilities = "\n".join(
-        f'<a href="../{folder}/{code}/"><span>{number:02}</span><strong>{t(key)}</strong><b aria-hidden="true">↗</b></a>'
-        for number, (folder, key) in enumerate([
-            ("ac", "facility_ac"), ("heating", "facility_heating"),
-            ("ceiling-fan", "facility_fan"), ("tv", "facility_tv"),
-            ("washer", "facility_washer"), ("dryer", "facility_dryer"),
-        ], 1)
-    )
+    facilities = []
+    for number, (folder, key) in enumerate([
+        ("ac", "facility_ac"), ("heating", "facility_heating"),
+        ("ceiling-fan", "facility_fan"), ("tv", "facility_tv"),
+        ("washer", "facility_washer"), ("dryer", "facility_dryer"),
+    ], 1):
+        heading, steps, note, diagram_title = existing_facility_guide(folder, code)
+        facilities.append(
+            f'<details class="facility-guide" id="facility-{folder}">'
+            f'<summary><span>{number:02}</span><strong>{t(key)}</strong><b aria-hidden="true">⌄</b></summary>'
+            f'<div class="facility-guide-body">'
+            f'<div class="facility-guide-copy"><h3>{heading}</h3><ol>{steps}</ol>'
+            + (f'<p class="facility-guide-note">{note}</p>' if note else '')
+            + f'</div><figure class="facility-diagram"><figcaption>{diagram_title}</figcaption>'
+            f'<img src="../{folder}/images/{code}.png" width="1080" height="1560" alt="{escape(diagram_title, quote=True)}" loading="lazy" decoding="async">'
+            f'</figure></div></details>'
+        )
+    facilities = "\n".join(facilities)
     address_html = escape(KOREAN_ADDRESS).replace(
         "38-2, 1층", '<span class="nowrap">38-2, 1층</span>'
     )
@@ -209,7 +241,7 @@ def build(code, c):
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
       <div class="section-heading"><span class="section-index">05 / FACILITIES</span><div><h2 id="facilities-title">{t("facilities_title")}</h2><p>{t("facilities_intro")}</p></div></div>
-      <nav class="facility-links" aria-label="{t("facilities_title")}">{facilities}</nav>
+      <div class="facility-guides">{facilities}</div>
     </section>
 
     <section class="daily section-pad" aria-labelledby="daily-title">
