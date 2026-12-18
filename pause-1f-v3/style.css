@@ -414,3 +414,11 @@ footer>span{letter-spacing:.1em}
   .transport-block{margin-top:3.2rem}
   .airport-block,.luggage-block{margin-top:3.2rem}
 }
+
+/* Section numbers sit above their titles throughout the desktop guide. */
+@media(min-width:901px){
+  .section-heading,.more-guide{row-gap:.85rem}
+  .section-heading>.section-index,.more-guide>.section-index{grid-column:2;grid-row:1}
+  .section-heading>div,.more-guide>div{grid-column:2;grid-row:2}
+  .section-heading p{margin-top:.65rem}
+}
