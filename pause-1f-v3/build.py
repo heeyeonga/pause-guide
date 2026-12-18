@@ -62,7 +62,6 @@ def build(code, c):
             ("wifi", "quick_wifi"), ("facilities", "quick_facilities"),
             ("delivery", "quick_delivery"), ("waste", "quick_waste"),
         ]),
-        ("quick_departure", [("checkout", "quick_checkout")]),
     ]
     quick_links = "\n".join(
         '<div class="quick-group">'
@@ -121,7 +120,6 @@ def build(code, c):
           <a href="#checkin">{t('mobile_checkin')} <span aria-hidden="true">↗</span></a>
           <a href="{guide}#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
           <a href="#delivery">{t('mobile_intercom')} <span aria-hidden="true">↗</span></a>
-          <a href="#checkout">{t('mobile_checkout')} <span aria-hidden="true">↗</span></a>
         </nav>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
         <p class="hero-meaning">{t("hero_meaning")}</p>
