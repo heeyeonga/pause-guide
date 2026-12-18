@@ -9,7 +9,7 @@
   
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=0ba346fd0e">
+  <link rel="stylesheet" href="style.css?v=ce8a296ca5">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="コピーしました" data-copy-error="コピーできませんでした。住所を選択してコピーしてください。">
@@ -42,7 +42,7 @@
         </div>
         <nav class="hero-mobile-actions" aria-label="よく使う案内">
           <a href="#checkin">入室 <span aria-hidden="true">↗</span></a>
-          <a href="../ja.html#wifi">Wi-Fi <span aria-hidden="true">↗</span></a>
+          <a href="#wifi">Wi-Fi <span aria-hidden="true">↗</span></a>
           <a href="#delivery">配達員に門を開ける <span aria-hidden="true">↗</span></a>
         </nav>
         <p class="hero-statement">少し立ち止まり、<br>くつろいで過ごす場所。</p>
@@ -58,7 +58,7 @@
     <section class="essentials section-pad" id="essentials" aria-labelledby="essentials-title">
       <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">PAUSEでのご滞在</h2><p>到着前からチェックアウトまで、必要な情報を場面ごとにまとめました。</p></div></div>
       <nav class="quick-index" aria-label="宿泊案内"><div class="quick-group"><h3><span>01</span>到着前</h3><a href="#address"><span>住所・地図</span><b aria-hidden="true">↗</b></a><a href="#transport"><span>交通・駐車場</span><b aria-hidden="true">↗</b></a><a href="#luggage"><span>チェックイン前の荷物</span><b aria-hidden="true">↗</b></a><a href="#checkin"><span>セルフチェックイン</span><b aria-hidden="true">↗</b></a></div>
-<div class="quick-group"><h3><span>02</span>滞在中</h3><a href="../ja.html#wifi"><span>Wi-Fi</span><b aria-hidden="true">↗</b></a><a href="#facilities"><span>設備の使い方</span><b aria-hidden="true">↗</b></a><a href="#delivery"><span>出前・インターホン</span><b aria-hidden="true">↗</b></a><a href="#waste"><span>ゴミ出し</span><b aria-hidden="true">↗</b></a></div></nav>
+<div class="quick-group"><h3><span>02</span>滞在中</h3><a href="#wifi"><span>Wi-Fi</span><b aria-hidden="true">↗</b></a><a href="#facilities"><span>設備の使い方</span><b aria-hidden="true">↗</b></a><a href="#delivery"><span>出前・インターホン</span><b aria-hidden="true">↗</b></a><a href="#waste"><span>ゴミ出し</span><b aria-hidden="true">↗</b></a></div></nav>
     </section>
 
     <section class="arrival section-pad" id="arrival" aria-labelledby="arrival-title">
@@ -118,8 +118,34 @@
     </section>
 
     <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
-      <div class="section-heading"><span class="section-index">04 / DURING YOUR STAY</span><div><h2 id="wifi-title">1階のWi-Fi</h2><p>接続情報は室内のWi-Fi案内、または詳細ガイドでご確認ください。</p></div></div>
-      <div class="wifi-info"><a class="wifi-guide-link" href="../ja.html#wifi">Wi-Fi接続情報を見る <span aria-hidden="true">↗</span></a></div>
+      <div class="section-heading"><span class="section-index">04 / DURING YOUR STAY</span><div><h2 id="wifi-title">1階のWi-Fi</h2><p>下の接続情報をコピーするか、室内のQR案内を読み取ってください。</p></div></div>
+      <div class="wifi-info">
+        <div class="copy-fields" data-copied="コピーしました。" data-copy-manual="テキストを選択しました。端末のコピー機能をお使いください。">
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">5 GHz</p>
+              <p class="copy-value">SK_WiFiGIGA4D44_5G</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 5 GHz" hidden>コピー</button>
+          </div>
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">2.4 GHz</p>
+              <p class="copy-value">SK_WiFiGIGA4D44_2.4G</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · 2.4 GHz" hidden>コピー</button>
+          </div>
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">Wi-Fiのパスワード</p>
+              <p class="copy-value">IUJ18@4371</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="コピー · Wi-Fiのパスワード" hidden>コピー</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+        <details class="wifi-qr-view"><summary>Wi-FiのQRコードを見る <span aria-hidden="true">⌄</span></summary><img src="../assets/home/wifi-1f.jpg" width="1080" height="1527" alt="PAUSE 1階のWi-Fi接続用QR案内" loading="lazy"><p>別の端末でこの画面を読み取るか、室内のQR案内をご利用ください。</p></details>
+      </div>
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">

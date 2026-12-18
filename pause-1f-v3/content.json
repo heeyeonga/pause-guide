@@ -85,7 +85,7 @@
     "door_text": "화면을 터치해 숫자 키패드가 켜지면 비밀번호를 입력해 주세요.",
     "detailed_arrival": "공항에서 오는 교통편",
     "wifi_title": "1층 와이파이",
-    "wifi_intro": "숙소 안의 와이파이 안내문과 상세 가이드에서 연결 정보를 확인할 수 있어요.",
+    "wifi_intro": "아래 연결 정보를 복사하거나 객실의 QR 안내문을 스캔하세요.",
     "network_label": "네트워크",
     "password_label": "비밀번호",
     "facilities_title": "시설 사용 안내",
@@ -164,7 +164,10 @@
     "hero_meaning": "독일어로 휴식·쉼·멈춤을 뜻합니다.",
     "mobile_map": "지도 열기",
     "mobile_intercom": "배달원 대문 열기",
-    "delivery_action": "벨이 울리면 화면에서 배달원인지 확인하고, 왼쪽 은색 인터폰의 위쪽 큰 버튼으로 대문을 열어 주세요."
+    "delivery_action": "벨이 울리면 화면에서 배달원인지 확인하고, 왼쪽 은색 인터폰의 위쪽 큰 버튼으로 대문을 열어 주세요.",
+    "wifi_qr_label": "Wi-Fi QR 코드 보기",
+    "wifi_qr_alt": "파우제 1층 Wi-Fi 연결 QR 안내문",
+    "wifi_qr_note": "다른 기기로 이 화면을 스캔하거나, 객실에 붙은 QR 안내문을 이용해 주세요."
   },
   "en": {
     "file": "en.html",
@@ -252,7 +255,7 @@
     "door_text": "Touch the screen to wake the keypad, then enter the code.",
     "detailed_arrival": "Directions from the airports",
     "wifi_title": "First-floor Wi-Fi",
-    "wifi_intro": "Find the connection details on the Wi-Fi notice inside the stay or in the detailed guide.",
+    "wifi_intro": "Copy the connection details below, or scan the QR notice inside the stay.",
     "network_label": "Network",
     "password_label": "Password",
     "facilities_title": "Using the facilities",
@@ -331,7 +334,10 @@
     "hero_meaning": "The German word Pause means rest, a break, and a moment to stop.",
     "mobile_map": "Open map",
     "mobile_intercom": "Open for delivery",
-    "delivery_action": "When the bell rings, confirm the rider on the screen, then press the large top button on the silver intercom to open the gate."
+    "delivery_action": "When the bell rings, confirm the rider on the screen, then press the large top button on the silver intercom to open the gate.",
+    "wifi_qr_label": "View Wi-Fi QR codes",
+    "wifi_qr_alt": "PAUSE first-floor Wi-Fi QR notice",
+    "wifi_qr_note": "Scan this screen with another device, or use the QR notice inside the stay."
   },
   "ja": {
     "file": "ja.html",
@@ -419,7 +425,7 @@
     "door_text": "画面に触れて数字キーを表示し、暗証番号を入力してください。",
     "detailed_arrival": "空港からのアクセス",
     "wifi_title": "1階のWi-Fi",
-    "wifi_intro": "接続情報は室内のWi-Fi案内、または詳細ガイドでご確認ください。",
+    "wifi_intro": "下の接続情報をコピーするか、室内のQR案内を読み取ってください。",
     "network_label": "ネットワーク",
     "password_label": "パスワード",
     "facilities_title": "設備の使い方",
@@ -498,7 +504,10 @@
     "hero_meaning": "ドイツ語の Pause は、休息・ひと休み・立ち止まることを意味します。",
     "mobile_map": "地図を見る",
     "mobile_intercom": "配達員に門を開ける",
-    "delivery_action": "ベルが鳴ったら画面で配達員を確認し、左側の銀色のインターホンにある上の大きなボタンで門を開けてください。"
+    "delivery_action": "ベルが鳴ったら画面で配達員を確認し、左側の銀色のインターホンにある上の大きなボタンで門を開けてください。",
+    "wifi_qr_label": "Wi-FiのQRコードを見る",
+    "wifi_qr_alt": "PAUSE 1階のWi-Fi接続用QR案内",
+    "wifi_qr_note": "別の端末でこの画面を読み取るか、室内のQR案内をご利用ください。"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -586,7 +595,7 @@
     "door_text": "触摸屏幕点亮数字键盘，然后输入密码。",
     "detailed_arrival": "从机场前来的交通路线",
     "wifi_title": "一楼Wi-Fi",
-    "wifi_intro": "请在住宿内的Wi-Fi说明或详细指南中查看连接信息。",
+    "wifi_intro": "复制下方连接信息，或扫描房内的二维码说明。",
     "network_label": "网络",
     "password_label": "密码",
     "facilities_title": "设施使用指南",
@@ -665,6 +674,9 @@
     "hero_meaning": "德语 Pause 意为休息、放松与暂停。",
     "mobile_map": "打开地图",
     "mobile_intercom": "给外卖员开门",
-    "delivery_action": "门铃响时，先通过屏幕确认是外卖员，再按左侧银色对讲机上方的大按钮打开大门。"
+    "delivery_action": "门铃响时，先通过屏幕确认是外卖员，再按左侧银色对讲机上方的大按钮打开大门。",
+    "wifi_qr_label": "查看Wi-Fi二维码",
+    "wifi_qr_alt": "PAUSE一楼Wi-Fi连接二维码说明",
+    "wifi_qr_note": "可用另一台设备扫描此页面，或扫描房内的二维码说明。"
   }
 }

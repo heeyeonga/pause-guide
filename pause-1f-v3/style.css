@@ -256,3 +256,19 @@ footer>span{letter-spacing:.1em}
 .quick-index{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:900px){.quick-group:last-child{grid-column:auto}}
 @media(max-width:600px){.hero-mobile-actions a:last-child{grid-column:1/-1}}
+
+/* Wi-Fi details share the same editorial rows as the address, with the QR kept optional. */
+.wifi-info .copy-fields{margin:0}
+.wifi-info .copy-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;min-height:5.3rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.wifi-info .copy-field>div{min-width:0}
+.wifi-info .copy-label{color:#786a59;font-size:.78rem;line-height:1.45}
+.wifi-info .copy-value{margin-top:.35rem;color:var(--ink);font-size:clamp(1rem,1.5vw,1.2rem);font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+.wifi-info .copy-button:not([hidden]){min-width:3.2rem;min-height:2.9rem;padding:.45rem .65rem;border:1px solid #b8ac9b;background:var(--ivory);color:var(--ink);cursor:pointer;font-size:.85rem}
+.wifi-info .copy-button:hover,.wifi-info .copy-button:focus-visible{background:#ded4c5}
+.wifi-info .copy-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wifi-qr-view{margin-top:1rem;border-top:1px solid var(--line)}
+.wifi-qr-view summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.6rem;list-style:none;cursor:pointer;font-size:.92rem;font-weight:600}
+.wifi-qr-view summary::-webkit-details-marker{display:none}
+.wifi-qr-view[open] summary span{transform:rotate(180deg)}
+.wifi-qr-view img{width:min(100%,29rem);height:auto;margin:1rem 0}
+.wifi-qr-view p{max-width:32rem;margin:0 0 1.5rem;color:var(--soft);font-size:.85rem;line-height:1.7}

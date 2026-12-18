@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -30,12 +31,27 @@ LANGUAGE_ROUTER = """<script>
   </script>"""
 
 
+def existing_wifi_fields(guide_file):
+    source = ROOT.parent / "source" / guide_file
+    if not source.exists():
+        source = ROOT.parent / guide_file
+    html = source.read_text(encoding="utf-8")
+    wifi_start = html.index('<section class="stay-part wifi-panel" id="wifi"')
+    fields_start = html.index('<div class="copy-fields"', wifi_start)
+    qr_start = html.index('<details class="fold wifi-qr">', fields_start)
+    fields = html[fields_start:qr_start].strip()
+    if len(re.findall(r'class="copy-field"', fields)) != 3:
+        raise ValueError(f"Unexpected Wi-Fi field count in {guide_file}")
+    return fields
+
+
 def build(code, c):
     def t(key):
         return escape(c[key], quote=True)
 
     filename = c["file"]
     guide = "../" + c["guide"]
+    wifi_fields = existing_wifi_fields(c["guide"])
     language_options = "\n".join(
         f'<a href="{value["file"]}" lang="{value["lang"]}" hreflang="{value["lang"]}" data-site-language="{key}"'
         + (' aria-current="page"' if key == code else "")
@@ -67,7 +83,7 @@ def build(code, c):
         '<div class="quick-group">'
         + f'<h3><span>{group_number:02}</span>{t(group_key)}</h3>'
         + ''.join(
-            f'<a href="{guide + "#wifi" if target == "wifi" else "#" + target}"><span>{t(key)}</span><b aria-hidden="true">↗</b></a>'
+            f'<a href="#{target}"><span>{t(key)}</span><b aria-hidden="true">↗</b></a>'
             for target, key in items
         )
         + '</div>'
@@ -118,7 +134,7 @@ def build(code, c):
         </div>
         <nav class="hero-mobile-actions" aria-label="{t('mobile_nav')}">
           <a href="#checkin">{t('mobile_checkin')} <span aria-hidden="true">↗</span></a>
-          <a href="{guide}#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
+          <a href="#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
           <a href="#delivery">{t('mobile_intercom')} <span aria-hidden="true">↗</span></a>
         </nav>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
@@ -185,7 +201,10 @@ def build(code, c):
 
     <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
       <div class="section-heading"><span class="section-index">04 / DURING YOUR STAY</span><div><h2 id="wifi-title">{t("wifi_title")}</h2><p>{t("wifi_intro")}</p></div></div>
-      <div class="wifi-info"><a class="wifi-guide-link" href="{guide}#wifi">{t("wifi_link")} <span aria-hidden="true">↗</span></a></div>
+      <div class="wifi-info">
+        {wifi_fields}
+        <details class="wifi-qr-view"><summary>{t('wifi_qr_label')} <span aria-hidden="true">⌄</span></summary><img src="../assets/home/wifi-1f.jpg" width="1080" height="1527" alt="{t('wifi_qr_alt')}" loading="lazy"><p>{t('wifi_qr_note')}</p></details>
+      </div>
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">

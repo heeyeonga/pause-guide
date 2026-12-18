@@ -4,21 +4,25 @@ document.addEventListener('click', (event) => {
   try { localStorage.setItem('pause-1f-language', languageLink.dataset.siteLanguage); } catch (_) {}
 });
 
+for (const button of document.querySelectorAll('.wifi-info .copy-button')) button.hidden = false;
+
 document.addEventListener('click', async (event) => {
   const button = event.target.closest('.copy-button');
   if (!button) return;
 
   const original = button.innerHTML;
   const isHeroAddress = Boolean(button.closest('.hero-mobile-address'));
-  const section = button.closest('.address-block, .hero-panel');
+  const value = button.dataset.copy || button.closest('.copy-field')?.querySelector('.copy-value')?.textContent?.trim();
+  if (!value) return;
+  const section = button.closest('.address-block, .hero-panel, .wifi-info');
   const status = section?.querySelector('.copy-status, .hero-copy-status');
 
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(button.dataset.copy);
+      await navigator.clipboard.writeText(value);
     } else {
       const field = document.createElement('textarea');
-      field.value = button.dataset.copy;
+      field.value = value;
       field.style.position = 'fixed';
       field.style.opacity = '0';
       document.body.append(field);

@@ -22,7 +22,7 @@
   </script>
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=0ba346fd0e">
+  <link rel="stylesheet" href="style.css?v=ce8a296ca5">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="복사했어요" data-copy-error="복사할 수 없어요. 주소를 길게 눌러 복사해 주세요.">
@@ -55,7 +55,7 @@
         </div>
         <nav class="hero-mobile-actions" aria-label="자주 찾는 안내">
           <a href="#checkin">체크인 <span aria-hidden="true">↗</span></a>
-          <a href="../ko.html#wifi">와이파이 <span aria-hidden="true">↗</span></a>
+          <a href="#wifi">와이파이 <span aria-hidden="true">↗</span></a>
           <a href="#delivery">배달원 대문 열기 <span aria-hidden="true">↗</span></a>
         </nav>
         <p class="hero-statement">잠시 멈추어,<br>쉬면서 머무는 곳.</p>
@@ -71,7 +71,7 @@
     <section class="essentials section-pad" id="essentials" aria-labelledby="essentials-title">
       <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">파우제 이용 안내</h2><p>도착 전부터 퇴실할 때까지, 필요한 내용을 상황별로 정리했습니다.</p></div></div>
       <nav class="quick-index" aria-label="숙소 안내"><div class="quick-group"><h3><span>01</span>도착 전</h3><a href="#address"><span>주소·지도</span><b aria-hidden="true">↗</b></a><a href="#transport"><span>교통·주차</span><b aria-hidden="true">↗</b></a><a href="#luggage"><span>체크인 전 짐 보관</span><b aria-hidden="true">↗</b></a><a href="#checkin"><span>셀프 체크인</span><b aria-hidden="true">↗</b></a></div>
-<div class="quick-group"><h3><span>02</span>머무는 동안</h3><a href="../ko.html#wifi"><span>와이파이</span><b aria-hidden="true">↗</b></a><a href="#facilities"><span>시설 사용</span><b aria-hidden="true">↗</b></a><a href="#delivery"><span>음식 배달·인터폰</span><b aria-hidden="true">↗</b></a><a href="#waste"><span>쓰레기 배출</span><b aria-hidden="true">↗</b></a></div></nav>
+<div class="quick-group"><h3><span>02</span>머무는 동안</h3><a href="#wifi"><span>와이파이</span><b aria-hidden="true">↗</b></a><a href="#facilities"><span>시설 사용</span><b aria-hidden="true">↗</b></a><a href="#delivery"><span>음식 배달·인터폰</span><b aria-hidden="true">↗</b></a><a href="#waste"><span>쓰레기 배출</span><b aria-hidden="true">↗</b></a></div></nav>
     </section>
 
     <section class="arrival section-pad" id="arrival" aria-labelledby="arrival-title">
@@ -131,8 +131,34 @@
     </section>
 
     <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
-      <div class="section-heading"><span class="section-index">04 / DURING YOUR STAY</span><div><h2 id="wifi-title">1층 와이파이</h2><p>숙소 안의 와이파이 안내문과 상세 가이드에서 연결 정보를 확인할 수 있어요.</p></div></div>
-      <div class="wifi-info"><a class="wifi-guide-link" href="../ko.html#wifi">와이파이 연결 정보 보기 <span aria-hidden="true">↗</span></a></div>
+      <div class="section-heading"><span class="section-index">04 / DURING YOUR STAY</span><div><h2 id="wifi-title">1층 와이파이</h2><p>아래 연결 정보를 복사하거나 객실의 QR 안내문을 스캔하세요.</p></div></div>
+      <div class="wifi-info">
+        <div class="copy-fields" data-copied="복사했어요." data-copy-manual="텍스트를 선택했어요. 기기의 복사 메뉴를 이용해 주세요.">
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">5 GHz</p>
+              <p class="copy-value">SK_WiFiGIGA4D44_5G</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="복사 · 5 GHz" hidden>복사</button>
+          </div>
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">2.4 GHz</p>
+              <p class="copy-value">SK_WiFiGIGA4D44_2.4G</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="복사 · 2.4 GHz" hidden>복사</button>
+          </div>
+          <div class="copy-field">
+            <div>
+              <p class="copy-label">Wi-Fi 비밀번호</p>
+              <p class="copy-value">IUJ18@4371</p>
+            </div>
+            <button class="copy-button" type="button" aria-label="복사 · Wi-Fi 비밀번호" hidden>복사</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+        <details class="wifi-qr-view"><summary>Wi-Fi QR 코드 보기 <span aria-hidden="true">⌄</span></summary><img src="../assets/home/wifi-1f.jpg" width="1080" height="1527" alt="파우제 1층 Wi-Fi 연결 QR 안내문" loading="lazy"><p>다른 기기로 이 화면을 스캔하거나, 객실에 붙은 QR 안내문을 이용해 주세요.</p></details>
+      </div>
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
