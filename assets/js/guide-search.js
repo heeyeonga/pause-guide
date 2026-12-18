@@ -1,27 +1,57 @@
 import './room-gallery.js';
 
+const quickLinks = document.querySelector('#quick-links');
+const winterCard = document.querySelector('.winter-card');
+if (quickLinks && winterCard) winterCard.before(quickLinks);
+
+const languageLinks = [...document.querySelectorAll('.language-options a')];
+function keepGuideSectionOnLanguageChange() {
+  for (const link of languageLinks) {
+    const path = link.getAttribute('href').split('#')[0];
+    link.href = `${path}${location.hash}`;
+  }
+}
+keepGuideSectionOnLanguageChange();
+window.addEventListener('hashchange', keepGuideSectionOnLanguageChange);
+
 const deliveryPanel = document.querySelector('#delivery-apps');
 if (deliveryPanel) {
   const notices = {
     ko: {
       title: '배달 주문 전 확인',
-      message: '주택 대문은 잠겨 있어요. 배달원이 벨을 누르면 숙소 인터폰의 문 열기 버튼을 눌러 대문을 열어 주세요. 열어 주지 않으면 배달원이 안으로 들어와 음식을 전달할 수 없어요.',
-      guide: '인터폰 사용법은 숙소에 비치된 안내문을 확인해 주세요.',
+      message: '주택 대문은 잠겨 있어요. 열어 주지 않으면 배달원이 안으로 들어와 음식을 전달할 수 없어요.',
+      steps: ['벨이 울리면 인터폰 화면에서 배달원인지 확인하세요.', '화면 왼쪽 은색 인터폰의 위쪽 큰 버튼을 눌러 주택 대문을 열어 주세요.'],
+      photoAlt: '실내 인터폰. 화면 왼쪽 은색 장치의 위쪽 큰 버튼에 열린 자물쇠 그림이 있습니다.',
+      photoLink: '실내 인터폰 사진 크게 보기',
+      photoCaption: '실내 인터폰 · 사진을 눌러 크게 볼 수 있어요.',
+      guide: '인터폰 안내문 크게 보기',
     },
     en: {
       title: 'Before ordering delivery',
-      message: 'The house gate is locked. When the delivery rider rings the bell, press the door release button on the intercom inside the accommodation. Otherwise, the rider cannot enter to hand over your food.',
-      guide: 'Please check the intercom instructions provided in the accommodation.',
+      message: 'The house gate is locked. The rider cannot enter to hand over your food until you open it.',
+      steps: ['When the bell rings, check the intercom screen to confirm the rider.', 'Press the large top button on the silver intercom to the left of the screen to open the house gate.'],
+      photoAlt: 'Indoor intercom. The large top button on the silver unit to the left of the screen has an unlocked padlock icon.',
+      photoLink: 'Enlarge the indoor intercom photo',
+      photoCaption: 'Indoor intercom · tap the photo to enlarge it.',
+      guide: 'View the intercom sign',
     },
     'zh-Hans': {
       title: '点外卖前请注意',
-      message: '住宅大门是锁着的。外卖员按门铃后，请按房内对讲机上的开门按钮打开大门。否则，外卖员无法进入送餐。',
-      guide: '对讲机的使用方法请查看房内的说明。',
+      message: '住宅大门是锁着的。不开门的话，外卖员无法进入送餐。',
+      steps: ['门铃响时，先通过室内对讲机屏幕确认外卖员。', '按屏幕左侧银色对讲机上方的大按钮打开住宅大门。'],
+      photoAlt: '室内对讲机。屏幕左侧银色装置上方的大按钮带有开锁图标。',
+      photoLink: '放大室内对讲机照片',
+      photoCaption: '室内对讲机 · 点击照片可放大查看。',
+      guide: '查看对讲机说明图',
     },
     ja: {
       title: 'デリバリー注文前にご確認ください',
-      message: '建物の門は施錠されています。配達員が呼び鈴を鳴らしたら、室内インターホンの解錠ボタンを押して門を開けてください。開けないと配達員は中に入れず、料理をお渡しできません。',
-      guide: 'インターホンの使い方は室内の案内をご確認ください。',
+      message: '建物の門は施錠されています。開けないと配達員は中に入れず、料理をお渡しできません。',
+      steps: ['呼び出し音が鳴ったら、室内インターホンの画面で配達員を確認してください。', '画面左側の銀色のインターホンにある上の大きなボタンを押して門を開けてください。'],
+      photoAlt: '室内インターホン。画面左側の銀色の装置にある上の大きなボタンには解錠マークがあります。',
+      photoLink: '室内インターホンの写真を拡大',
+      photoCaption: '室内インターホン · 写真をタップすると拡大できます。',
+      guide: 'インターホンの案内を見る',
     },
   };
   const notice = notices[document.documentElement.lang] ?? notices.en;
@@ -31,10 +61,32 @@ if (deliveryPanel) {
   title.textContent = notice.title;
   const message = document.createElement('p');
   message.textContent = notice.message;
-  const guide = document.createElement('p');
+  const steps = document.createElement('ol');
+  steps.className = 'delivery-gate-steps';
+  steps.replaceChildren(...notice.steps.map((step) => {
+    const item = document.createElement('li');
+    item.textContent = step;
+    return item;
+  }));
+  const photo = document.createElement('figure');
+  photo.className = 'delivery-gate-photo';
+  const photoView = document.createElement('a');
+  photoView.href = 'assets/guide/indoor-intercom.webp';
+  photoView.setAttribute('aria-label', notice.photoLink);
+  const image = document.createElement('img');
+  image.src = 'assets/guide/indoor-intercom.webp';
+  image.alt = notice.photoAlt;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  const caption = document.createElement('figcaption');
+  caption.textContent = notice.photoCaption;
+  photoView.append(image);
+  photo.append(photoView, caption);
+  const guide = document.createElement('a');
   guide.className = 'delivery-gate-guide';
-  guide.textContent = notice.guide;
-  box.append(title, message, guide);
+  guide.href = 'assets/guide/intercom-gate-sign.webp';
+  guide.textContent = `${notice.guide} ↗`;
+  box.append(title, message, steps, photo, guide);
   deliveryPanel.querySelector('h2')?.after(box);
 }
 
