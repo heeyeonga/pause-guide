@@ -1694,3 +1694,136 @@ html:has(.guest-page) {
   .home-page #facilities .manual-links .manual-label { font-size: 1.04rem; }
 }
 
+/* Nearby recommendations and help complete the guest guide. */
+.nearby-page .nearby-heading {
+  margin-block: clamp(2.25rem, 6vw, 5rem) clamp(3rem, 6vw, 5.5rem);
+  padding-top: 0;
+  border-top: 0;
+}
+.nearby-page .nearby-heading .location {
+  margin-bottom: 1.2rem;
+  color: #696358;
+}
+.nearby-page .nearby-heading h1 {
+  max-width: 18ch;
+  font-family: inherit;
+  font-size: clamp(2.7rem, 5vw, 4.4rem);
+  font-weight: 520;
+  letter-spacing: -.065em;
+  line-height: 1.17;
+}
+.nearby-page .nearby-section { margin-block: 0 clamp(3.5rem, 7vw, 6rem); }
+.nearby-page .nearby-section h2 {
+  margin-bottom: 1.35rem;
+  font-family: inherit;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 550;
+  letter-spacing: -.05em;
+  line-height: 1.25;
+}
+.nearby-page .place {
+  padding: 1.25rem 0 1.45rem;
+  border-top: 1px solid #c9c5bb;
+  background: transparent;
+}
+.nearby-page .place:last-child { border-bottom: 1px solid #c9c5bb; }
+.nearby-page .place h3 {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+}
+.nearby-page .place p { max-width: 56ch; color: #62645e; line-height: 1.78; }
+.nearby-page .place .winter-date { color: #4f594f; font-size: .85rem; }
+.nearby-page .place .place-name { color: #696358; }
+.nearby-page .place-links { gap: .15rem 1.25rem; }
+.nearby-page .place-link { min-height: 2.5rem; font-size: .87rem; }
+.nearby-page .place-link span[aria-hidden] { display: none; }
+.nearby-page .place-link::after { content: "→"; }
+.nearby-page .winter-places {
+  padding-top: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid #c9c5bb;
+}
+.nearby-page .winter-places .location { color: #696358; }
+
+.home-page:has(#help:target) > .welcome-photo,
+.home-page:has(#help:target) > main > :not(#help) { display: none; }
+.home-page:has(#help:target) .site-header { border-bottom: 1px solid var(--line); }
+.home-page #help {
+  max-width: 53rem;
+  margin-inline: auto;
+}
+.home-page:has(#help:target) #help {
+  min-height: calc(100dvh - 10rem);
+  margin-top: 1.8rem;
+  scroll-margin-top: 9rem;
+}
+.home-page #help h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.3rem);
+  font-family: inherit;
+  font-size: clamp(2.7rem, 5vw, 4.4rem);
+  font-weight: 520;
+  letter-spacing: -.065em;
+  line-height: 1.13;
+}
+.home-page #help .faq {
+  border: 0;
+  border-top: 1px solid #c9c5bb;
+  border-bottom: 1px solid #c9c5bb;
+  border-radius: 0;
+  background: transparent;
+}
+.home-page #help .faq > .fold + .fold { border-top-color: #c9c5bb; }
+.home-page #help .faq summary {
+  min-height: 4.5rem;
+  padding: 1rem .2rem;
+  font-size: clamp(1rem, 1.7vw, 1.16rem);
+  font-weight: 610;
+  line-height: 1.5;
+}
+.home-page #help .faq p {
+  max-width: 63ch;
+  padding: 0 1.6rem 1.35rem .2rem;
+  color: #62645e;
+  line-height: 1.8;
+}
+.home-page #help .contact-panel {
+  margin-top: clamp(2.2rem, 5vw, 3.5rem);
+  padding: 1.2rem 0 0;
+  border-top: 1px solid #c9c5bb;
+  border-radius: 0;
+  background: transparent;
+}
+.home-page #help .contact-panel h3 { font-size: 1.25rem; font-weight: 620; }
+.home-page #help .contact-panel p { max-width: 56ch; line-height: 1.8; }
+
+@media (min-width: 801px) {
+  .nearby-page .nearby-section:not(.winter-places) {
+    display: grid;
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .nearby-page .nearby-section:not(.winter-places) h2 { grid-column: 1; grid-row: 1 / span 2; }
+  .nearby-page .nearby-section:not(.winter-places) .place { grid-column: 2; }
+  .nearby-page .winter-places .place {
+    display: grid;
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .nearby-page .winter-places .place h3 { grid-column: 1; grid-row: 1; }
+  .nearby-page .winter-places .place > :not(h3) { grid-column: 2; }
+}
+
+@media (max-width: 700px) {
+  .nearby-page .nearby-heading { margin-block: 2.2rem 3rem; }
+  .nearby-page .nearby-heading h1 { font-size: clamp(2.35rem, 9.5vw, 3.1rem); }
+  .nearby-page .nearby-section { margin-bottom: 3.5rem; }
+  .nearby-page .nearby-section h2 { font-size: clamp(1.8rem, 7vw, 2.25rem); }
+  .home-page:has(#help:target) #help { margin-top: 1.2rem; }
+}
+
+@media (hover: none) {
+  .home-page #help .faq summary:hover { background: transparent; }
+}
+
