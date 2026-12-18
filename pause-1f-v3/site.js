@@ -1,3 +1,9 @@
+document.addEventListener('click', (event) => {
+  const languageLink = event.target.closest('a[data-site-language]');
+  if (!languageLink) return;
+  try { localStorage.setItem('pause-1f-language', languageLink.dataset.siteLanguage); } catch (_) {}
+});
+
 document.addEventListener('click', async (event) => {
   const button = event.target.closest('.copy-button');
   if (!button) return;

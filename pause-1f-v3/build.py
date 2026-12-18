@@ -14,6 +14,20 @@ KOREAN_ADDRESS = "서울특별시 동대문구 천호대로29가길 38-2, 1층"
 ENGLISH_ADDRESS = "1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea"
 NAVER_MAP = "https://map.naver.com/p/search/" + quote(KOREAN_ADDRESS.split(",")[0])
 GOOGLE_MAP = "https://www.google.com/maps/search/?api=1&query=" + quote(KOREAN_ADDRESS.split(",")[0])
+LANGUAGE_ROUTER = """<script>
+  (() => {
+    // The shared directory URL chooses a language; explicit page URLs do not.
+    if (!location.pathname.endsWith('/')) return;
+    const pages = { ko: 'index.html', en: 'en.html', ja: 'ja.html', zh: 'zh-cn.html' };
+    let language;
+    try { language = localStorage.getItem('pause-1f-language'); } catch (_) {}
+    if (!Object.prototype.hasOwnProperty.call(pages, language)) {
+      const primary = (navigator.language || 'en').toLowerCase().split('-')[0];
+      language = Object.prototype.hasOwnProperty.call(pages, primary) ? primary : 'en';
+    }
+    if (language !== 'ko') location.replace(pages[language] + location.search + location.hash);
+  })();
+  </script>"""
 
 
 def build(code, c):
@@ -23,7 +37,7 @@ def build(code, c):
     filename = c["file"]
     guide = "../" + c["guide"]
     language_options = "\n".join(
-        f'<a href="{value["file"]}" lang="{value["lang"]}" hreflang="{value["lang"]}"'
+        f'<a href="{value["file"]}" lang="{value["lang"]}" hreflang="{value["lang"]}" data-site-language="{key}"'
         + (' aria-current="page"' if key == code else "")
         + f'>{escape(value["name"])}</a>'
         for key, value in COPY.items()
@@ -72,6 +86,7 @@ def build(code, c):
   <meta name="theme-color" content="#f3efe7">
   <meta name="robots" content="noindex, nofollow">
   <title>{t("title")}</title>
+  {LANGUAGE_ROUTER if code == "ko" else ""}
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
