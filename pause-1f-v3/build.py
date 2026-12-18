@@ -37,16 +37,26 @@ def build(code, c):
     address_html = escape(KOREAN_ADDRESS).replace(
         "38-2, 1층", '<span class="nowrap">38-2, 1층</span>'
     )
-    quick_items = [
-        ("address", "quick_address"), ("checkin", "quick_checkin"),
-        ("transport", "quick_transport"), ("luggage", "quick_luggage"),
-        ("wifi", "quick_wifi"), ("facilities", "quick_facilities"),
-        ("delivery", "quick_delivery"), ("waste", "quick_waste"),
-        ("checkout", "quick_checkout"),
+    quick_groups = [
+        ("quick_before", [
+            ("address", "quick_address"), ("transport", "quick_transport"),
+            ("luggage", "quick_luggage"), ("checkin", "quick_checkin"),
+        ]),
+        ("quick_during", [
+            ("wifi", "quick_wifi"), ("facilities", "quick_facilities"),
+            ("delivery", "quick_delivery"), ("waste", "quick_waste"),
+        ]),
+        ("quick_departure", [("checkout", "quick_checkout")]),
     ]
     quick_links = "\n".join(
-        f'<a href="{guide + "#wifi" if target == "wifi" else "#" + target}"><span>{number:02}</span><strong>{t(key)}</strong><b aria-hidden="true">↗</b></a>'
-        for number, (target, key) in enumerate(quick_items, 1)
+        '<div class="quick-group">'
+        + f'<h3><span>{group_number:02}</span>{t(group_key)}</h3>'
+        + ''.join(
+            f'<a href="{guide + "#wifi" if target == "wifi" else "#" + target}"><span>{t(key)}</span><b aria-hidden="true">↗</b></a>'
+            for target, key in items
+        )
+        + '</div>'
+        for group_number, (group_key, items) in enumerate(quick_groups, 1)
     )
     return f'''<!doctype html>
 <html lang="{t("lang")}">
@@ -82,9 +92,9 @@ def build(code, c):
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-photo"><img src="assets/hero.webp" width="1600" height="1200" alt="{t("alt_overview")}" fetchpriority="high"><span>PAUSE 1F · SEOUL</span></div>
+      <div class="hero-photo"><img src="assets/hero.webp" width="1600" height="1200" alt="{t("alt_overview")}" fetchpriority="high"><span>PAUSE 1F <i aria-hidden="true">/</i> SEOUL</span></div>
       <div class="hero-panel">
-        <p class="eyebrow">PRIVATE STAY <span>·</span> DONGDAEMUN</p>
+        <p class="eyebrow">SEOUL <span>/</span> DONGDAEMUN <span>/</span> 1F</p>
         <h1 id="hero-title">PAUSE <small>{t("brand_korean")}</small></h1>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
         <div class="hero-actions">
@@ -192,9 +202,9 @@ def build(code, c):
       </div>
     </section>
 
-    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">10 / {t("guide_kicker")}</span><div><h2 id="more-title">{t("help_title")}</h2><p>{t("help_text")}</p><a class="full-guide-link" href="{guide}">{t("full_guide")} <span aria-hidden="true">↗</span></a><p class="host-note">{t("message_host")}</p></div></section>
+    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">10 / {t("guide_kicker")}</span><div><h2 id="more-title">{t("help_title")}</h2><p>{t("help_text")}</p><a class="full-guide-link" href="#essentials">{t("back_to_guide")} <span aria-hidden="true">↑</span></a></div></section>
   </main>
-  <footer><a class="footer-brand" href="#top">PAUSE <small>1F · SEOUL</small></a><span>{t("version").replace("V2", "V3")}</span><div><a href="../pause-1f-v2/{filename}">{t("compare_v2")}</a><a href="{guide}">{t("old_site")}</a></div></footer>
+  <footer><a class="footer-brand" href="#top">PAUSE <small>1F · SEOUL</small></a><span>1F · DONGDAEMUN · SEOUL</span></footer>
 </body>
 </html>
 '''
