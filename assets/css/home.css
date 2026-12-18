@@ -1229,3 +1229,231 @@ html:has(.guest-page) {
 @media (max-width: 365px) {
   .wrap { width: calc(100% - 1.75rem); }
 }
+
+/* Home composition: the space itself supplies the visual identity. */
+.home-page .welcome-photo {
+  left: 52%;
+  width: 48%;
+  background: #e9e5db url("../home/gallery/overview-v2-1-1600.webp") center / cover no-repeat;
+}
+.home-page .welcome-photo .hero-photo { display: none; }
+.home-page .welcome {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  padding-right: 3.5rem;
+}
+.home-page .welcome-heading { max-width: 35rem; }
+.home-page .location {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.35rem;
+  color: #696358;
+  font-size: .75rem;
+  letter-spacing: .11em;
+}
+.home-page .location::before {
+  width: 1.8rem;
+  height: 1px;
+  background: #8c8172;
+  content: "";
+}
+.home-page .welcome h1 {
+  font-family: inherit;
+  font-size: clamp(4.2rem, 7.1vw, 6.8rem);
+  font-weight: 520;
+  letter-spacing: -.085em;
+  line-height: 1.05;
+}
+.home-page .welcome-intro {
+  max-width: 31rem;
+  margin-top: 1.55rem;
+  color: #535751;
+  font-size: clamp(.99rem, 1.35vw, 1.08rem);
+  line-height: 1.85;
+}
+.home-page .stay-times {
+  gap: .4rem 1.6rem;
+  margin-top: 2.2rem;
+  padding-top: 1rem;
+  border-color: #c9c5bb;
+}
+.home-page .stay-times dt { color: #696358; }
+.home-page .seoul-weather { margin-top: 1.15rem; }
+.home-page .weather-strip {
+  min-height: 2.5rem;
+  margin-top: .15rem;
+  padding: 0;
+  border: 0;
+}
+
+.home-page .quick-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .83fr);
+  grid-template-areas:
+    "title shortcuts"
+    "intro shortcuts"
+    "search shortcuts"
+    "results shortcuts"
+    "stages shortcuts";
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: 0 clamp(2.5rem, 7vw, 7rem);
+  margin-top: 0;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  border-top: 1px solid #c9c5bb;
+  border-bottom: 1px solid #c9c5bb;
+  background: transparent;
+  color: #282b28;
+}
+.home-page .quick-links h2 {
+  grid-area: title;
+  font-family: inherit;
+  font-size: clamp(2.1rem, 3.7vw, 3.45rem);
+  font-weight: 520;
+  letter-spacing: -.055em;
+}
+.home-page .quick-links-intro { grid-area: intro; color: #62645e; }
+.home-page .guide-search:not([hidden]) {
+  grid-area: search;
+  margin-top: 1.7rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #777970;
+  border-radius: 0;
+  background: transparent;
+}
+.home-page .guide-search input { padding-inline: .1rem; }
+.home-page .guide-search button {
+  border: 0;
+  border-radius: 0;
+  background: #323c34;
+  color: #fff;
+}
+.home-page .guide-search button:hover { background: #19271e; }
+.home-page .guide-search-results { grid-area: results; }
+.home-page .guide-search-results p { color: #62645e; }
+.home-page .guide-search-results a { color: #263b31; border-top-color: #c9c5bb; }
+.home-page .guide-search-results a:hover { background: #e9e7df; }
+.home-page .stay-stages {
+  grid-area: stages;
+  gap: 0;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid #c9c5bb;
+}
+.home-page .stay-stage,
+.home-page .stay-stages li:first-child .stay-stage {
+  min-height: 6.25rem;
+  gap: 1rem;
+  padding: 1.25rem .15rem;
+  border: 0;
+  border-bottom: 1px solid #c9c5bb;
+  border-radius: 0;
+  background: transparent;
+  color: #282b28;
+}
+.home-page .stay-stage:hover,
+.home-page .stay-stages li:first-child .stay-stage:hover { background: #e9e7df; }
+.home-page .stay-stage-icon { display: none; }
+.home-page .stay-stages li::before {
+  position: absolute;
+  margin-top: 1.35rem;
+  color: #837a6f;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  content: "0" counter(stay-stage);
+}
+.home-page .stay-stages { counter-reset: stay-stage; }
+.home-page .stay-stages li { position: relative; counter-increment: stay-stage; }
+.home-page .stay-stage-copy { padding-left: 2.2rem; }
+.home-page .stay-stage-copy strong { font-size: clamp(1.1rem, 1.7vw, 1.3rem); font-weight: 650; }
+.home-page .stay-stage-copy span { color: #62645e; }
+.home-page .stay-stage-arrow { color: #696358; }
+.home-page .guide-shortcuts {
+  grid-area: shortcuts;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 0;
+  border-top: 1px solid #c9c5bb;
+}
+.home-page .guide-shortcuts a {
+  justify-content: space-between;
+  min-height: 4.15rem;
+  padding: .75rem .2rem;
+  border: 0;
+  border-bottom: 1px solid #c9c5bb;
+  border-radius: 0;
+  color: #282b28;
+  font-size: .97rem;
+  font-weight: 550;
+  text-align: left;
+}
+.home-page .guide-shortcuts a::after { color: #79786f; font-size: 1.1rem; content: "↗"; }
+.home-page .guide-shortcuts a:hover { background: #e9e7df; }
+.home-page .guide-shortcuts svg { display: none; }
+.home-page .quick-links a:focus-visible { outline-color: #263b31; outline-offset: -2px; }
+
+.home-page .room-tour.section { margin-top: clamp(4rem, 7vw, 6.5rem); }
+.home-page .room-tour h2 {
+  margin-bottom: 1.3rem;
+  font-family: inherit;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 520;
+  letter-spacing: -.06em;
+}
+.home-page .room-tour-link .hero-photo { aspect-ratio: 1.9; object-position: center 60%; }
+.home-page .room-tour-caption { padding: .95rem 0 1.5rem; border-bottom: 1px solid #c9c5bb; }
+.home-page .room-tour-caption strong { font-size: 1rem; font-weight: 580; }
+.home-page .room-gallery { gap: 2.1rem 1rem; margin-top: 2rem; }
+.home-page .room-gallery a { height: auto; }
+.home-page .room-gallery img { aspect-ratio: 4 / 5; }
+.home-page .room-gallery li:nth-child(n+4) img { aspect-ratio: 1.22; }
+.home-page .room-gallery-caption { min-height: 3.5rem; padding: .75rem 0 .65rem; }
+.home-page .room-gallery-caption strong { font-size: .96rem; font-weight: 590; }
+
+@media (max-width: 700px) {
+  .home-page { --cover-height: clamp(17.5rem, 82vw, 24rem); }
+  .home-page .welcome-photo {
+    top: 4.45rem;
+    left: 0;
+    width: 100%;
+    background-image: url("../home/gallery/overview-v2-1-800.webp");
+    background-position: center 55%;
+  }
+  .home-page .welcome {
+    position: relative;
+    display: block;
+    padding: calc(var(--cover-height) - 2.15rem) 0 2.4rem;
+  }
+  .home-page .welcome-heading {
+    position: relative;
+    width: calc(100% - 1.2rem);
+    padding: 1.45rem 1.15rem 0 0;
+    background: var(--paper);
+  }
+  .home-page .location { margin-bottom: .8rem; font-size: .69rem; }
+  .home-page .welcome h1 { font-size: clamp(3.9rem, 15vw, 5.35rem); }
+  .home-page .welcome-intro { margin-top: 1rem; font-size: 1rem; }
+  .home-page .stay-times { margin-top: 1.55rem; }
+  .home-page .seoul-weather { margin-top: 1rem; }
+  .home-page .quick-links {
+    display: block;
+    padding: 2rem 0 2.2rem;
+  }
+  .home-page .quick-links h2 { font-size: clamp(1.9rem, 8vw, 2.45rem); }
+  .home-page .guide-search:not([hidden]) { margin-top: 1.3rem; }
+  .home-page .stay-stages { margin-top: 2rem; }
+  .home-page .stay-stage,
+  .home-page .stay-stages li:first-child .stay-stage { min-height: 5.6rem; padding-block: 1rem; }
+  .home-page .stay-stages li::before { margin-top: 1.15rem; }
+  .home-page .guide-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; }
+  .home-page .guide-shortcuts li:nth-child(odd) { border-right: 1px solid #c9c5bb; }
+  .home-page .guide-shortcuts a { min-height: 3.55rem; padding-inline: .45rem; font-size: .88rem; }
+  .home-page .guide-shortcuts a::after { display: none; }
+  .home-page .room-tour.section { margin-top: 4rem; }
+  .home-page .room-tour-link .hero-photo { aspect-ratio: 1.23; }
+  .home-page .room-gallery { gap: 1.5rem .7rem; margin-top: 1.55rem; }
+  .home-page .room-gallery img { aspect-ratio: 4 / 5; }
+  .home-page .room-gallery li:nth-child(n+4) img { aspect-ratio: 1; }
+  .home-page .room-gallery-caption { min-height: 3.6rem; }
+}
+
