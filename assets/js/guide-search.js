@@ -21,36 +21,36 @@ if (deliveryPanel) {
       title: '배달 주문 전 확인',
       message: '주택 대문은 잠겨 있어요. 열어 주지 않으면 배달원이 안으로 들어와 음식을 전달할 수 없어요.',
       steps: ['벨이 울리면 인터폰 화면에서 배달원인지 확인하세요.', '화면 왼쪽 은색 인터폰의 위쪽 큰 버튼을 눌러 주택 대문을 열어 주세요.'],
-      photoAlt: '실내 인터폰. 화면 왼쪽 은색 장치의 위쪽 큰 버튼에 열린 자물쇠 그림이 있습니다.',
+      photoAlt: '실내 인터폰 위 벽면에 대문 안내문이 붙어 있는 합성 사진. 화면 왼쪽 은색 장치의 위쪽 큰 버튼에 열린 자물쇠 그림이 있습니다.',
       photoLink: '실내 인터폰 사진 크게 보기',
-      photoCaption: '실내 인터폰 · 사진을 눌러 크게 볼 수 있어요.',
+      photoCaption: '인터폰과 위쪽 안내문 · 사진을 눌러 크게 볼 수 있어요.',
       guide: '인터폰 안내문 크게 보기',
     },
     en: {
       title: 'Before ordering delivery',
       message: 'The house gate is locked. The rider cannot enter to hand over your food until you open it.',
       steps: ['When the bell rings, check the intercom screen to confirm the rider.', 'Press the large top button on the silver intercom to the left of the screen to open the house gate.'],
-      photoAlt: 'Indoor intercom. The large top button on the silver unit to the left of the screen has an unlocked padlock icon.',
+      photoAlt: 'Composite photo showing the main gate sign above the indoor intercom. The top button on the silver unit to the left of the screen has an unlocked padlock icon.',
       photoLink: 'Enlarge the indoor intercom photo',
-      photoCaption: 'Indoor intercom · tap the photo to enlarge it.',
+      photoCaption: 'Intercom and sign above it · tap the photo to enlarge.',
       guide: 'View the intercom sign',
     },
     'zh-Hans': {
       title: '点外卖前请注意',
       message: '住宅大门是锁着的。不开门的话，外卖员无法进入送餐。',
       steps: ['门铃响时，先通过室内对讲机屏幕确认外卖员。', '按屏幕左侧银色对讲机上方的大按钮打开住宅大门。'],
-      photoAlt: '室内对讲机。屏幕左侧银色装置上方的大按钮带有开锁图标。',
+      photoAlt: '合成照片：大门说明牌贴在室内对讲机上方。屏幕左侧银色装置上方的大按钮带有开锁图标。',
       photoLink: '放大室内对讲机照片',
-      photoCaption: '室内对讲机 · 点击照片可放大查看。',
+      photoCaption: '室内对讲机和上方说明牌 · 点击照片可放大。',
       guide: '查看对讲机说明图',
     },
     ja: {
       title: 'デリバリー注文前にご確認ください',
       message: '建物の門は施錠されています。開けないと配達員は中に入れず、料理をお渡しできません。',
       steps: ['呼び出し音が鳴ったら、室内インターホンの画面で配達員を確認してください。', '画面左側の銀色のインターホンにある上の大きなボタンを押して門を開けてください。'],
-      photoAlt: '室内インターホン。画面左側の銀色の装置にある上の大きなボタンには解錠マークがあります。',
+      photoAlt: '合成写真：室内インターホンの上に門の案内板が貼られています。画面左側の銀色の装置にある上の大きなボタンには解錠マークがあります。',
       photoLink: '室内インターホンの写真を拡大',
-      photoCaption: '室内インターホン · 写真をタップすると拡大できます。',
+      photoCaption: 'インターホンと上の案内板 · タップして拡大できます。',
       guide: 'インターホンの案内を見る',
     },
   };
@@ -71,10 +71,10 @@ if (deliveryPanel) {
   const photo = document.createElement('figure');
   photo.className = 'delivery-gate-photo';
   const photoView = document.createElement('a');
-  photoView.href = 'assets/guide/indoor-intercom.webp';
+  photoView.href = 'assets/guide/intercom-with-sign.webp';
   photoView.setAttribute('aria-label', notice.photoLink);
   const image = document.createElement('img');
-  image.src = 'assets/guide/indoor-intercom.webp';
+  image.src = 'assets/guide/intercom-with-sign.webp';
   image.alt = notice.photoAlt;
   image.loading = 'lazy';
   image.decoding = 'async';

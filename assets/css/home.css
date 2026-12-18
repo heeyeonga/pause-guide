@@ -450,9 +450,8 @@ html:has(.guest-page) {
 .delivery-gate-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 8 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: center 48%;
   border-radius: var(--control-radius);
 }
 .delivery-gate-photo figcaption {
