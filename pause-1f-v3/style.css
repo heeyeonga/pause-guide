@@ -415,20 +415,14 @@ footer>span{letter-spacing:.1em}
   .airport-block,.luggage-block{margin-top:3.2rem}
 }
 
-/* Section numbers sit above their titles throughout the desktop guide. */
+/* One desktop reading edge for arrival, luggage, and the later guide sections. */
 @media(min-width:901px){
-  .section-heading,.more-guide{row-gap:.85rem}
-  .section-heading>.section-index,.more-guide>.section-index{grid-column:2;grid-row:1}
-  .section-heading>div,.more-guide>div{grid-column:2;grid-row:2}
+  .section-heading,.checkin-body,.wifi-info,.facility-guides,.daily-grid,.checkout-body{width:100%;max-width:54rem;margin-left:auto;margin-right:auto}
+  .section-heading{display:block}
+  .section-heading h2{margin-top:.85rem}
   .section-heading p{margin-top:.65rem}
-}
-
-/* The luggage note uses the same desktop text column as the later sections. */
-@media(min-width:901px){
-  .luggage-block{max-width:none;grid-template-columns:minmax(11rem,27%) minmax(0,1fr) minmax(13rem,.72fr);column-gap:2rem}
-  .luggage-block>div{grid-column:2}
-  .luggage-block>img{grid-column:3}
-}
-@media(min-width:901px) and (max-width:1100px){
-  .luggage-block{grid-template-columns:minmax(9rem,23%) minmax(0,1fr) minmax(13rem,.72fr)}
+  .luggage-block{grid-template-columns:minmax(0,1fr) minmax(13rem,.72fr);gap:2.5rem}
+  .more-guide{display:block}
+  .more-guide>.section-index,.more-guide>div{display:block;max-width:54rem;margin-left:auto;margin-right:auto}
+  .more-guide h2{margin-top:.85rem}
 }
