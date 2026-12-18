@@ -9,6 +9,7 @@ document.addEventListener('click', (event) => {
 const guideLabels = {
   ko: {
     browse: '필요한 정보 찾기', before: '도착 전', during: '머무는 동안', departure: '퇴실·도움',
+    gateShortcut: '대문 열기',
     address: '주소·지도', transport: '지하철·도보', airport: '공항에서 오는 길', parking: '주차',
     luggage: '체크인 전 짐 보관', checkin: '셀프 체크인', wifi: '와이파이',
     facilities: '냉난방·가전', delivery: '음식 배달·인터폰', waste: '쓰레기 배출',
@@ -16,6 +17,7 @@ const guideLabels = {
   },
   en: {
     browse: 'Find what you need', before: 'Before arrival', during: 'During your stay', departure: 'Check-out & help',
+    gateShortcut: 'Open gate',
     address: 'Address & maps', transport: 'Subway & walk', airport: 'From the airport', parking: 'Parking',
     luggage: 'Luggage before check-in', checkin: 'Self check-in', wifi: 'Wi-Fi',
     facilities: 'Heating, cooling & appliances', delivery: 'Delivery & intercom', waste: 'Waste disposal',
@@ -23,6 +25,7 @@ const guideLabels = {
   },
   ja: {
     browse: '案内から探す', before: '到着前', during: '滞在中', departure: 'チェックアウト・相談',
+    gateShortcut: '門を開ける',
     address: '住所・地図', transport: '地下鉄・徒歩', airport: '空港からのアクセス', parking: '駐車場',
     luggage: 'チェックイン前の荷物', checkin: 'セルフチェックイン', wifi: 'Wi-Fi',
     facilities: '冷暖房・家電', delivery: '出前・インターホン', waste: 'ゴミ出し',
@@ -30,6 +33,7 @@ const guideLabels = {
   },
   zh: {
     browse: '查找所需信息', before: '抵达前', during: '入住期间', departure: '退房与帮助',
+    gateShortcut: '开大门',
     address: '地址与地图', transport: '地铁与步行', airport: '从机场前往', parking: '停车',
     luggage: '入住前行李寄存', checkin: '自助入住', wifi: 'Wi-Fi',
     facilities: '空调、暖气与电器', delivery: '外卖与室内对讲机', waste: '垃圾分类',
@@ -78,6 +82,11 @@ if (guideIndex) {
   }
   const headerLink = document.querySelector('.nav-guide');
   if (headerLink) headerLink.firstChild.textContent = `${labels.browse} `;
+  const gateShortcut = document.querySelector('.hero-mobile-actions a[href="#delivery"]');
+  if (gateShortcut) {
+    gateShortcut.setAttribute('aria-label', gateShortcut.textContent.trim());
+    gateShortcut.firstChild.textContent = `${labels.gateShortcut} `;
+  }
 }
 
 for (const button of document.querySelectorAll('.wifi-info .copy-button, .delivery-app-address .copy-button')) button.hidden = false;
