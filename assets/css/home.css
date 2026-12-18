@@ -1457,3 +1457,161 @@ html:has(.guest-page) {
   .home-page .room-gallery-caption { min-height: 3.6rem; }
 }
 
+/* Guest journey: keep the arrival facts easy to scan on any screen. */
+.home-page .stay-view > h1 {
+  margin: .1rem 0 clamp(1.5rem, 3vw, 2.25rem);
+  font-family: inherit;
+  font-size: clamp(2.7rem, 5vw, 4.4rem);
+  font-weight: 520;
+  letter-spacing: -.065em;
+  line-height: 1.13;
+}
+.home-page .stay-view .arrival-back {
+  margin-block: 1.1rem .45rem;
+  color: #696358;
+  font-size: .88rem;
+}
+.home-page .arrival-overview {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.home-page .arrival-overview .checkin-schedule { gap: 0 1.5rem; }
+.home-page .arrival-overview .checkin-schedule > div {
+  min-width: 0;
+  padding: 1rem 0 1.35rem;
+  border-top: 1px solid #c9c5bb;
+}
+.home-page .arrival-overview .checkin-schedule dt {
+  color: #696358;
+  font-size: .87rem;
+  line-height: 1.45;
+}
+.home-page .arrival-overview time {
+  font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+  font-weight: 590;
+}
+.home-page .arrival-overview .checkin-day { color: #696358; }
+.home-page .arrival-topic,
+.home-page .arrival-topic[open] {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #c9c5bb;
+  border-radius: 0;
+  background: transparent;
+}
+.home-page .arrival-topic:last-of-type { border-bottom: 1px solid #c9c5bb; }
+.home-page .fold.arrival-topic > summary,
+.home-page .fold.arrival-topic[open] > summary {
+  min-height: 5.35rem;
+  padding: 1.05rem .15rem;
+  border-radius: 0;
+  background: transparent;
+}
+.home-page .arrival-topic-icon { display: none; }
+.home-page .arrival-topic-label { gap: .22rem; }
+.home-page .arrival-topic-label strong {
+  font-size: clamp(1.09rem, 2vw, 1.3rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+}
+.home-page .arrival-topic-label > span { color: #62645e; }
+.home-page .arrival-topic-body {
+  padding: 1.1rem .15rem 1.7rem;
+  border-top: 1px solid #c9c5bb;
+}
+.home-page .arrival-topic .address-panel {
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border-radius: 0;
+  background: #e9e7df;
+}
+.home-page .arrival-topic .map-link { border-color: #c9c5bb; background: var(--surface); }
+.home-page .travel-card.walking-route { border-radius: 0; }
+.home-page .fold.walking-route > summary,
+.home-page .fold.walking-route[open] > summary {
+  border-radius: 0;
+  background: transparent;
+}
+.home-page .transport-tabs { border-radius: 0; }
+.home-page .transport-tabs a,
+.home-page .transport-tabs a[aria-selected="true"] { border-radius: 0; }
+
+.home-page .stay { max-width: 53rem; margin-inline: auto; }
+.home-page .stay .wifi-panel,
+.home-page .stay .checkout-panel {
+  padding: 1.25rem 0 1.55rem;
+  border: 0;
+  border-top: 1px solid #c9c5bb;
+  border-bottom: 1px solid #c9c5bb;
+  border-radius: 0;
+  background: transparent;
+}
+.home-page .stay .stay-part + .stay-part { margin-top: 1.7rem; }
+.home-page .stay .stay-part h3 {
+  margin-bottom: .65rem;
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+}
+.home-page .stay .stay-part:has(> .map-link) .map-link {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 4rem;
+  padding-inline: .15rem;
+  border: 0;
+  border-top: 1px solid #c9c5bb;
+  border-bottom: 1px solid #c9c5bb;
+  border-radius: 0;
+  background: transparent;
+  color: #282b28;
+  text-decoration: none;
+}
+.home-page .stay .stay-part:has(> .map-link) .map-link::after { content: "↗"; }
+.home-page .stay #waste {
+  padding-block: 1.1rem;
+  border-top: 1px solid #c9c5bb;
+  border-bottom: 1px solid #c9c5bb;
+}
+
+@media (min-width: 801px) {
+  .home-page .arrival-guide {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .home-page .arrival-guide > .arrival-back,
+  .home-page .arrival-guide > h1 { grid-column: 1 / -1; }
+  .home-page .arrival-guide > .arrival-overview {
+    grid-column: 1;
+    grid-row: 3 / span 4;
+  }
+  .home-page .arrival-overview .checkin-schedule { grid-template-columns: minmax(0, 1fr); }
+  .home-page .arrival-guide > .arrival-topic { grid-column: 2; }
+  .home-page .arrival-guide > .arrival-topic:nth-of-type(1) { grid-row: 3; }
+  .home-page .arrival-guide > .arrival-topic:nth-of-type(2) { grid-row: 4; }
+  .home-page .arrival-guide > .arrival-topic:nth-of-type(3) { grid-row: 5; }
+  .home-page .arrival-guide > .arrival-topic:nth-of-type(4) { grid-row: 6; }
+}
+
+@media (max-width: 800px) {
+  .home-page .arrival-overview { margin-bottom: 1.4rem; }
+  .home-page .arrival-guide > .arrival-topic:last-of-type { margin-bottom: 1.2rem; }
+}
+
+@media (hover: hover) {
+  .home-page .fold.arrival-topic > summary:hover,
+  .home-page .fold.walking-route > summary:hover { background: #e9e7df; }
+}
+
+@media (hover: none) {
+  .home-page .arrival-guide .fold > summary:hover { background: transparent; }
+}
+
+@media (max-width: 365px) {
+  .home-page .arrival-overview .checkin-schedule { grid-template-columns: minmax(0, 1fr); }
+}
+
