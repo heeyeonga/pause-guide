@@ -15,6 +15,7 @@ const parkingLocations = [
   { key: 'majangMarket', address: '서울 성동구 살곶이길 18', placeId: '1700591572' },
 ];
 const fullRoomPhoto = 'assets/home/pause-room-1600.webp';
+const roomGallery = ['living', 'bedroom', 'kitchen', 'bathroom', 'laundry', 'vanity'];
 const lockerDetailsUrl = 'https://xn--hq1bk10a0wb12g.kr/locker-facility/locker-psvd6o/';
 const lockerRates = [
   { dimensions: '50×60×30', fees: [2200, 3100, 500] },
@@ -337,6 +338,12 @@ ${renderAppPanels(key)}
         ${roomPhoto(copy.photoAlt, '(max-width: 880px) calc(100vw - 2.5rem), 840px', 'loading="lazy"')}
         <span class="room-tour-caption"><strong>${copy.tourCaption}</strong><span>${copy.viewPhoto} <span aria-hidden="true">↗</span></span></span>
       </a>
+      <ul class="room-gallery" role="list">
+${roomGallery.map((name) => `        <li><a href="assets/home/gallery/${name}-1600.webp">
+          <img src="assets/home/gallery/${name}-720.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+          <span class="room-gallery-caption">${escape(copy.galleryCaptions[name])}<span aria-hidden="true">↗</span></span>
+        </a></li>`).join('\n')}
+      </ul>
     </section>
     <section class="section arrival-guide stay-view" id="before-stay" aria-labelledby="before-stay-title">
       <a class="arrival-back" href="#quick-links"><span aria-hidden="true">←</span> ${escape(concierge.backToGuide)}</a>
