@@ -1,5 +1,6 @@
 """Build the standalone, four-language PAUSE 1F V3 guest site."""
 
+import hashlib
 import json
 from html import escape
 from pathlib import Path
@@ -8,6 +9,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).parent
 COPY = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
+STYLE_VERSION = hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:10]
 KOREAN_ADDRESS = "서울특별시 동대문구 천호대로29가길 38-2, 1층"
 ENGLISH_ADDRESS = "1F, 38-2, Cheonho-daero 29ga-gil, Dongdaemun-gu, Seoul, Republic of Korea"
 NAVER_MAP = "https://map.naver.com/p/search/" + quote(KOREAN_ADDRESS.split(",")[0])
@@ -68,7 +70,7 @@ def build(code, c):
   <title>{t("title")}</title>
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
