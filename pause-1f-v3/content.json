@@ -83,7 +83,7 @@
     "gate_text": "커버를 위로 올리고 비밀번호를 입력한 뒤, 커버를 내려주세요.",
     "door_title": "02 · PAUSE 1층 현관문",
     "door_text": "화면을 터치해 숫자 키패드가 켜지면 비밀번호를 입력해 주세요.",
-    "detailed_arrival": "공항 교통·주차·짐 보관 자세히 보기",
+    "detailed_arrival": "공항에서 오는 교통편",
     "wifi_title": "1층 와이파이",
     "wifi_intro": "숙소 안의 와이파이 안내문과 상세 가이드에서 연결 정보를 확인할 수 있어요.",
     "network_label": "네트워크",
@@ -141,7 +141,26 @@
     "quick_before": "도착 전",
     "quick_during": "머무는 동안",
     "quick_departure": "떠날 때",
-    "back_to_guide": "이용 안내로 돌아가기"
+    "back_to_guide": "이용 안내로 돌아가기",
+    "walk_steps": [
+      "용두역 1번 출구 에스컬레이터를 타고 지상으로 나오세요.",
+      "지상에 나오면 왼쪽으로 돌아 횡단보도를 건너세요.",
+      "동대문구청을 왼쪽에 두고 큰길을 따라 직진하세요.",
+      "왼쪽의 세븐일레븐을 지나 계속 직진하세요.",
+      "철길 다리를 건너기 직전에 왼쪽으로 도세요.",
+      "다음 교차로에서 다시 왼쪽으로 돌아 주택가 골목에 들어가세요.",
+      "왼쪽에 초록색 대문이 있는 붉은 벽돌집을 지나 조금 더 걸으세요.",
+      "붉은 벽돌 벽에 그려진 흰 화살표를 찾으세요.",
+      "두 붉은 벽돌 건물 사이의 좁은 골목으로 들어가세요.",
+      "파란색 38-2 주소 표지판 옆 갈색 대문이 파우제 입구예요."
+    ],
+    "mobile_copy_address": "주소 복사",
+    "mobile_checkout": "퇴실",
+    "walk_notice": "용두역 3번 출구는 공사 중입니다. 1번 출구를 이용해 주세요.",
+    "parking_lot_1_info": "평일 09:00–18:00 · 최초 30분 무료, 이후 요금 부과",
+    "parking_lot_2_info": "매일 24시간 · 5분당 250원",
+    "parking_verify": "운영시간과 요금은 방문 전 지도에서 다시 확인해 주세요.",
+    "checkout_locker_location": "용두역 1번과 3번 출입구 사이 통로에 물품보관함이 있어요."
   },
   "en": {
     "file": "en.html",
@@ -227,7 +246,7 @@
     "gate_text": "Slide the cover up, enter the code, then slide the cover down.",
     "door_title": "02 · PAUSE first-floor door",
     "door_text": "Touch the screen to wake the keypad, then enter the code.",
-    "detailed_arrival": "Airport, parking & luggage details",
+    "detailed_arrival": "Directions from the airports",
     "wifi_title": "First-floor Wi-Fi",
     "wifi_intro": "Find the connection details on the Wi-Fi notice inside the stay or in the detailed guide.",
     "network_label": "Network",
@@ -285,7 +304,26 @@
     "quick_before": "Before arrival",
     "quick_during": "During your stay",
     "quick_departure": "Before you leave",
-    "back_to_guide": "Back to stay information"
+    "back_to_guide": "Back to stay information",
+    "walk_steps": [
+      "Take the Exit 1 escalator up to street level.",
+      "At street level, turn left and use the crosswalk.",
+      "Follow the main road with Dongdaemun-gu Office on your left.",
+      "Walk past the 7-Eleven on your left and keep going straight.",
+      "Turn left just before the railway bridge.",
+      "At the next intersection, turn left again into the residential street.",
+      "Walk a little farther past the red-brick house with green gates on your left.",
+      "Look for the white arrow painted on the red-brick wall.",
+      "Enter the narrow passage between the two red-brick buildings.",
+      "The PAUSE entrance is the brown gate beside the blue 38-2 address plate."
+    ],
+    "mobile_copy_address": "Copy address",
+    "mobile_checkout": "Check-out",
+    "walk_notice": "Exit 3 at Yongdu Station is under construction. Please use Exit 1.",
+    "parking_lot_1_info": "Weekdays 09:00–18:00 · first 30 min free; fees apply after",
+    "parking_lot_2_info": "Open 24 hours · ₩250 per 5 min",
+    "parking_verify": "Check current hours and rates on the map before you go.",
+    "checkout_locker_location": "The lockers are in the corridor between Exits 1 and 3 at Yongdu Station."
   },
   "ja": {
     "file": "ja.html",
@@ -371,7 +409,7 @@
     "gate_text": "カバーを上げて暗証番号を入力し、カバーを下ろしてください。",
     "door_title": "02 · PAUSE 1階の玄関",
     "door_text": "画面に触れて数字キーを表示し、暗証番号を入力してください。",
-    "detailed_arrival": "空港・駐車場・荷物預かりの詳細",
+    "detailed_arrival": "空港からのアクセス",
     "wifi_title": "1階のWi-Fi",
     "wifi_intro": "接続情報は室内のWi-Fi案内、または詳細ガイドでご確認ください。",
     "network_label": "ネットワーク",
@@ -429,7 +467,26 @@
     "quick_before": "到着前",
     "quick_during": "滞在中",
     "quick_departure": "出発前",
-    "back_to_guide": "宿泊案内に戻る"
+    "back_to_guide": "宿泊案内に戻る",
+    "walk_steps": [
+      "龍頭駅1番出口のエスカレーターで地上に出ます。",
+      "地上に出たら左に曲がり、横断歩道を渡ります。",
+      "東大門区庁を左手に見ながら、大通りを直進します。",
+      "左手のセブンイレブンを通り過ぎ、そのまま直進します。",
+      "鉄道橋の手前で左に曲がります。",
+      "次の交差点で再び左に曲がり、住宅街に入ります。",
+      "左手に緑色の門がある赤レンガの家を過ぎ、少し先まで進みます。",
+      "赤レンガの壁に描かれた白い矢印を探してください。",
+      "2棟の赤レンガの建物の間にある細い路地に入ります。",
+      "青い「38-2」の住所プレートの横にある茶色い門がPAUSEの入口です。"
+    ],
+    "mobile_copy_address": "住所をコピー",
+    "mobile_checkout": "チェックアウト",
+    "walk_notice": "龍頭駅3番出口は工事中です。1番出口をご利用ください。",
+    "parking_lot_1_info": "平日 09:00–18:00 · 最初の30分無料、以降有料",
+    "parking_lot_2_info": "毎日24時間 · 5分ごとに250ウォン",
+    "parking_verify": "営業時間と料金は出発前に地図で再確認してください。",
+    "checkout_locker_location": "龍頭駅1番出口と3番出口の間の通路にコインロッカーがあります。"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -515,7 +572,7 @@
     "gate_text": "向上推开盖子，输入密码后将盖子放下。",
     "door_title": "02 · PAUSE一楼入口",
     "door_text": "触摸屏幕点亮数字键盘，然后输入密码。",
-    "detailed_arrival": "机场交通、停车与行李寄存详情",
+    "detailed_arrival": "从机场前来的交通路线",
     "wifi_title": "一楼Wi-Fi",
     "wifi_intro": "请在住宿内的Wi-Fi说明或详细指南中查看连接信息。",
     "network_label": "网络",
@@ -573,6 +630,25 @@
     "quick_before": "抵达前",
     "quick_during": "入住期间",
     "quick_departure": "离开前",
-    "back_to_guide": "返回入住指南"
+    "back_to_guide": "返回入住指南",
+    "walk_steps": [
+      "从龙头站 1 号出口乘自动扶梯到地面。",
+      "到地面后左转，走人行横道过马路。",
+      "沿大路直走，东大门区厅在左手边。",
+      "经过左手边的 7-Eleven 便利店，继续直走。",
+      "在铁路桥前左转。",
+      "在下一个路口再次左转，进入居民区。",
+      "经过左手边有绿色大门的红砖房，继续往前走一小段。",
+      "寻找红砖墙上画的白色箭头。",
+      "走进两栋红砖建筑之间的窄巷。",
+      "蓝底白字的 38-2 号门牌旁，棕色大门就是 PAUSE 的入口。"
+    ],
+    "mobile_copy_address": "复制地址",
+    "mobile_checkout": "退房",
+    "walk_notice": "龙头站3号出口正在施工，请使用1号出口。",
+    "parking_lot_1_info": "工作日 09:00–18:00 · 前30分钟免费，之后收费",
+    "parking_lot_2_info": "每天24小时 · 每5分钟250韩元",
+    "parking_verify": "出发前请在地图上再次确认营业时间和费用。",
+    "checkout_locker_location": "龙头站1号与3号出口之间的通道设有行李寄存柜。"
   }
 }

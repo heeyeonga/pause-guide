@@ -54,11 +54,15 @@ def build(code, c):
         '<div class="quick-group">'
         + f'<h3><span>{group_number:02}</span>{t(group_key)}</h3>'
         + ''.join(
-            f'<a href="{guide + "#wifi" if target == "wifi" else "#" + target}"><span>{t(key)}</span><b aria-hidden="true">↗</b></a>'
+            f'<a href="#{target}"><span>{t(key)}</span><b aria-hidden="true">↗</b></a>'
             for target, key in items
         )
         + '</div>'
         for group_number, (group_key, items) in enumerate(quick_groups, 1)
+    )
+    walking_steps = "\n".join(
+        f'<li><p>{escape(step)}</p><div class="walk-photo{" walk-photo--portrait" if index in (0, 9) else ""}" style="--photo-ratio:{296 if index in (0, 9) else 528}/394;--photo-width:{900 / (296 if index in (0, 9) else 528) * 100}%;--photo-left:{-(302 if index in (0, 9) else 186) / (296 if index in (0, 9) else 528) * 100}%;--photo-top:{-(1657 + 630 * index) / 394 * 100}%"><img src="../assets/home/yongdu-walk-photos.jpg" width="680" height="6006" alt="" loading="lazy"></div></li>'
+        for index, step in enumerate(c["walk_steps"])
     )
     return f'''<!doctype html>
 <html lang="{t("lang")}">
@@ -86,18 +90,19 @@ def build(code, c):
     </nav>
   </header>
 
-  <nav class="mobile-quick" aria-label="{t('mobile_nav')}">
-    <a href="#address">{t('mobile_address')}</a>
-    <a href="#checkin">{t('mobile_checkin')}</a>
-    <a href="{guide}#wifi">{t('mobile_wifi')}</a>
-  </nav>
-
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-photo"><img src="assets/hero.webp" width="1600" height="1200" alt="{t("alt_overview")}" fetchpriority="high"><span>PAUSE 1F <i aria-hidden="true">/</i> SEOUL</span></div>
       <div class="hero-panel">
         <p class="eyebrow">SEOUL <span>/</span> DONGDAEMUN <span>/</span> 1F</p>
         <h1 id="hero-title">PAUSE <small>{t("brand_korean")}</small></h1>
+        <nav class="hero-mobile-actions" aria-label="{t('mobile_nav')}">
+          <button type="button" class="copy-button" data-copy="{escape(KOREAN_ADDRESS, quote=True)}">{t('mobile_copy_address')} <span aria-hidden="true">↗</span></button>
+          <a href="#checkin">{t('mobile_checkin')} <span aria-hidden="true">↗</span></a>
+          <a href="#wifi">{t('mobile_wifi')} <span aria-hidden="true">↗</span></a>
+          <a href="#checkout">{t('mobile_checkout')} <span aria-hidden="true">↗</span></a>
+        </nav>
+        <p class="hero-copy-status" role="status" aria-live="polite"></p>
         <p class="hero-statement">{t("hero_1")}<br>{t("hero_2")}</p>
         <div class="hero-actions">
           <a class="hero-primary" href="#checkin">{t("arrival_cta")} <span aria-hidden="true">↗</span></a>
@@ -128,21 +133,21 @@ def build(code, c):
           <span class="sub-index">02 / TRANSPORT & PARKING</span>
           <h3>{t('transport_title')}</h3>
           <p>{t("subway")}</p>
-          <a href="{guide}#walking-route">{t("route_photos")} ↗</a>
+          <details class="walk-guide" id="walking-route"><summary>{t("route_photos")} <span aria-hidden="true">⌄</span></summary><div class="walk-guide-body"><p class="walk-notice">{t('walk_notice')}</p><ol class="walking-steps">{walking_steps}</ol></div></details>
           <div class="parking-summary">
             <h4>{t('parking_title')}</h4>
             <p>{t('parking_no_onsite')}</p>
             <p>{t('parking_avoid')}</p>
             <ul>
-              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">{t('parking_lot_1')} ↗</a></li>
-              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">{t('parking_lot_2')} ↗</a></li>
+              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">{t('parking_lot_1')} ↗</a><small lang="ko">서울 동대문구 천호대로 145</small><small>{t('parking_lot_1_info')}</small></li>
+              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">{t('parking_lot_2')} ↗</a><small lang="ko">서울 성동구 살곶이길 18</small><small>{t('parking_lot_2_info')}</small></li>
             </ul>
-            <a href="{guide}#parking">{t('parking_full')} ↗</a>
+            <p class="parking-note">{t('parking_verify')}</p>
           </div>
         </div>
       </div>
       <div class="luggage-block" id="luggage">
-        <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>{t('luggage_title')}</h3><p>{t('luggage_text')}</p><p class="luggage-shared">{t('luggage_shared')}</p><a href="{guide}#luggage">{t('luggage_full')} ↗</a></div>
+        <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>{t('luggage_title')}</h3><p>{t('luggage_text')}</p><p class="luggage-shared">{t('luggage_shared')}</p></div>
         <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="{t('luggage_photo_alt')}" loading="lazy">
       </div>
     </section>
@@ -155,7 +160,7 @@ def build(code, c):
           <article><img src="assets/main-gate.webp" width="680" height="682" alt="{t("gate_title")}" loading="lazy"><div><span>01</span><h3>{t("gate_title")}</h3><p>{t("gate_text")}</p></div></article>
           <article><img src="assets/first-floor-door.webp" width="568" height="568" alt="{t("door_title")}" loading="lazy"><div><span>02</span><h3>{t("door_title")}</h3><p>{t("door_text")}</p></div></article>
         </div>
-        <a class="text-link" href="{guide}#before-stay">{t("detailed_arrival")} <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="{guide}#airport">{t("detailed_arrival")} <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -174,8 +179,9 @@ def build(code, c):
       <div class="daily-grid">
         <article class="delivery-block" id="delivery">
           <span class="sub-index">01 / DELIVERY</span><h3>{t('delivery_title')}</h3>
+          <p class="delivery-action">{t('delivery_step2')}</p>
           <p>{t('delivery_intro')}</p>
-          <ol><li>{t('delivery_step1')}</li><li>{t('delivery_step2')}</li></ol>
+          <p>{t('delivery_step1')}</p>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><span>{t('delivery_photo_caption')} ↗</span></a>
           <a class="line-link" href="{guide}#delivery-apps">{t('delivery_app_link')} ↗</a>
         </article>
@@ -188,7 +194,7 @@ def build(code, c):
 
     <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
       <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">{t('checkout_title')}</h2><p>{t('checkout_text')}</p></div></div>
-      <div class="checkout-body"><strong>11:00</strong><p>{t('checkout_no_luggage')}</p><p>{t('checkout_station')}</p><a href="{guide}#checkout-luggage">{t('luggage_link')} ↗</a></div>
+      <div class="checkout-body"><strong>11:00</strong><p>{t('checkout_no_luggage')}</p><p>{t('checkout_station')}</p><p>{t('checkout_locker_location')}</p></div>
     </section>
 
     <section class="space section-pad" id="space" aria-labelledby="space-title">
