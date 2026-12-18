@@ -13,12 +13,12 @@
   padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px)
     calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 12px);
   border: 0;
-  background: #211d1a;
+  background: #172a20;
   color: #fff;
 }
 
 .room-lightbox[open] { display: flex; flex-direction: column; }
-.room-lightbox::backdrop { background: rgb(20 17 15 / 90%); }
+.room-lightbox::backdrop { background: rgb(15 30 21 / 90%); }
 
 .room-lightbox-header {
   display: flex;
@@ -39,7 +39,7 @@
   flex: none;
   border: 1px solid rgb(255 255 255 / 35%);
   border-radius: 50%;
-  background: rgb(33 29 26 / 75%);
+  background: rgb(23 42 32 / 75%);
   color: #fff;
   font: inherit;
   font-size: 2rem;

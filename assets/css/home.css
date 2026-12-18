@@ -617,7 +617,9 @@ html:has(.guest-page) {
   font-size: .875rem;
   font-weight: 620;
 }
-.room-gallery-caption > span { color: var(--wood); }
+.room-gallery-text { display: grid; min-width: 0; gap: .08rem; }
+.room-gallery-text small { color: var(--muted); font-size: .78rem; font-weight: 400; }
+.room-gallery-caption > span[aria-hidden] { color: var(--wood); }
 .address-panel {
   padding: 1.2rem clamp(1rem, 3.4vw, 1.7rem);
   background: var(--tint);
@@ -1037,6 +1039,192 @@ html:has(.guest-page) {
   .door-grid, .manual-links { grid-template-columns: minmax(0, 1fr); }
   #facilities .manual-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
   .site-tabs a { font-size: .875rem; }
+}
+@media (max-width: 365px) {
+  .wrap { width: calc(100% - 1.75rem); }
+}
+
+/* PAUSE editorial visual system */
+@font-face {
+  font-family: "Maru Buri";
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3f1eb;
+  --surface: #fcfbf7;
+  --ink: #24312a;
+  --muted: #59625b;
+  --wood: #395344;
+  --line: #d0d4ca;
+  --tint: #e8eae2;
+  --forest: #263b31;
+  --card-radius: .35rem;
+  --control-radius: .25rem;
+  --display: "Maru Buri", AppleMyungjo, Batang, Georgia, serif;
+  --language-paper: var(--surface);
+  --language-line: var(--line);
+}
+:root:lang(en) { --display: "Iowan Old Style", Baskerville, Georgia, serif; }
+:root:lang(zh-Hans) { --display: "Songti SC", "Noto Serif CJK SC", serif; }
+:root:lang(ja) { --display: "Yu Mincho", "Hiragino Mincho ProN", serif; }
+
+.wrap { width: min(100% - 3.5rem, 68rem); }
+.site-header { min-height: 5.15rem; }
+.home-page .site-header { background: transparent; }
+.site-tabs a { letter-spacing: .01em; }
+.location, .winter-season {
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .16em;
+}
+.welcome h1,
+.quick-links h2,
+.winter-card h2,
+.section h2,
+.stay-view > h1,
+.app-panel h2,
+.nearby-heading h1,
+.nearby-section h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+.welcome h1 { font-size: clamp(3.1rem, 6vw, 5.25rem); line-height: 1.09; }
+.section h2, .stay-view > h1 { font-size: clamp(1.8rem, 3.5vw, 2.45rem); }
+.welcome-intro { max-width: 28rem; font-size: 1rem; line-height: 1.85; }
+.stay-times { gap: .25rem 1.3rem; margin-top: 1.45rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.stay-times dt { font-size: .86rem; }
+.stay-times dd { font-weight: 600; }
+
+.home-page { --cover-height: clamp(31rem, 52vw, 43rem); }
+.home-page .welcome-photo {
+  top: 0;
+  right: 0;
+  left: 47%;
+  width: 53%;
+  height: var(--cover-height);
+}
+.welcome-photo .hero-photo { object-position: 58% center; }
+.welcome-photo::after { display: none; }
+.welcome {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  min-height: calc(var(--cover-height) - 5.15rem);
+  gap: 1rem 3rem;
+  padding-block: 5rem 3rem;
+}
+.welcome-heading, .seoul-weather { grid-column: 1; }
+.seoul-weather { max-width: 25rem; margin-top: .65rem; }
+.weather-strip { border-radius: 0; background: transparent; }
+.weather-temperature { font-weight: 600; }
+
+.quick-links {
+  margin-top: 0;
+  padding: clamp(1.5rem, 4.5vw, 3rem);
+  border: 0;
+  border-radius: 0;
+  background: var(--forest);
+  color: #f8f7f1;
+}
+.quick-links h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.23; }
+.quick-links-intro { color: #d7dfd6; }
+.guide-search:not([hidden]) { border-color: #aebdb0; background: var(--surface); color: var(--ink); }
+.guide-search input { color: var(--ink); }
+.guide-search button { background: #d3d7c5; color: var(--forest); }
+.guide-search button:hover { background: #e4e7db; }
+.quick-links .guide-search-results p { color: #d7dfd6; }
+.quick-links .guide-search-results a { color: #f8f7f1; border-top-color: rgb(248 247 241 / 30%); }
+.quick-links .guide-search-results a:hover { background: rgb(255 255 255 / 8%); }
+.stay-stages { gap: 0; margin-top: 1.65rem; border-top: 1px solid rgb(248 247 241 / 38%); }
+.stay-stage,
+.stay-stages li:first-child .stay-stage {
+  min-height: 5rem;
+  padding-inline: .1rem;
+  border: 0;
+  border-bottom: 1px solid rgb(248 247 241 / 38%);
+  border-radius: 0;
+  background: transparent;
+  color: #f8f7f1;
+}
+.stay-stage:hover,
+.stay-stages li:first-child .stay-stage:hover { background: rgb(255 255 255 / 8%); }
+.stay-stage-icon { background: transparent; color: #d8e0d5; }
+.stay-stage-copy span { color: #d7dfd6; }
+.guide-shortcuts { gap: 0; margin-top: 1.4rem; border-top: 1px solid rgb(248 247 241 / 30%); }
+.guide-shortcuts a {
+  min-height: 3.65rem;
+  border: 0;
+  border-bottom: 1px solid rgb(248 247 241 / 30%);
+  border-radius: 0;
+  color: #f8f7f1;
+}
+.guide-shortcuts a:hover { border-color: rgb(248 247 241 / 55%); background: rgb(255 255 255 / 8%); }
+.guide-shortcuts svg { color: #d8e0d5; }
+.quick-links a:focus-visible { outline-color: #f8f7f1; outline-offset: -2px; }
+.quick-links .guide-search :focus-visible { outline-color: var(--forest); }
+
+.winter-card {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: 1.3rem 0 1.5rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.winter-card h2 { font-size: clamp(1.75rem, 3.6vw, 2.4rem); }
+.winter-link { font-weight: 650; }
+.room-tour.section { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.room-tour-link, .room-gallery a { border: 0; border-radius: 0; background: transparent; }
+.room-tour-link .hero-photo { aspect-ratio: 2.15; }
+.room-gallery { gap: 1rem .8rem; }
+.room-gallery-caption { padding: .6rem 0 .45rem; border-bottom: 1px solid var(--line); }
+.room-gallery img { aspect-ratio: 1.18; }
+
+#facilities .manual-links a { border-radius: 0; }
+.nearby-heading { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.nearby-heading h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); text-wrap: balance; word-break: keep-all; }
+.nearby-section { margin-block: 2.5rem 3.5rem; }
+.nearby-section h2 { margin-bottom: 1rem; font-size: clamp(1.9rem, 3.4vw, 2.65rem); }
+.place {
+  padding: 1rem 0 1.2rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.place + .place { margin-top: 0; }
+.place p { max-width: 52ch; }
+.site-footer { margin-top: 4rem; }
+
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 2.5rem); }
+  .home-page { --cover-height: clamp(14rem, 62vw, 20rem); }
+  .home-page .site-header { min-height: 4.45rem; background: var(--paper); }
+  .home-page .welcome-photo {
+    top: 4.45rem;
+    left: 0;
+    width: 100%;
+    height: var(--cover-height);
+  }
+  .welcome {
+    display: block;
+    min-height: 0;
+    padding-block: calc(var(--cover-height) + 1.45rem) 1.5rem;
+  }
+  .welcome h1 { font-size: clamp(3rem, 11vw, 4.2rem); }
+  .welcome-intro { line-height: 1.75; }
+  .seoul-weather { margin-top: 1rem; }
+  .quick-links { padding: 1.5rem 1.15rem 1.3rem; }
+  .quick-links h2 { font-size: clamp(1.8rem, 7vw, 2.3rem); }
+  .nearby-heading h1 { font-size: clamp(2.05rem, 7.6vw, 2.5rem); }
+  .room-tour-link .hero-photo { aspect-ratio: 1.5; }
+  .room-gallery { gap: .95rem .65rem; }
+  .room-gallery img { aspect-ratio: 1; }
 }
 @media (max-width: 365px) {
   .wrap { width: calc(100% - 1.75rem); }

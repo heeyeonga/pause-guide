@@ -48,6 +48,6 @@
 }
 .language-options a { padding-inline: .6rem .9rem; white-space: normal; }
 .language-options a span:not(.language-flag) { min-width: 0; overflow-wrap: anywhere; }
-.language-options a:hover, .language-options a[aria-current="page"] { background: #eee6d9; }
+.language-options a:hover, .language-options a[aria-current="page"] { background: var(--tint, var(--highlight, #e8eae2)); }
 .language-flag { flex: none; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 1.05rem; }
-.language-menu summary:focus-visible, .language-options a:focus-visible { outline: 2px solid #72513f; outline-offset: 1px; }
+.language-menu summary:focus-visible, .language-options a:focus-visible { outline: 2px solid var(--wood); outline-offset: 1px; }
