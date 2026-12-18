@@ -422,3 +422,13 @@ footer>span{letter-spacing:.1em}
   .section-heading>div,.more-guide>div{grid-column:2;grid-row:2}
   .section-heading p{margin-top:.65rem}
 }
+
+/* The luggage note uses the same desktop text column as the later sections. */
+@media(min-width:901px){
+  .luggage-block{max-width:none;grid-template-columns:minmax(11rem,27%) minmax(0,1fr) minmax(13rem,.72fr);column-gap:2rem}
+  .luggage-block>div{grid-column:2}
+  .luggage-block>img{grid-column:3}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .luggage-block{grid-template-columns:minmax(9rem,23%) minmax(0,1fr) minmax(13rem,.72fr)}
+}
