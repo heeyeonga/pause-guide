@@ -25,6 +25,12 @@
     </nav>
   </header>
 
+  <nav class="mobile-quick" aria-label="よく使う案内">
+    <a href="#address">住所</a>
+    <a href="#checkin">入室</a>
+    <a href="../ja.html#wifi">Wi-Fi</a>
+  </nav>
+
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-photo"><img src="assets/hero.webp" width="1600" height="1200" alt="陽光が差し込むPAUSEの1階全景" fetchpriority="high"><span>PAUSE 1F · SEOUL</span></div>
@@ -41,15 +47,16 @@
     </section>
 
     <section class="essentials section-pad" id="essentials" aria-labelledby="essentials-title">
-      <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">必要な情報から、すぐに。</h2><p>道順やチェックインを確認する場合はこちらから。</p></div></div>
-      <nav class="quick-index" aria-label="宿泊案内">
-        <a href="#address"><span>01</span><strong>住所・地図</strong><b aria-hidden="true">↗</b></a>
-        <a href="#checkin"><span>02</span><strong>セルフチェックイン</strong><b aria-hidden="true">↗</b></a>
-        <a href="#wifi"><span>03</span><strong>Wi-Fi</strong><b aria-hidden="true">↗</b></a>
-        <a href="#facilities"><span>04</span><strong>設備の使い方</strong><b aria-hidden="true">↗</b></a>
-        <a href="#transport"><span>05</span><strong>交通・駐車場</strong><b aria-hidden="true">↗</b></a>
-        <a href="#checkout"><span>06</span><strong>チェックアウト</strong><b aria-hidden="true">↗</b></a>
-      </nav>
+      <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">必要な情報から、すぐに。</h2><p>到着前から滞在中まで、必要な案内をすぐに確認できます。</p></div></div>
+      <nav class="quick-index" aria-label="宿泊案内"><a href="#address"><span>01</span><strong>住所・地図</strong><b aria-hidden="true">↗</b></a>
+<a href="#checkin"><span>02</span><strong>セルフチェックイン</strong><b aria-hidden="true">↗</b></a>
+<a href="#transport"><span>03</span><strong>交通・駐車場</strong><b aria-hidden="true">↗</b></a>
+<a href="#luggage"><span>04</span><strong>チェックイン前の荷物</strong><b aria-hidden="true">↗</b></a>
+<a href="../ja.html#wifi"><span>05</span><strong>Wi-Fi</strong><b aria-hidden="true">↗</b></a>
+<a href="#facilities"><span>06</span><strong>設備の使い方</strong><b aria-hidden="true">↗</b></a>
+<a href="#delivery"><span>07</span><strong>出前・インターホン</strong><b aria-hidden="true">↗</b></a>
+<a href="#waste"><span>08</span><strong>ゴミ出し</strong><b aria-hidden="true">↗</b></a>
+<a href="#checkout"><span>09</span><strong>チェックアウト</strong><b aria-hidden="true">↗</b></a></nav>
     </section>
 
     <section class="arrival section-pad" id="arrival" aria-labelledby="arrival-title">
@@ -65,10 +72,25 @@
           <p class="copy-status" role="status" aria-live="polite"></p>
         </div>
         <div class="transport-block" id="transport">
-          <span class="sub-index">02 / SUBWAY</span>
+          <span class="sub-index">02 / TRANSPORT & PARKING</span>
+          <h3>地下鉄・駐車場</h3>
           <p>龍頭駅1番出口から徒歩約5分</p>
           <a href="../ja.html#walking-route">写真付き徒歩ルートを見る ↗</a>
+          <div class="parking-summary">
+            <h4>お車でお越しの場合</h4>
+            <p>宿泊施設内に駐車場はありません。近隣の駐車場をご利用ください。</p>
+            <p>建物前の指定駐車区画や高架道路前の居住者優先駐車区画には駐車しないでください。</p>
+            <ul>
+              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">東大門区庁駐車場 · 地図 ↗</a></li>
+              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">馬場畜産物市場公営駐車場 · 地図 ↗</a></li>
+            </ul>
+            <a href="../ja.html#parking">駐車場の時間・料金を見る ↗</a>
+          </div>
         </div>
+      </div>
+      <div class="luggage-block" id="luggage">
+        <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>チェックイン前の荷物預かり</h3><p>チェックイン当日に住宅の門の暗証番号を受け取った後、門の左側にある2階への階段下に荷物を置けます。</p><p class="luggage-shared">1階・2階共用のスペースです。ほかの宿泊者の荷物がある場合があります。</p><a href="../ja.html#luggage">荷物置き場の写真と詳細 ↗</a></div>
+        <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="住宅の門の左側、階段下にある共用荷物置き場" loading="lazy">
       </div>
     </section>
 
@@ -97,15 +119,36 @@
 <a href="../tv/ja/"><span>04</span><strong>テレビのリモコン</strong><b aria-hidden="true">↗</b></a>
 <a href="../washer/ja/"><span>05</span><strong>洗濯機</strong><b aria-hidden="true">↗</b></a>
 <a href="../dryer/ja/"><span>06</span><strong>乾燥機</strong><b aria-hidden="true">↗</b></a></nav>
-      <div class="checkout-block" id="checkout"><span class="sub-index">CHECK-OUT / 11:00</span><h3>チェックアウト</h3><p>11:00までにご退出ください。お忘れ物のないようご確認ください。</p><a href="../ja.html#checkout-luggage">チェックアウト後の荷物預かり ↗</a></div>
+    </section>
+
+    <section class="daily section-pad" aria-labelledby="daily-title">
+      <div class="section-heading"><span class="section-index">06 / DAILY LIFE</span><div><h2 id="daily-title">滞在中のご案内</h2><p>出前やゴミ出しなど、滞在中に必要な情報です。</p></div></div>
+      <div class="daily-grid">
+        <article class="delivery-block" id="delivery">
+          <span class="sub-index">01 / DELIVERY</span><h3>出前・インターホン</h3>
+          <p>住宅の門は施錠されています。門を開けないと配達員は中に入れず、料理を届けられません。</p>
+          <ol><li>ベルが鳴ったら、室内インターホンの画面で配達員を確認してください。</li><li>画面左側にある銀色のインターホンの上の大きなボタンを押して門を開けてください。</li></ol>
+          <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="室内インターホンと壁の案内。銀色の機器の上の大きなボタンで門を開けます。" loading="lazy"><span>インターホンの写真を拡大 ↗</span></a>
+          <a class="line-link" href="../ja.html#delivery-apps">出前アプリと住所を見る ↗</a>
+        </article>
+        <article class="waste-block" id="waste">
+          <span class="sub-index">02 / WASTE</span><h3>ゴミ出し</h3><p>室内での分別方法と屋外の排出場所をそれぞれご確認ください。</p>
+          <nav aria-label="ゴミ出し"><a href="../waste/ja/">室内のゴミ案内 ↗</a><a href="../waste/outdoor/ja/">屋外のゴミ出し案内 ↗</a></nav>
+        </article>
+      </div>
+    </section>
+
+    <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
+      <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">チェックアウト</h2><p>11:00までにご退出ください。お忘れ物のないようご確認ください。</p></div></div>
+      <div class="checkout-body"><strong>11:00</strong><p>チェックアウト後は施設に荷物を預けられません。退室後は住宅の門の暗証番号も変更されます。</p><p>荷物を預ける場合は龍頭駅のコインロッカーをご利用ください。</p><a href="../ja.html#checkout-luggage">チェックアウト後の荷物預かり ↗</a></div>
     </section>
 
     <section class="space section-pad" id="space" aria-labelledby="space-title">
-      <div class="section-heading"><span class="section-index">06 / THE SPACE</span><div><h2 id="space-title">滞在の時間に、<br>余白を。</h2><p>陽光と木のぬくもりがあるPAUSEの1階をご覧ください。</p></div></div>
+      <div class="section-heading"><span class="section-index">08 / THE SPACE</span><div><h2 id="space-title">滞在の時間に、<br>余白を。</h2><p>陽光と木のぬくもりがあるPAUSEの1階をご覧ください。</p></div></div>
       <div class="photo-story"><figure class="photo-wide"><img src="assets/space.webp" width="1600" height="1200" alt="陽光が差し込むPAUSEの1階全景" loading="lazy"><figcaption>全景 <span>光が差し込む1階</span></figcaption></figure><figure class="photo-narrow"><img src="assets/dining.webp" width="1600" height="1200" alt="PAUSEのダイニング" loading="lazy"><figcaption>ダイニング <span>集いの場所</span></figcaption></figure></div>
     </section>
     <section class="rooms section-pad" id="rooms" aria-labelledby="rooms-title">
-      <div class="section-heading"><span class="section-index">07 / THE ROOMS</span><div><h2 id="rooms-title">自分のペースで休む場所。</h2><p>3つのお部屋の様子と構成を写真でご確認ください。</p></div></div>
+      <div class="section-heading"><span class="section-index">09 / THE ROOMS</span><div><h2 id="rooms-title">自分のペースで休む場所。</h2><p>3つのお部屋の様子と構成を写真でご確認ください。</p></div></div>
       <div class="room-list">
         <figure><img src="assets/room1.webp" width="1600" height="1200" alt="クイーンベッド2台の部屋1" loading="lazy"><figcaption><span>01</span><strong>部屋 1</strong><small>クイーンベッド2台</small></figcaption></figure>
         <figure><img src="assets/room2.webp" width="1600" height="1200" alt="ベッド1台の部屋2" loading="lazy"><figcaption><span>02</span><strong>部屋 2</strong><small>ベッド1台</small></figcaption></figure>
@@ -113,7 +156,7 @@
       </div>
     </section>
 
-    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">08 / GUEST GUIDE</span><div><h2 id="more-title">ほかにお困りですか？</h2><p>交通・駐車場、デリバリー、ゴミ出しなどは宿泊ガイドをご覧ください。</p><a class="full-guide-link" href="../ja.html">宿泊ガイドをすべて見る <span aria-hidden="true">↗</span></a><p class="host-note">お困りの際は予約プラットフォームのメッセージでホストにご連絡ください。</p></div></section>
+    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">10 / GUEST GUIDE</span><div><h2 id="more-title">ほかにお困りですか？</h2><p>空港からのアクセスや詳しい設備の使い方などは、宿泊ガイドをご覧ください。</p><a class="full-guide-link" href="../ja.html">宿泊ガイドをすべて見る <span aria-hidden="true">↗</span></a><p class="host-note">お困りの際は予約プラットフォームのメッセージでホストにご連絡ください。</p></div></section>
   </main>
   <footer><a class="footer-brand" href="#top">PAUSE <small>1F · SEOUL</small></a><span>別デザイン案 · V3</span><div><a href="../pause-1f-v2/ja.html">V2を見る</a><a href="../ja.html">現在のサイトを見る</a></div></footer>
 </body>

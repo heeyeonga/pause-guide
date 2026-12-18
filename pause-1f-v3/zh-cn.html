@@ -25,6 +25,12 @@
     </nav>
   </header>
 
+  <nav class="mobile-quick" aria-label="常用信息">
+    <a href="#address">地址</a>
+    <a href="#checkin">入住</a>
+    <a href="../zh-cn.html#wifi">Wi-Fi</a>
+  </nav>
+
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-photo"><img src="assets/hero.webp" width="1600" height="1200" alt="阳光洒进PAUSE一楼的全景" fetchpriority="high"><span>PAUSE 1F · SEOUL</span></div>
@@ -41,15 +47,16 @@
     </section>
 
     <section class="essentials section-pad" id="essentials" aria-labelledby="essentials-title">
-      <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">先看现在需要的。</h2><p>查找路线或准备入住，请从这里开始。</p></div></div>
-      <nav class="quick-index" aria-label="入住指南">
-        <a href="#address"><span>01</span><strong>地址与地图</strong><b aria-hidden="true">↗</b></a>
-        <a href="#checkin"><span>02</span><strong>自助入住</strong><b aria-hidden="true">↗</b></a>
-        <a href="#wifi"><span>03</span><strong>Wi-Fi</strong><b aria-hidden="true">↗</b></a>
-        <a href="#facilities"><span>04</span><strong>设施使用</strong><b aria-hidden="true">↗</b></a>
-        <a href="#transport"><span>05</span><strong>交通与停车</strong><b aria-hidden="true">↗</b></a>
-        <a href="#checkout"><span>06</span><strong>退房</strong><b aria-hidden="true">↗</b></a>
-      </nav>
+      <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">先看现在需要的。</h2><p>抵达前和入住期间所需的信息，都可以从这里快速查找。</p></div></div>
+      <nav class="quick-index" aria-label="入住指南"><a href="#address"><span>01</span><strong>地址与地图</strong><b aria-hidden="true">↗</b></a>
+<a href="#checkin"><span>02</span><strong>自助入住</strong><b aria-hidden="true">↗</b></a>
+<a href="#transport"><span>03</span><strong>交通与停车</strong><b aria-hidden="true">↗</b></a>
+<a href="#luggage"><span>04</span><strong>入住前行李寄存</strong><b aria-hidden="true">↗</b></a>
+<a href="../zh-cn.html#wifi"><span>05</span><strong>Wi-Fi</strong><b aria-hidden="true">↗</b></a>
+<a href="#facilities"><span>06</span><strong>设施使用</strong><b aria-hidden="true">↗</b></a>
+<a href="#delivery"><span>07</span><strong>外卖与室内对讲机</strong><b aria-hidden="true">↗</b></a>
+<a href="#waste"><span>08</span><strong>垃圾分类</strong><b aria-hidden="true">↗</b></a>
+<a href="#checkout"><span>09</span><strong>退房</strong><b aria-hidden="true">↗</b></a></nav>
     </section>
 
     <section class="arrival section-pad" id="arrival" aria-labelledby="arrival-title">
@@ -65,10 +72,25 @@
           <p class="copy-status" role="status" aria-live="polite"></p>
         </div>
         <div class="transport-block" id="transport">
-          <span class="sub-index">02 / SUBWAY</span>
+          <span class="sub-index">02 / TRANSPORT & PARKING</span>
+          <h3>地铁与停车</h3>
           <p>从龙头站1号出口步行约5分钟</p>
           <a href="../zh-cn.html#walking-route">查看带照片的步行路线 ↗</a>
+          <div class="parking-summary">
+            <h4>驾车抵达</h4>
+            <p>住宿内没有停车位。请使用附近停车场。</p>
+            <p>请勿停在房屋前的指定车位或高架道路旁的居民优先车位。</p>
+            <ul>
+              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">东大门区厅停车场 · 地图 ↗</a></li>
+              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">马场畜产品市场公共停车场 · 地图 ↗</a></li>
+            </ul>
+            <a href="../zh-cn.html#parking">查看停车时间和费用 ↗</a>
+          </div>
         </div>
+      </div>
+      <div class="luggage-block" id="luggage">
+        <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>入住前寄存行李</h3><p>入住当天收到住宅大门密码后，可以把行李放在大门内左侧通往二楼的楼梯下方。</p><p class="luggage-shared">这是1楼和2楼共用区域，可能有其他住客的行李。</p><a href="../zh-cn.html#luggage">查看行李存放处照片与详情 ↗</a></div>
+        <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="住宅大门内左侧楼梯下的共用行李存放处" loading="lazy">
       </div>
     </section>
 
@@ -97,15 +119,36 @@
 <a href="../tv/zh-cn/"><span>04</span><strong>电视遥控器</strong><b aria-hidden="true">↗</b></a>
 <a href="../washer/zh-cn/"><span>05</span><strong>洗衣机</strong><b aria-hidden="true">↗</b></a>
 <a href="../dryer/zh-cn/"><span>06</span><strong>烘干机</strong><b aria-hidden="true">↗</b></a></nav>
-      <div class="checkout-block" id="checkout"><span class="sub-index">CHECK-OUT / 11:00</span><h3>退房</h3><p>请在11:00前退房，并带走所有个人物品。</p><a href="../zh-cn.html#checkout-luggage">退房后行李寄存说明 ↗</a></div>
+    </section>
+
+    <section class="daily section-pad" aria-labelledby="daily-title">
+      <div class="section-heading"><span class="section-index">06 / DAILY LIFE</span><div><h2 id="daily-title">入住期间</h2><p>外卖和垃圾分类等入住期间会用到的信息。</p></div></div>
+      <div class="daily-grid">
+        <article class="delivery-block" id="delivery">
+          <span class="sub-index">01 / DELIVERY</span><h3>外卖与室内对讲机</h3>
+          <p>住宅大门是锁着的。不开门的话，外卖员无法进入送餐。</p>
+          <ol><li>门铃响时，先通过室内对讲机屏幕确认外卖员。</li><li>按屏幕左侧银色对讲机上方的大按钮，打开住宅大门。</li></ol>
+          <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="室内对讲机和墙上说明。银色设备上方的大按钮用于打开住宅大门。" loading="lazy"><span>放大查看对讲机照片 ↗</span></a>
+          <a class="line-link" href="../zh-cn.html#delivery-apps">查看外卖应用和地址 ↗</a>
+        </article>
+        <article class="waste-block" id="waste">
+          <span class="sub-index">02 / WASTE</span><h3>垃圾分类</h3><p>请分别查看室内分类方法和室外投放位置。</p>
+          <nav aria-label="垃圾分类"><a href="../waste/zh-cn/">室内垃圾说明 ↗</a><a href="../waste/outdoor/zh-cn/">室外垃圾投放说明 ↗</a></nav>
+        </article>
+      </div>
+    </section>
+
+    <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
+      <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">退房</h2><p>请在11:00前退房，并带走所有个人物品。</p></div></div>
+      <div class="checkout-body"><strong>11:00</strong><p>退房后不能把行李留在住宿内。离开后住宅大门密码也会更改。</p><p>如需寄存行李，请使用龙头站的行李柜。</p><a href="../zh-cn.html#checkout-luggage">退房后行李寄存说明 ↗</a></div>
     </section>
 
     <section class="space section-pad" id="space" aria-labelledby="space-title">
-      <div class="section-heading"><span class="section-index">06 / THE SPACE</span><div><h2 id="space-title">为停留的时光<br>留一点余白。</h2><p>看看有阳光与木质纹理相伴的PAUSE一楼。</p></div></div>
+      <div class="section-heading"><span class="section-index">08 / THE SPACE</span><div><h2 id="space-title">为停留的时光<br>留一点余白。</h2><p>看看有阳光与木质纹理相伴的PAUSE一楼。</p></div></div>
       <div class="photo-story"><figure class="photo-wide"><img src="assets/space.webp" width="1600" height="1200" alt="阳光洒进PAUSE一楼的全景" loading="lazy"><figcaption>全景 <span>阳光洒进的一楼</span></figcaption></figure><figure class="photo-narrow"><img src="assets/dining.webp" width="1600" height="1200" alt="PAUSE餐厅" loading="lazy"><figcaption>餐厅 <span>相聚的地方</span></figcaption></figure></div>
     </section>
     <section class="rooms section-pad" id="rooms" aria-labelledby="rooms-title">
-      <div class="section-heading"><span class="section-index">07 / THE ROOMS</span><div><h2 id="rooms-title">按自己的节奏休息。</h2><p>通过照片了解三个房间的布局。</p></div></div>
+      <div class="section-heading"><span class="section-index">09 / THE ROOMS</span><div><h2 id="rooms-title">按自己的节奏休息。</h2><p>通过照片了解三个房间的布局。</p></div></div>
       <div class="room-list">
         <figure><img src="assets/room1.webp" width="1600" height="1200" alt="有两张大床的房间1" loading="lazy"><figcaption><span>01</span><strong>房间 1</strong><small>两张大床</small></figcaption></figure>
         <figure><img src="assets/room2.webp" width="1600" height="1200" alt="有一张床的房间2" loading="lazy"><figcaption><span>02</span><strong>房间 2</strong><small>一张床</small></figcaption></figure>
@@ -113,7 +156,7 @@
       </div>
     </section>
 
-    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">08 / GUEST GUIDE</span><div><h2 id="more-title">还需要其他信息吗？</h2><p>交通、停车、外卖和垃圾分类等详细信息请查看完整指南。</p><a class="full-guide-link" href="../zh-cn.html">查看完整指南 <span aria-hidden="true">↗</span></a><p class="host-note">如需帮助，请通过预订平台向房东发送消息。</p></div></section>
+    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">10 / GUEST GUIDE</span><div><h2 id="more-title">还需要其他信息吗？</h2><p>机场交通、详细设备说明及其他信息，请查看完整指南。</p><a class="full-guide-link" href="../zh-cn.html">查看完整指南 <span aria-hidden="true">↗</span></a><p class="host-note">如需帮助，请通过预订平台向房东发送消息。</p></div></section>
   </main>
   <footer><a class="footer-brand" href="#top">PAUSE <small>1F · SEOUL</small></a><span>独立设计方案 · V3</span><div><a href="../pause-1f-v2/zh-cn.html">查看V2</a><a href="../zh-cn.html">查看当前网站</a></div></footer>
 </body>

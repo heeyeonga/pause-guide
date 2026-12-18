@@ -25,6 +25,12 @@
     </nav>
   </header>
 
+  <nav class="mobile-quick" aria-label="자주 찾는 안내">
+    <a href="#address">주소</a>
+    <a href="#checkin">체크인</a>
+    <a href="../ko.html#wifi">와이파이</a>
+  </nav>
+
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-photo"><img src="assets/hero.webp" width="1600" height="1200" alt="햇빛이 드는 파우제 1층 전경" fetchpriority="high"><span>PAUSE 1F · SEOUL</span></div>
@@ -41,15 +47,16 @@
     </section>
 
     <section class="essentials section-pad" id="essentials" aria-labelledby="essentials-title">
-      <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">필요한 것부터, 바로.</h2><p>길을 찾거나 입실을 준비 중이라면 여기서 시작하세요.</p></div></div>
-      <nav class="quick-index" aria-label="숙소 안내">
-        <a href="#address"><span>01</span><strong>주소·지도</strong><b aria-hidden="true">↗</b></a>
-        <a href="#checkin"><span>02</span><strong>셀프 체크인</strong><b aria-hidden="true">↗</b></a>
-        <a href="#wifi"><span>03</span><strong>와이파이</strong><b aria-hidden="true">↗</b></a>
-        <a href="#facilities"><span>04</span><strong>시설 사용</strong><b aria-hidden="true">↗</b></a>
-        <a href="#transport"><span>05</span><strong>교통·주차</strong><b aria-hidden="true">↗</b></a>
-        <a href="#checkout"><span>06</span><strong>체크아웃</strong><b aria-hidden="true">↗</b></a>
-      </nav>
+      <div class="section-heading"><span class="section-index">01 / GUEST ESSENTIALS</span><div><h2 id="essentials-title">필요한 것부터, 바로.</h2><p>도착 전부터 머무는 동안까지, 필요한 안내를 바로 찾으세요.</p></div></div>
+      <nav class="quick-index" aria-label="숙소 안내"><a href="#address"><span>01</span><strong>주소·지도</strong><b aria-hidden="true">↗</b></a>
+<a href="#checkin"><span>02</span><strong>셀프 체크인</strong><b aria-hidden="true">↗</b></a>
+<a href="#transport"><span>03</span><strong>교통·주차</strong><b aria-hidden="true">↗</b></a>
+<a href="#luggage"><span>04</span><strong>체크인 전 짐 보관</strong><b aria-hidden="true">↗</b></a>
+<a href="../ko.html#wifi"><span>05</span><strong>와이파이</strong><b aria-hidden="true">↗</b></a>
+<a href="#facilities"><span>06</span><strong>시설 사용</strong><b aria-hidden="true">↗</b></a>
+<a href="#delivery"><span>07</span><strong>음식 배달·인터폰</strong><b aria-hidden="true">↗</b></a>
+<a href="#waste"><span>08</span><strong>쓰레기 배출</strong><b aria-hidden="true">↗</b></a>
+<a href="#checkout"><span>09</span><strong>체크아웃</strong><b aria-hidden="true">↗</b></a></nav>
     </section>
 
     <section class="arrival section-pad" id="arrival" aria-labelledby="arrival-title">
@@ -65,10 +72,25 @@
           <p class="copy-status" role="status" aria-live="polite"></p>
         </div>
         <div class="transport-block" id="transport">
-          <span class="sub-index">02 / SUBWAY</span>
+          <span class="sub-index">02 / TRANSPORT & PARKING</span>
+          <h3>지하철·주차</h3>
           <p>용두역 1번 출구에서 도보 약 5분</p>
           <a href="../ko.html#walking-route">용두역 도보 사진 보기 ↗</a>
+          <div class="parking-summary">
+            <h4>차량으로 오신다면</h4>
+            <p>숙소 내 주차는 불가합니다. 아래 인근 주차장을 이용해 주세요.</p>
+            <p>숙소 앞 지정 주차구역과 고가도로 앞 거주자우선주차구역에는 주차하지 마세요.</p>
+            <ul>
+              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">동대문구청 주차장 · 지도 ↗</a></li>
+              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">마장축산물시장 공영주차장 · 지도 ↗</a></li>
+            </ul>
+            <a href="../ko.html#parking">주차 시간·요금 자세히 보기 ↗</a>
+          </div>
         </div>
+      </div>
+      <div class="luggage-block" id="luggage">
+        <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>체크인 전 짐 보관</h3><p>체크인 당일 대문 비밀번호를 받은 뒤, 대문 안 왼쪽 2층 계단 아래에 짐을 맡길 수 있어요.</p><p class="luggage-shared">1·2층 공용 공간으로, 다른 손님의 짐이 놓여 있을 수 있어요.</p><a href="../ko.html#luggage">짐 보관 사진과 상세 안내 ↗</a></div>
+        <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="주택 대문 안쪽 왼편 계단 아래의 공용 짐 보관 공간" loading="lazy">
       </div>
     </section>
 
@@ -97,15 +119,36 @@
 <a href="../tv/ko/"><span>04</span><strong>TV 리모컨</strong><b aria-hidden="true">↗</b></a>
 <a href="../washer/ko/"><span>05</span><strong>세탁기</strong><b aria-hidden="true">↗</b></a>
 <a href="../dryer/ko/"><span>06</span><strong>건조기</strong><b aria-hidden="true">↗</b></a></nav>
-      <div class="checkout-block" id="checkout"><span class="sub-index">CHECK-OUT / 11:00</span><h3>체크아웃</h3><p>오전 11시까지 퇴실해 주세요. 퇴실할 때 짐을 모두 챙겨 주세요.</p><a href="../ko.html#checkout-luggage">체크아웃 후 짐 보관 안내 ↗</a></div>
+    </section>
+
+    <section class="daily section-pad" aria-labelledby="daily-title">
+      <div class="section-heading"><span class="section-index">06 / DAILY LIFE</span><div><h2 id="daily-title">머무는 동안</h2><p>배달과 쓰레기 배출처럼 머무는 중 필요한 안내입니다.</p></div></div>
+      <div class="daily-grid">
+        <article class="delivery-block" id="delivery">
+          <span class="sub-index">01 / DELIVERY</span><h3>음식 배달·인터폰</h3>
+          <p>주택 대문은 잠겨 있어요. 대문을 열어 주지 않으면 배달원이 안으로 들어와 음식을 전달할 수 없습니다.</p>
+          <ol><li>벨이 울리면 실내 인터폰 화면에서 배달원인지 확인하세요.</li><li>화면 왼쪽 은색 인터폰의 위쪽 큰 버튼을 눌러 주택 대문을 열어 주세요.</li></ol>
+          <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="실내 인터폰과 벽면 안내문. 화면 왼쪽 은색 장치의 위쪽 큰 버튼이 대문 열기 버튼입니다." loading="lazy"><span>인터폰 사진 크게 보기 ↗</span></a>
+          <a class="line-link" href="../ko.html#delivery-apps">음식 배달 앱과 주소 보기 ↗</a>
+        </article>
+        <article class="waste-block" id="waste">
+          <span class="sub-index">02 / WASTE</span><h3>쓰레기 배출</h3><p>객실 안에서의 분리와 외부 배출 위치를 각각 확인해 주세요.</p>
+          <nav aria-label="쓰레기 배출"><a href="../waste/ko/">객실 내 쓰레기 안내 ↗</a><a href="../waste/outdoor/ko/">외부 쓰레기 배출 안내 ↗</a></nav>
+        </article>
+      </div>
+    </section>
+
+    <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
+      <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">체크아웃</h2><p>오전 11시까지 퇴실해 주세요. 퇴실할 때 짐을 모두 챙겨 주세요.</p></div></div>
+      <div class="checkout-body"><strong>11:00</strong><p>체크아웃 후에는 숙소에 짐을 맡길 수 없어요. 퇴실 후 주택 대문 비밀번호도 변경됩니다.</p><p>짐을 더 맡겨야 한다면 용두역 물품보관함을 이용해 주세요.</p><a href="../ko.html#checkout-luggage">체크아웃 후 짐 보관 안내 ↗</a></div>
     </section>
 
     <section class="space section-pad" id="space" aria-labelledby="space-title">
-      <div class="section-heading"><span class="section-index">06 / THE SPACE</span><div><h2 id="space-title">머무는 시간에<br>여백을 더하다.</h2><p>햇살과 나무의 질감이 머무는 파우제 1층. 공간의 모습을 먼저 둘러보세요.</p></div></div>
+      <div class="section-heading"><span class="section-index">08 / THE SPACE</span><div><h2 id="space-title">머무는 시간에<br>여백을 더하다.</h2><p>햇살과 나무의 질감이 머무는 파우제 1층. 공간의 모습을 먼저 둘러보세요.</p></div></div>
       <div class="photo-story"><figure class="photo-wide"><img src="assets/space.webp" width="1600" height="1200" alt="햇빛이 드는 파우제 1층 전경" loading="lazy"><figcaption>전경 <span>빛이 드는 1층</span></figcaption></figure><figure class="photo-narrow"><img src="assets/dining.webp" width="1600" height="1200" alt="파우제 다이닝 공간" loading="lazy"><figcaption>다이닝 <span>함께 머무는 자리</span></figcaption></figure></div>
     </section>
     <section class="rooms section-pad" id="rooms" aria-labelledby="rooms-title">
-      <div class="section-heading"><span class="section-index">07 / THE ROOMS</span><div><h2 id="rooms-title">각자의 속도로 쉬는 공간.</h2><p>세 방의 모습과 구성을 사진으로 확인해 보세요.</p></div></div>
+      <div class="section-heading"><span class="section-index">09 / THE ROOMS</span><div><h2 id="rooms-title">각자의 속도로 쉬는 공간.</h2><p>세 방의 모습과 구성을 사진으로 확인해 보세요.</p></div></div>
       <div class="room-list">
         <figure><img src="assets/room1.webp" width="1600" height="1200" alt="퀸 침대 두 개가 있는 방 1" loading="lazy"><figcaption><span>01</span><strong>방 1</strong><small>퀸 침대 2개</small></figcaption></figure>
         <figure><img src="assets/room2.webp" width="1600" height="1200" alt="침대 한 개가 있는 방 2" loading="lazy"><figcaption><span>02</span><strong>방 2</strong><small>침대 1개</small></figcaption></figure>
@@ -113,7 +156,7 @@
       </div>
     </section>
 
-    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">08 / GUEST GUIDE</span><div><h2 id="more-title">더 필요한 정보가 있나요?</h2><p>교통·주차, 배달, 쓰레기 배출 등 자세한 안내는 전체 가이드에서 확인할 수 있어요.</p><a class="full-guide-link" href="../ko.html">전체 가이드 보기 <span aria-hidden="true">↗</span></a><p class="host-note">도움이 필요하면 예약하신 플랫폼의 메시지로 호스트에게 연락해 주세요.</p></div></section>
+    <section class="more-guide section-pad" aria-labelledby="more-title"><span class="section-index">10 / GUEST GUIDE</span><div><h2 id="more-title">더 필요한 정보가 있나요?</h2><p>공항 이동과 자세한 시설 안내 등 추가 정보는 전체 가이드에서 확인할 수 있어요.</p><a class="full-guide-link" href="../ko.html">전체 가이드 보기 <span aria-hidden="true">↗</span></a><p class="host-note">도움이 필요하면 예약하신 플랫폼의 메시지로 호스트에게 연락해 주세요.</p></div></section>
   </main>
   <footer><a class="footer-brand" href="#top">PAUSE <small>1F · SEOUL</small></a><span>별도 디자인 시안 · V3</span><div><a href="../pause-1f-v2/index.html">V2 보기</a><a href="../ko.html">기존 사이트 보기</a></div></footer>
 </body>
