@@ -215,3 +215,87 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
   .picker, .manual { width: calc(100% - 1.75rem); }
   .language-card { padding-inline: .75rem; }
 }
+
+/* Manual pages follow the same type and spacing as the guest guide. */
+.brand--manual {
+  display: flex;
+  align-items: center;
+  width: min(calc(100% - 3.5rem), 53rem);
+  min-height: 5.15rem;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+.brand--manual .brand-logo-frame { width: 4.4rem; margin: 0; }
+.brand--manual .language-menu { top: 50%; transform: translateY(-50%); }
+.manual { width: min(calc(100% - 3.5rem), 53rem); }
+.manual-navigation { gap: .35rem 1.4rem; margin-top: 1rem; }
+.manual .language-return,
+.manual .manual-navigation #back-to-guide {
+  min-height: 2.65rem;
+  padding: .35rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #696358;
+  font-size: .88rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.manual .manual-navigation #back-to-guide:hover { background: transparent; color: var(--ink); }
+.manual h1,
+.manual.manual--illustrated h1 {
+  margin: .55rem 0 clamp(1.4rem, 3vw, 2.2rem);
+  font-family: inherit;
+  font-size: clamp(2.7rem, 5vw, 4.2rem);
+  font-weight: 520;
+  letter-spacing: -.065em;
+  line-height: 1.14;
+}
+.manual-instructions {
+  margin-top: 0;
+  padding: 1.25rem 0 1.6rem;
+  border-top: 1px solid #c9c5bb;
+  border-bottom: 1px solid #c9c5bb;
+  background: transparent;
+}
+.manual-instructions h2,
+.diagram-title { font-size: clamp(1.15rem, 2.1vw, 1.4rem); font-weight: 620; letter-spacing: -.025em; }
+.manual-instructions ol { margin-block: 1rem; padding-inline-start: 1.5rem; }
+.manual-instructions li { padding-inline-start: .25rem; line-height: 1.75; }
+.manual-instructions li + li { margin-top: .65rem; }
+.manual-note { margin-top: 1.1rem; }
+.diagram-title { margin-top: 2rem; }
+.sheet { text-align: start; }
+.sheet img { width: 100%; outline-color: #c9c5bb; }
+.zoom-label { color: #395344; text-decoration: underline; text-underline-offset: .25em; }
+.manual:not(.manual--illustrated) .sheet { margin-top: 1.5rem; }
+
+@media (min-width: 800px) {
+  .manual--illustrated {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    column-gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .manual--illustrated .manual-navigation,
+  .manual--illustrated h1 { grid-column: 1 / -1; }
+  .manual--illustrated .manual-instructions { grid-column: 1; grid-row: 3 / span 2; }
+  .manual--illustrated .diagram-title { grid-column: 2; grid-row: 3; margin-top: 0; }
+  .manual--illustrated .sheet { grid-column: 2; grid-row: 4; }
+}
+
+@media (max-width: 700px) {
+  .brand--manual,
+  .manual { width: calc(100% - 2.5rem); }
+  .brand--manual { min-height: 4.45rem; }
+  .brand--manual .brand-logo-frame { width: 3.9rem; }
+  .manual h1,
+  .manual.manual--illustrated h1 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+}
+
+@media (max-width: 365px) {
+  .brand--manual,
+  .manual { width: calc(100% - 1.75rem); }
+}
