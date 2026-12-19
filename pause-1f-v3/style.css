@@ -593,3 +593,4 @@ footer>span{letter-spacing:.1em}
 @media(max-width:600px){
   .quick-index .quick-group:last-child a:last-child{grid-column:1/-1}
 }
+.quick-index>.quick-group:last-child{grid-column:1/-1}
