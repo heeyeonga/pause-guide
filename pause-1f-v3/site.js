@@ -8,7 +8,7 @@ document.addEventListener('click', (event) => {
 // This enhancement leaves the original links available if JavaScript is disabled.
 const guideLabels = {
   ko: {
-    browse: '전체 안내', before: '도착 전', during: '머무는 동안', departure: '퇴실·도움',
+    browse: '전체 안내', before: '체크인 전', during: '체크인 후',
     luggageShort: '짐 보관',
     mobileTagline: '쉬면서 머무는 곳', checkoutFact: '퇴실',
     address: '주소·지도', transport: '지하철·도보', airport: '공항 교통', parking: '주차',
@@ -20,7 +20,7 @@ const guideLabels = {
     parkingAllDay: '24시간 운영', parkingWeekday: '평일 주간 운영',
   },
   en: {
-    browse: 'Full guide', before: 'Before arrival', during: 'During your stay', departure: 'Check-out & help',
+    browse: 'Full guide', before: 'Before check-in', during: 'After check-in',
     luggageShort: 'Luggage',
     mobileTagline: 'A place to pause and stay', checkoutFact: 'Check-out',
     address: 'Address & maps', transport: 'Subway & walk', airport: 'Airport route', parking: 'Parking',
@@ -32,7 +32,7 @@ const guideLabels = {
     parkingAllDay: 'Open 24 hours', parkingWeekday: 'Weekdays, daytime',
   },
   ja: {
-    browse: '案内一覧', before: '到着前', during: '滞在中', departure: 'チェックアウト・相談',
+    browse: '案内一覧', before: 'チェックイン前', during: 'チェックイン後',
     luggageShort: '荷物預かり',
     mobileTagline: '休みながら滞在する場所', checkoutFact: 'チェックアウト',
     address: '住所・地図', transport: '地下鉄・徒歩', airport: '空港アクセス', parking: '駐車場',
@@ -44,7 +44,7 @@ const guideLabels = {
     parkingAllDay: '24時間営業', parkingWeekday: '平日の日中',
   },
   zh: {
-    browse: '完整指南', before: '抵达前', during: '入住期间', departure: '退房与帮助',
+    browse: '完整指南', before: '入住前', during: '入住后',
     luggageShort: '行李寄存',
     mobileTagline: '放慢脚步，安心停留', checkoutFact: '退房',
     address: '地址·地图', transport: '地铁·步行', airport: '机场交通', parking: '停车',
@@ -149,8 +149,7 @@ if (guideIndex) {
   const labels = guideLabels[language.startsWith('zh') ? 'zh' : language] || guideLabels.en;
   const groups = [
     ['before', [['address', 'address'], ['transport', 'transport'], ['airport', 'airport'], ['parking', 'parking'], ['luggage', 'luggage'], ['checkin', 'checkin']]],
-    ['during', [['wifi', 'wifi'], ['facilities', 'facilities'], ['delivery', 'delivery'], ['waste', 'waste'], ['rooms', 'rooms']]],
-    ['departure', [['checkout', 'checkout'], ['help', 'help']]],
+    ['during', [['wifi', 'wifi'], ['facilities', 'facilities'], ['delivery', 'delivery'], ['waste', 'waste'], ['rooms', 'rooms'], ['help', 'help'], ['checkout', 'checkout']]],
   ];
   const fragment = document.createDocumentFragment();
   groups.forEach(([groupKey, links], index) => {

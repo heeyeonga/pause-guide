@@ -587,3 +587,6 @@ footer>span{letter-spacing:.1em}
   .quick-group+.quick-group{margin-top:.8rem}
   .quick-group h3{margin-bottom:.3rem}
 }
+@media(max-width:600px){
+  .quick-index .quick-group:last-child a:last-child{grid-column:1/-1}
+}
