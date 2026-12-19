@@ -57,6 +57,92 @@ const guideLabels = {
   },
 };
 
+// Show the brand and language choice once, then open directly on the task guide.
+const welcomeLanguage = (() => {
+  let saved;
+  try { saved = localStorage.getItem('pause-1f-language'); } catch (_) {}
+  if (['ko', 'en', 'ja', 'zh-cn'].includes(saved)) return saved;
+  const device = (navigator.language || 'en').toLowerCase().split('-')[0];
+  return device === 'zh' ? 'zh-cn' : ['ko', 'en', 'ja'].includes(device) ? device : 'en';
+})();
+const welcomeCopy = {
+  ko: { meaning: '독일어로 휴식, 쉼, 멈춤. 쉬면서 머무르는 곳.', choose: '언어를 선택하세요' },
+  en: { meaning: 'From the German word for rest, a break, a pause. A place to slow down and stay.', choose: 'Choose your language' },
+  ja: { meaning: 'ドイツ語で「休息・ひと休み・立ち止まること」。ゆっくり滞在する場所。', choose: '言語を選択してください' },
+  'zh-cn': { meaning: '源自德语，意为休息、停歇、暂停。一个慢下来好好停留的地方。', choose: '选择语言' },
+};
+let welcomeSeen = false;
+try { welcomeSeen = localStorage.getItem('pause-1f-welcome-seen') === '1'; } catch (_) {}
+if (window.matchMedia('(max-width:600px)').matches && !welcomeSeen && !location.hash) {
+  const welcome = document.createElement('section');
+  welcome.className = 'mobile-welcome';
+  welcome.setAttribute('role', 'dialog');
+  welcome.setAttribute('aria-modal', 'true');
+  welcome.setAttribute('aria-labelledby', 'welcome-title');
+
+  const photo = document.createElement('div');
+  photo.className = 'mobile-welcome-photo';
+  const image = document.createElement('img');
+  image.src = 'assets/hero.webp';
+  image.alt = '';
+  photo.append(image);
+
+  const panel = document.createElement('div');
+  panel.className = 'mobile-welcome-panel';
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'mobile-welcome-eyebrow';
+  eyebrow.textContent = 'PRIVATE STAY  ·  DONGDAEMUN';
+  const title = document.createElement('h1');
+  title.id = 'welcome-title';
+  title.tabIndex = -1;
+  title.textContent = 'PAUSE';
+  const name = document.createElement('p');
+  name.className = 'mobile-welcome-name';
+  name.textContent = '파우제 1F';
+  const meaning = document.createElement('p');
+  meaning.className = 'mobile-welcome-meaning';
+  meaning.textContent = welcomeCopy[welcomeLanguage].meaning;
+  const choose = document.createElement('p');
+  choose.className = 'mobile-welcome-choose';
+  choose.textContent = welcomeCopy[welcomeLanguage].choose;
+  const choices = document.createElement('nav');
+  choices.className = 'mobile-welcome-languages';
+  choices.setAttribute('aria-label', choose.textContent);
+  const pages = [['ko', '한국어', 'index.html'], ['en', 'English', 'en.html'], ['ja', '日本語', 'ja.html'], ['zh-cn', '简体中文', 'zh-cn.html']];
+  pages.forEach(([language, label, href]) => {
+    const link = document.createElement('a');
+    link.href = href;
+    link.lang = language === 'zh-cn' ? 'zh-Hans' : language;
+    link.dataset.siteLanguage = language;
+    link.textContent = label;
+    if (language === welcomeLanguage) link.classList.add('preferred');
+    link.addEventListener('click', (event) => {
+      try {
+        localStorage.setItem('pause-1f-welcome-seen', '1');
+        localStorage.setItem('pause-1f-language', language);
+      } catch (_) {}
+      if (location.pathname.endsWith('/' + href)) {
+        event.preventDefault();
+        welcome.remove();
+        document.body.classList.remove('welcome-open');
+        document.querySelector('.site-header')?.removeAttribute('inert');
+        document.querySelector('main')?.removeAttribute('inert');
+        document.querySelector('footer')?.removeAttribute('inert');
+        document.querySelector('.quick-group a')?.focus();
+      }
+    });
+    choices.append(link);
+  });
+  panel.append(eyebrow, title, name, meaning, choose, choices);
+  welcome.append(photo, panel);
+  document.body.prepend(welcome);
+  document.body.classList.add('welcome-open');
+  document.querySelector('.site-header')?.setAttribute('inert', '');
+  document.querySelector('main')?.setAttribute('inert', '');
+  document.querySelector('footer')?.setAttribute('inert', '');
+  title.focus();
+}
+
 const guideIndex = document.querySelector('.quick-index');
 if (guideIndex) {
   const language = document.documentElement.lang.toLowerCase();
