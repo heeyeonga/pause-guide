@@ -526,8 +526,8 @@ footer>span{letter-spacing:.1em}
   .hero-mobile-facts{order:3;margin:0;padding:.33rem 0 0;border-top:1px solid #6d655d;border-bottom:0}
   .hero-mobile-facts>div{padding:0 .38rem}
   .hero-mobile-facts>div:first-child{padding-left:0}
-  .hero-mobile-facts dt{font-size:.61rem;line-height:1.15}
-  .hero-mobile-facts dd,.hero-mobile-facts>div:last-child dd{margin-top:.13rem;font-size:.88rem;font-weight:400;line-height:1.2}
+  .hero-mobile-facts dt{font-size:.7rem;line-height:1.2}
+  .hero-mobile-facts dd,.hero-mobile-facts>div:last-child dd{margin-top:.17rem;font-size:1.02rem;font-weight:400;line-height:1.25}
   .hero-mobile-facts dd small{display:none}
   .hero-mobile-actions,.hero-statement,.hero-meaning,.hero-times,.hero-actions{display:none}
   .essentials.section-pad{padding:.65rem 1.1rem 1rem}
@@ -580,6 +580,8 @@ footer>span{letter-spacing:.1em}
 /* Give the time strip and directory heading room on regular-height phones. */
 @media(max-width:600px) and (min-height:650px){
   .hero-panel{padding-top:.95rem;padding-bottom:.8rem}
+  .hero-mobile-facts dt{font-size:.76rem}
+  .hero-mobile-facts dd,.hero-mobile-facts>div:last-child dd{font-size:1.16rem}
   .essentials.section-pad{padding-top:1.05rem}
   .essentials .section-heading{margin-bottom:.75rem}
   .quick-group+.quick-group{margin-top:.8rem}
