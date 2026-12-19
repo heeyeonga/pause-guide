@@ -8,7 +8,7 @@ document.addEventListener('click', (event) => {
 // This enhancement leaves the original links available if JavaScript is disabled.
 const guideLabels = {
   ko: {
-    browse: '전체 안내', before: '체크인 전', during: '체크인 후', departure: '체크아웃',
+    browse: '전체 안내', languageHome: '언어 선택', before: '체크인 전', during: '체크인 후', departure: '체크아웃',
     luggageShort: '짐 보관',
     mobileTagline: '쉬면서 머무는 곳', checkoutFact: '체크아웃',
     address: '주소·지도', transport: '지하철·도보', airport: '공항 교통', parking: '주차',
@@ -20,7 +20,7 @@ const guideLabels = {
     parkingAllDay: '24시간 운영', parkingWeekday: '평일 주간 운영',
   },
   en: {
-    browse: 'Full guide', before: 'Before check-in', during: 'After check-in', departure: 'Check-out',
+    browse: 'Full guide', languageHome: 'Language', before: 'Before check-in', during: 'After check-in', departure: 'Check-out',
     luggageShort: 'Luggage',
     mobileTagline: 'A place to pause and stay', checkoutFact: 'Check-out',
     address: 'Address & maps', transport: 'Subway & walk', airport: 'Airport route', parking: 'Parking',
@@ -32,7 +32,7 @@ const guideLabels = {
     parkingAllDay: 'Open 24 hours', parkingWeekday: 'Weekdays, daytime',
   },
   ja: {
-    browse: '案内一覧', before: 'チェックイン前', during: 'チェックイン後', departure: 'チェックアウト',
+    browse: '案内一覧', languageHome: '言語選択', before: 'チェックイン前', during: 'チェックイン後', departure: 'チェックアウト',
     luggageShort: '荷物預かり',
     mobileTagline: '休みながら滞在する場所', checkoutFact: 'チェックアウト',
     address: '住所・地図', transport: '地下鉄・徒歩', airport: '空港アクセス', parking: '駐車場',
@@ -44,7 +44,7 @@ const guideLabels = {
     parkingAllDay: '24時間営業', parkingWeekday: '平日の日中',
   },
   zh: {
-    browse: '完整指南', before: '入住前', during: '入住后', departure: '退房',
+    browse: '完整指南', languageHome: '选择语言', before: '入住前', during: '入住后', departure: '退房',
     luggageShort: '行李寄存',
     mobileTagline: '放慢脚步，安心停留', checkoutFact: '退房',
     address: '地址·地图', transport: '地铁·步行', airport: '机场交通', parking: '停车',
@@ -182,7 +182,17 @@ if (guideIndex) {
     browseLink.firstChild.textContent = `${labels.browse} `;
   }
   const headerLink = document.querySelector('.nav-guide');
-  if (headerLink) headerLink.firstChild.textContent = `${labels.browse} `;
+  if (headerLink) {
+    const mobile = window.matchMedia('(max-width:600px)');
+    const arrow = headerLink.querySelector('span');
+    const updateHeaderLink = () => {
+      headerLink.href = mobile.matches ? `./${location.search}` : '#essentials';
+      headerLink.firstChild.textContent = mobile.matches ? `← ${labels.languageHome}` : `${labels.browse} `;
+      if (arrow) arrow.hidden = mobile.matches;
+    };
+    mobile.addEventListener('change', updateHeaderLink);
+    updateHeaderLink();
+  }
   const heroPanel = document.querySelector('.hero-panel');
   const heroAddress = heroPanel?.querySelector('.hero-mobile-address');
   if (heroPanel && heroAddress) {
