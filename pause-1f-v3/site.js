@@ -8,36 +8,48 @@ document.addEventListener('click', (event) => {
 // This enhancement leaves the original links available if JavaScript is disabled.
 const guideLabels = {
   ko: {
-    browse: '필요한 정보 찾기', before: '도착 전', during: '머무는 동안', departure: '퇴실·도움',
+    browse: '전체 안내', before: '도착 전', during: '머무는 동안', departure: '퇴실·도움',
     luggageShort: '짐 보관',
-    address: '주소·지도', transport: '지하철·도보', airport: '공항에서 오는 길', parking: '주차',
-    luggage: '체크인 전 짐 보관', checkin: '셀프 체크인', wifi: '와이파이',
-    facilities: '냉난방·가전', delivery: '음식 배달·인터폰', waste: '쓰레기 배출',
-    rooms: '방 사진', checkout: '체크아웃', help: '호스트에게 연락',
+    address: '주소·지도', transport: '지하철·도보', airport: '공항 교통', parking: '주차',
+    luggage: '짐 보관', checkin: '셀프 체크인', wifi: '와이파이',
+    facilities: '냉난방·가전', delivery: '배달·인터폰', waste: '쓰레기 배출',
+    rooms: '방 사진', checkout: '체크아웃', help: '호스트 연락',
+    wifiLead: '먼저 5 GHz에 연결하세요. 신호가 약하면 2.4 GHz를 선택하세요.',
+    wifiPrimary: '먼저 연결 · 5 GHz', wifiFallback: '신호가 약할 때 · 2.4 GHz',
+    parkingAllDay: '24시간 운영', parkingWeekday: '평일 주간 운영',
   },
   en: {
-    browse: 'Find what you need', before: 'Before arrival', during: 'During your stay', departure: 'Check-out & help',
+    browse: 'Full guide', before: 'Before arrival', during: 'During your stay', departure: 'Check-out & help',
     luggageShort: 'Luggage',
-    address: 'Address & maps', transport: 'Subway & walk', airport: 'From the airport', parking: 'Parking',
-    luggage: 'Luggage before check-in', checkin: 'Self check-in', wifi: 'Wi-Fi',
-    facilities: 'Heating, cooling & appliances', delivery: 'Delivery & intercom', waste: 'Waste disposal',
-    rooms: 'Room photos', checkout: 'Check-out', help: 'Contact your host',
+    address: 'Address & maps', transport: 'Subway & walk', airport: 'Airport route', parking: 'Parking',
+    luggage: 'Luggage', checkin: 'Self check-in', wifi: 'Wi-Fi',
+    facilities: 'Facilities', delivery: 'Delivery & gate', waste: 'Waste',
+    rooms: 'Room photos', checkout: 'Check-out', help: 'Host contact',
+    wifiLead: 'Try 5 GHz first. If the signal is weak, choose 2.4 GHz.',
+    wifiPrimary: 'Try first · 5 GHz', wifiFallback: 'Weak signal · 2.4 GHz',
+    parkingAllDay: 'Open 24 hours', parkingWeekday: 'Weekdays, daytime',
   },
   ja: {
-    browse: '案内から探す', before: '到着前', during: '滞在中', departure: 'チェックアウト・相談',
+    browse: '案内一覧', before: '到着前', during: '滞在中', departure: 'チェックアウト・相談',
     luggageShort: '荷物預かり',
-    address: '住所・地図', transport: '地下鉄・徒歩', airport: '空港からのアクセス', parking: '駐車場',
-    luggage: 'チェックイン前の荷物', checkin: 'セルフチェックイン', wifi: 'Wi-Fi',
-    facilities: '冷暖房・家電', delivery: '出前・インターホン', waste: 'ゴミ出し',
+    address: '住所・地図', transport: '地下鉄・徒歩', airport: '空港アクセス', parking: '駐車場',
+    luggage: '荷物預かり', checkin: 'チェックイン', wifi: 'Wi-Fi',
+    facilities: '設備・家電', delivery: '出前・門の開け方', waste: 'ゴミ出し',
     rooms: '部屋の写真', checkout: 'チェックアウト', help: 'ホストに連絡',
+    wifiLead: 'まず5 GHzに接続してください。電波が弱い場合は2.4 GHzを選んでください。',
+    wifiPrimary: 'まず接続 · 5 GHz', wifiFallback: '電波が弱い時 · 2.4 GHz',
+    parkingAllDay: '24時間営業', parkingWeekday: '平日の日中',
   },
   zh: {
-    browse: '查找所需信息', before: '抵达前', during: '入住期间', departure: '退房与帮助',
+    browse: '完整指南', before: '抵达前', during: '入住期间', departure: '退房与帮助',
     luggageShort: '行李寄存',
-    address: '地址与地图', transport: '地铁与步行', airport: '从机场前往', parking: '停车',
-    luggage: '入住前行李寄存', checkin: '自助入住', wifi: 'Wi-Fi',
-    facilities: '空调、暖气与电器', delivery: '外卖与室内对讲机', waste: '垃圾分类',
+    address: '地址·地图', transport: '地铁·步行', airport: '机场交通', parking: '停车',
+    luggage: '行李寄存', checkin: '自助入住', wifi: 'Wi-Fi',
+    facilities: '空调·家电', delivery: '外卖·对讲机', waste: '垃圾分类',
     rooms: '房间照片', checkout: '退房', help: '联系房东',
+    wifiLead: '先连接5 GHz。信号较弱时，请改用2.4 GHz。',
+    wifiPrimary: '优先连接 · 5 GHz', wifiFallback: '信号较弱时 · 2.4 GHz',
+    parkingAllDay: '24小时开放', parkingWeekday: '工作日白天',
   },
 };
 
@@ -100,6 +112,29 @@ if (guideIndex) {
       fragment.append(link);
     });
     mobileShortcuts.replaceChildren(fragment);
+  }
+  const wifiIntro = document.querySelector('#wifi .section-heading p');
+  if (wifiIntro) wifiIntro.textContent = labels.wifiLead;
+  const wifiNames = document.querySelectorAll('.wifi-info .copy-label');
+  if (wifiNames.length >= 2) {
+    wifiNames[0].textContent = labels.wifiPrimary;
+    wifiNames[1].textContent = labels.wifiFallback;
+  }
+  const parkingList = document.querySelector('.parking-summary ul');
+  if (parkingList) {
+    const allDay = parkingList.querySelector('a[href*="1700591572"]')?.closest('li');
+    const weekday = parkingList.querySelector('a[href*="36003346"]')?.closest('li');
+    if (allDay && weekday) {
+      parkingList.prepend(allDay);
+      const parkingCaution = parkingList.previousElementSibling;
+      if (parkingCaution?.tagName === 'P') parkingList.after(parkingCaution);
+      for (const [item, caption] of [[allDay, labels.parkingAllDay], [weekday, labels.parkingWeekday]]) {
+        const timing = document.createElement('strong');
+        timing.className = 'parking-type';
+        timing.textContent = caption;
+        item.querySelector('a')?.prepend(timing);
+      }
+    }
   }
 }
 

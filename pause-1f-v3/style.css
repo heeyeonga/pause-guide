@@ -469,3 +469,43 @@ footer>span{letter-spacing:.1em}
   .hero-mobile-actions a span{display:inline;color:#b5aa9b}
   .hero-mobile-actions a:hover,.hero-mobile-actions a:focus-visible,.hero-mobile-actions a:first-child:hover,.hero-mobile-actions a:first-child:focus-visible{background:#3b342d;color:var(--ivory)}
 }
+
+/* On short phones, keep all four essentials above the first fold. */
+@media(max-width:600px) and (max-height:640px){
+  .site-header{height:4rem}
+  .brand{width:3.7rem;height:3.7rem}
+  .hero-photo{height:5rem}
+  .hero-panel{padding-top:.7rem}
+  .hero-panel .eyebrow{display:none}
+  .hero h1{margin-top:0;font-size:3rem}
+  .hero h1 small{margin-top:.1rem}
+  .hero-mobile-address{margin-top:.5rem;padding-top:.45rem}
+  .hero-mobile-facts{margin-top:.4rem;padding:.48rem 0}
+  .hero-mobile-actions{margin-top:.3rem}
+}
+
+/* A compact index keeps the guest's next task scannable without changing the editorial style. */
+@media(max-width:600px){
+  .quick-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}
+  .quick-group h3{grid-column:1/-1;margin-bottom:.65rem}
+  .quick-group a{min-width:0;min-height:3.4rem;gap:.3rem;padding:.6rem .6rem;border-bottom:1px solid var(--line)}
+  .quick-group a:nth-of-type(odd){padding-left:0;border-right:1px solid var(--line)}
+  .quick-group a:nth-of-type(even){padding-right:0}
+  .quick-index .quick-group a:last-child{grid-column:auto}
+  .quick-index .quick-group a:last-child:nth-of-type(odd){grid-column:1/-1;border-right:0}
+  .quick-group a span{font-size:.89rem;line-height:1.4}
+  .quick-group a b{font-size:.9rem}
+}
+
+/* Put the useful choice first in Wi-Fi and parking details. */
+.wifi-info .copy-label{font-size:.83rem;font-weight:650}
+.parking-summary .parking-type{display:block;margin-bottom:.28rem;color:#755e49;font-size:.78rem;font-weight:650}
+@media(max-width:600px){
+  .transport-block .parking-summary li a{font-size:.93rem}
+  .parking-summary li small{font-size:.82rem}
+  .stay-info.section-pad{padding-top:2.4rem}
+  .stay-info .section-heading{margin-bottom:1.25rem}
+  .stay-info .section-heading h2{margin-top:.55rem}
+  .stay-info .section-heading p{margin-top:.45rem;line-height:1.6}
+  .wifi-info .copy-field{min-height:4.25rem;padding:.55rem 0}
+}
