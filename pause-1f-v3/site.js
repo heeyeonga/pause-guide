@@ -10,8 +10,9 @@ const guideLabels = {
   ko: {
     browse: '전체 안내', before: '도착 전', during: '머무는 동안', departure: '퇴실·도움',
     luggageShort: '짐 보관',
+    mobileTagline: '쉬면서 머무는 곳', checkoutFact: '퇴실',
     address: '주소·지도', transport: '지하철·도보', airport: '공항 교통', parking: '주차',
-    luggage: '짐 보관', checkin: '셀프 체크인', wifi: '와이파이',
+    luggage: '체크인 전 짐', checkin: '셀프 체크인', wifi: '와이파이',
     facilities: '냉난방·가전', delivery: '배달·인터폰', waste: '쓰레기 배출',
     rooms: '방 사진', checkout: '체크아웃', help: '호스트 연락',
     wifiLead: '먼저 5 GHz에 연결하세요. 신호가 약하면 2.4 GHz를 선택하세요.',
@@ -21,8 +22,9 @@ const guideLabels = {
   en: {
     browse: 'Full guide', before: 'Before arrival', during: 'During your stay', departure: 'Check-out & help',
     luggageShort: 'Luggage',
+    mobileTagline: 'A place to pause and stay', checkoutFact: 'Check-out',
     address: 'Address & maps', transport: 'Subway & walk', airport: 'Airport route', parking: 'Parking',
-    luggage: 'Luggage', checkin: 'Self check-in', wifi: 'Wi-Fi',
+    luggage: 'Early bag drop', checkin: 'Self check-in', wifi: 'Wi-Fi',
     facilities: 'Facilities', delivery: 'Delivery & gate', waste: 'Waste',
     rooms: 'Room photos', checkout: 'Check-out', help: 'Host contact',
     wifiLead: 'Try 5 GHz first. If the signal is weak, choose 2.4 GHz.',
@@ -32,8 +34,9 @@ const guideLabels = {
   ja: {
     browse: '案内一覧', before: '到着前', during: '滞在中', departure: 'チェックアウト・相談',
     luggageShort: '荷物預かり',
+    mobileTagline: '休みながら滞在する場所', checkoutFact: 'チェックアウト',
     address: '住所・地図', transport: '地下鉄・徒歩', airport: '空港アクセス', parking: '駐車場',
-    luggage: '荷物預かり', checkin: 'チェックイン', wifi: 'Wi-Fi',
+    luggage: 'チェックイン前の荷物', checkin: 'チェックイン', wifi: 'Wi-Fi',
     facilities: '設備・家電', delivery: '出前・門の開け方', waste: 'ゴミ出し',
     rooms: '部屋の写真', checkout: 'チェックアウト', help: 'ホストに連絡',
     wifiLead: 'まず5 GHzに接続してください。電波が弱い場合は2.4 GHzを選んでください。',
@@ -43,8 +46,9 @@ const guideLabels = {
   zh: {
     browse: '完整指南', before: '抵达前', during: '入住期间', departure: '退房与帮助',
     luggageShort: '行李寄存',
+    mobileTagline: '放慢脚步，安心停留', checkoutFact: '退房',
     address: '地址·地图', transport: '地铁·步行', airport: '机场交通', parking: '停车',
-    luggage: '行李寄存', checkin: '自助入住', wifi: 'Wi-Fi',
+    luggage: '入住前行李', checkin: '自助入住', wifi: 'Wi-Fi',
     facilities: '空调·家电', delivery: '外卖·对讲机', waste: '垃圾分类',
     rooms: '房间照片', checkout: '退房', help: '联系房东',
     wifiLead: '先连接5 GHz。信号较弱时，请改用2.4 GHz。',
@@ -94,24 +98,18 @@ if (guideIndex) {
   }
   const headerLink = document.querySelector('.nav-guide');
   if (headerLink) headerLink.firstChild.textContent = `${labels.browse} `;
-  const mobileShortcuts = document.querySelector('.hero-mobile-actions');
-  if (mobileShortcuts) {
-    const shortcuts = [
-      ['checkin', labels.checkin], ['wifi', labels.wifi],
-      ['parking', labels.parking], ['luggage', labels.luggageShort],
-    ];
-    const fragment = document.createDocumentFragment();
-    shortcuts.forEach(([target, label]) => {
-      const link = document.createElement('a');
-      link.href = `#${target}`;
-      link.append(document.createTextNode(`${label} `));
-      const arrow = document.createElement('span');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
-      link.append(arrow);
-      fragment.append(link);
-    });
-    mobileShortcuts.replaceChildren(fragment);
+  const heroPanel = document.querySelector('.hero-panel');
+  const heroAddress = heroPanel?.querySelector('.hero-mobile-address');
+  if (heroPanel && heroAddress) {
+    const tagline = document.createElement('p');
+    tagline.className = 'hero-mobile-tagline';
+    tagline.textContent = labels.mobileTagline;
+    heroAddress.before(tagline);
+    const checkoutFact = heroPanel.querySelector('.hero-mobile-facts>div:last-child');
+    if (checkoutFact) {
+      checkoutFact.querySelector('dt').textContent = labels.checkoutFact;
+      checkoutFact.querySelector('dd').textContent = '11:00';
+    }
   }
   const wifiIntro = document.querySelector('#wifi .section-heading p');
   if (wifiIntro) wifiIntro.textContent = labels.wifiLead;
