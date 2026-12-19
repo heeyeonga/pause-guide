@@ -110,13 +110,14 @@ if (window.matchMedia('(max-width:600px)').matches && location.pathname.endsWith
   const pages = [['ko', '한국어', 'index.html'], ['en', 'English', 'en.html'], ['ja', '日本語', 'ja.html'], ['zh-cn', '简体中文', 'zh-cn.html']];
   pages.forEach(([language, label, href]) => {
     const link = document.createElement('a');
-    link.href = href;
+    link.href = href + location.search;
     link.lang = language === 'zh-cn' ? 'zh-Hans' : language;
     link.dataset.siteLanguage = language;
     link.textContent = label;
     if (language === welcomeLanguage) link.classList.add('preferred');
     link.addEventListener('click', (event) => {
       try {
+        localStorage.setItem('pause-1f-welcome-seen', '1');
         localStorage.setItem('pause-1f-language', language);
       } catch (_) {}
       if (location.pathname.endsWith('/' + href)) {
