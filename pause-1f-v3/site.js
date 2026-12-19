@@ -57,7 +57,7 @@ const guideLabels = {
   },
 };
 
-// Show the brand and language choice once, then open directly on the task guide.
+// Show the brand and language choice at the shared mobile address.
 const welcomeLanguage = (() => {
   let saved;
   try { saved = localStorage.getItem('pause-1f-language'); } catch (_) {}
@@ -71,9 +71,8 @@ const welcomeCopy = {
   ja: { meaning: 'ドイツ語で「休息・ひと休み・立ち止まること」。ゆっくり滞在する場所。', choose: '言語を選択してください' },
   'zh-cn': { meaning: '源自德语，意为休息、停歇、暂停。一个慢下来好好停留的地方。', choose: '选择语言' },
 };
-let welcomeSeen = false;
-try { welcomeSeen = localStorage.getItem('pause-1f-welcome-seen') === '1'; } catch (_) {}
-if (window.matchMedia('(max-width:600px)').matches && !welcomeSeen && !location.hash) {
+// The shared address always opens the language choice; explicit language URLs open the guide.
+if (window.matchMedia('(max-width:600px)').matches && location.pathname.endsWith('/') && !location.hash) {
   const welcome = document.createElement('section');
   welcome.className = 'mobile-welcome';
   welcome.setAttribute('role', 'dialog');
@@ -118,7 +117,6 @@ if (window.matchMedia('(max-width:600px)').matches && !welcomeSeen && !location.
     if (language === welcomeLanguage) link.classList.add('preferred');
     link.addEventListener('click', (event) => {
       try {
-        localStorage.setItem('pause-1f-welcome-seen', '1');
         localStorage.setItem('pause-1f-language', language);
       } catch (_) {}
       if (location.pathname.endsWith('/' + href)) {
