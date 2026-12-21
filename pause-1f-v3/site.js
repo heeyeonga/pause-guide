@@ -183,7 +183,7 @@ if (guideIndex) {
   }
   const headerLink = document.querySelector('.nav-guide');
   if (headerLink) {
-    headerLink.href = `./${location.search}`;
+    headerLink.href = '../pause_1f_main/';
     headerLink.firstChild.textContent = `← ${labels.languageHome}`;
     const arrow = headerLink.querySelector('span');
     if (arrow) arrow.hidden = true;
