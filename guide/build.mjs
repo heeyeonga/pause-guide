@@ -166,7 +166,6 @@ if (missing.length && !preview) throw new Error(`Add the original images before 
 for (const appliance of appliances) {
   const base = '../'.repeat(appliance.route.split('/').length);
   const manualBase = `../${base}`;
-  const homeSection = appliance.type === 'waste' ? 'waste' : 'facilities';
   const nextGuide = appliances.find(({ route }) => route === appliance.nextRoute);
   if (appliance.nextRoute && !nextGuide) throw new Error(`Missing next guide: ${appliance.nextRoute}`);
   await output(`${appliance.route}/index.html`, shell({
@@ -180,7 +179,6 @@ for (const appliance of appliances) {
       : '';
     const body = `  <main class="manual${instructions ? ' manual--illustrated' : ''}">
     <div class="manual-navigation">
-      <a class="language-return" id="back-to-guide" href="${manualBase}${homePath(language.key)}#${homeSection}"><span aria-hidden="true">←</span> ${language.guideBack}</a>
       <a class="language-return" href="../">${language.back}</a>
     </div>
     <h1>${escape(title)}</h1>

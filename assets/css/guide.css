@@ -158,7 +158,6 @@ h1 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.75rem); line-height: 1.32; fo
 .manual-note { margin: .55rem 0 0; font-weight: 650; color: var(--wood); }
 .diagram-title { margin-top: 1.55rem; }
 .manual-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
-.manual-navigation #back-to-guide { gap: .4rem; color: #fffdf9; background: var(--wood); }
 .language-return {
   display: inline-flex;
   min-height: 2.75rem;
@@ -207,7 +206,6 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
 
 @media (hover: hover) {
   .language-card:hover, .language-return:hover, .zoom-controls button:enabled:hover { background: var(--highlight); }
-  .manual-navigation #back-to-guide:hover { background: #1e3026; }
   .sheet:hover .zoom-label { text-decoration: underline; }
 }
 
@@ -230,8 +228,7 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
 .brand--manual .language-menu { top: 50%; transform: translateY(-50%); }
 .manual { width: min(calc(100% - 3.5rem), 53rem); }
 .manual-navigation { gap: .35rem 1.4rem; margin-top: 1rem; }
-.manual .language-return,
-.manual .manual-navigation #back-to-guide {
+.manual .language-return {
   min-height: 2.65rem;
   padding: .35rem 0;
   border: 0;
@@ -243,7 +240,6 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: .24em;
 }
-.manual .manual-navigation #back-to-guide:hover { background: transparent; color: var(--ink); }
 .manual h1,
 .manual.manual--illustrated h1 {
   margin: .55rem 0 clamp(1.4rem, 3vw, 2.2rem);

@@ -176,7 +176,7 @@ export const facilityInstructions = {
       steps: [
         '세탁물과 건조기용 섬유유연제 시트 한 장을 넣고 문을 닫으세요.',
         '‘전원’ 버튼을 눌러 건조기를 켜세요.',
-        '다이얼을 돌려 ‘표준건조’를 선택하세요.',
+        '건조기 하단 조작부에서 ‘표준건조’를 터치하세요.',
         '‘동작/일시정지’ 버튼을 눌러 시작하세요.',
       ],
       imageTitle: '건조기 버튼 그림 안내',
@@ -186,7 +186,7 @@ export const facilityInstructions = {
       steps: [
         'Load your laundry and one dryer sheet, then close the door.',
         'Press Power (전원).',
-        'Turn the dial to Standard Dry (표준건조).',
+        'Tap Standard Dry (표준건조) on the lower control panel.',
         'Press Start/Pause (동작 일시정지) to begin.',
       ],
       imageTitle: 'Illustrated dryer control guide',
@@ -196,7 +196,7 @@ export const facilityInstructions = {
       steps: [
         '将衣物和一张烘干机专用柔顺纸放入滚筒，然后关上门。',
         '按下电源键（전원）。',
-        '转动旋钮，选择标准烘干（표준건조）。',
+        '轻触下方操作面板上的标准烘干（표준건조）。',
         '按开始／暂停键（동작 일시정지），启动烘干。',
       ],
       imageTitle: '烘干机按键图解',
@@ -206,7 +206,7 @@ export const facilityInstructions = {
       steps: [
         '洗濯物と乾燥機用シート1枚をドラムに入れ、ドアを閉めます。',
         '電源ボタン（전원）を押します。',
-        'ダイヤルを回して標準乾燥（표준건조）を選びます。',
+        '下部の操作パネルにある「標準乾燥（표준건조）」をタッチします。',
         'スタート／一時停止ボタン（동작 일시정지）を押します。',
       ],
       imageTitle: '乾燥機の操作パネル図解',
