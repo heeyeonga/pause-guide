@@ -594,3 +594,29 @@ footer>span{letter-spacing:.1em}
   .quick-index .quick-group:last-child a:last-child{grid-column:1/-1}
 }
 .quick-index>.quick-group:last-child{grid-column:1/-1}
+
+/* The shared address offers the same language choice on larger screens. */
+@media(min-width:601px){
+  body.welcome-open{overflow:hidden}
+  .mobile-welcome{position:fixed;inset:0;z-index:1000;display:grid;grid-template-columns:minmax(0,54%) minmax(0,46%);height:100dvh;overflow-y:auto;background:#25221e;color:#fbf9f4}
+  .mobile-welcome-photo{min-height:0;overflow:hidden}
+  .mobile-welcome-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .mobile-welcome-panel{display:flex;flex-direction:column;min-width:0;padding:clamp(2rem,4.8vw,5rem)}
+  .mobile-welcome-eyebrow{margin:0;color:#bda68b;font-family:"SUIT",sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.2em}
+  .mobile-welcome h1{margin:clamp(2rem,5vh,4rem) 0 0;font-family:"MaruBuri","Noto Serif CJK KR",serif;font-size:clamp(4.5rem,9vw,8rem);font-weight:300;line-height:1}
+  .mobile-welcome h1:focus{outline:none}
+  .mobile-welcome-name{margin:.5rem 0 0;font-family:"MaruBuri","Noto Serif CJK KR",serif;font-size:1.25rem}
+  .mobile-welcome-meaning{max-width:25rem;margin:clamp(1rem,3vh,2rem) 0 0;font-family:"MaruBuri","Noto Serif CJK KR",serif;font-size:clamp(1.15rem,2vw,1.7rem);line-height:1.6;word-break:keep-all}
+  .mobile-welcome-choose{margin:auto 0 .75rem;padding-top:1.2rem;border-top:1px solid #6d655d;color:#cfc4b6;font-size:.86rem}
+  .mobile-welcome-languages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .mobile-welcome-languages a{display:flex;align-items:center;justify-content:space-between;min-height:3.6rem;padding:.8rem 1rem;border:1px solid #766d63;color:#fbf9f4;font-size:1rem;text-decoration:none}
+  .mobile-welcome-languages a::after{content:'↗';color:#bda68b}
+  .mobile-welcome-languages a.preferred{border-color:#fbf9f4;background:#fbf9f4;color:#25221e}
+  .mobile-welcome-languages a.preferred::after{color:#7a6652}
+  .mobile-welcome-languages a:focus-visible{outline:2px solid #d8b98d;outline-offset:2px}
+}
+@media(min-width:601px) and (max-width:900px){
+  .mobile-welcome{grid-template-columns:minmax(0,42%) minmax(0,58%)}
+  .mobile-welcome-panel{padding:clamp(1.5rem,4vw,3rem)}
+  .mobile-welcome h1{font-size:clamp(4rem,10vw,6rem)}
+}

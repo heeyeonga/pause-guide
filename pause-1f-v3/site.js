@@ -57,7 +57,7 @@ const guideLabels = {
   },
 };
 
-// Show the brand and language choice at the shared mobile address.
+// Show the brand and language choice at the shared address.
 const welcomeLanguage = (() => {
   let saved;
   try { saved = localStorage.getItem('pause-1f-language'); } catch (_) {}
@@ -72,7 +72,7 @@ const welcomeCopy = {
   'zh-cn': { meaning: '源自德语，意为休息、停歇、暂停。一个慢下来好好停留的地方。', choose: '选择语言' },
 };
 // The shared address always opens the language choice; explicit language URLs open the guide.
-if (window.matchMedia('(max-width:600px)').matches && location.pathname.endsWith('/') && !location.hash) {
+if (location.pathname.endsWith('/') && !location.hash) {
   const welcome = document.createElement('section');
   welcome.className = 'mobile-welcome';
   welcome.setAttribute('role', 'dialog');
@@ -183,15 +183,10 @@ if (guideIndex) {
   }
   const headerLink = document.querySelector('.nav-guide');
   if (headerLink) {
-    const mobile = window.matchMedia('(max-width:600px)');
+    headerLink.href = `./${location.search}`;
+    headerLink.firstChild.textContent = `← ${labels.languageHome}`;
     const arrow = headerLink.querySelector('span');
-    const updateHeaderLink = () => {
-      headerLink.href = mobile.matches ? `./${location.search}` : '#essentials';
-      headerLink.firstChild.textContent = mobile.matches ? `← ${labels.languageHome}` : `${labels.browse} `;
-      if (arrow) arrow.hidden = mobile.matches;
-    };
-    mobile.addEventListener('change', updateHeaderLink);
-    updateHeaderLink();
+    if (arrow) arrow.hidden = true;
   }
   const heroPanel = document.querySelector('.hero-panel');
   const heroAddress = heroPanel?.querySelector('.hero-mobile-address');
