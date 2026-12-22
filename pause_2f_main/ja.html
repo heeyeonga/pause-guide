@@ -9,8 +9,8 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=guide-menu-2">
-  <script src="site.js?v=guide-menu-2" defer></script>
+  <link rel="stylesheet" href="floor.css?v=wifi-2f-1">
+  <script src="site.js?v=wifi-2f-1" defer></script>
 </head>
 <body id="top" data-copied="住所をコピーしました。" data-copy-error="住所を長押ししてコピーしてください。">
   <header class="site-header">
@@ -146,7 +146,39 @@
     </section>
 
     <section class="daily section-pad" id="wifi" aria-labelledby="wifi-title">
-      <div class="section-heading"><div><h2 id="wifi-title">Wi-Fi</h2><p>室内のWi-Fi案内をご確認ください。接続できない場合は、予約サイトのメッセージでホストにご連絡ください。</p></div></div>
+      <div class="section-heading"><div><h2 id="wifi-title">2階のWi-Fi</h2><p>ネットワークを選び、下記のパスワードを入力してください。接続できない場合は、予約サイトからホストにご連絡ください。</p></div></div>
+      <div class="wifi-connect" data-copied="コピーしました。" data-copy-error="文字を長押ししてコピーしてください。">
+        <div class="wifi-credentials" hidden>
+          <dl>
+            <div class="wifi-field">
+              <dt>ネットワーク · 5 GHz</dt>
+              <dd><span class="wifi-value" data-wifi-value="five" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="five" aria-label="コピー · ネットワーク · 5 GHz">コピー</button></dd>
+            </div>
+            <div class="wifi-field">
+              <dt>ネットワーク · 2.4 GHz</dt>
+              <dd><span class="wifi-value" data-wifi-value="twoFour" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="twoFour" aria-label="コピー · ネットワーク · 2.4 GHz">コピー</button></dd>
+            </div>
+            <div class="wifi-field">
+              <dt>共通パスワード</dt>
+              <dd><span class="wifi-value" data-wifi-value="password" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="password" aria-label="コピー · 共通パスワード">コピー</button></dd>
+            </div>
+          </dl>
+          <p class="wifi-copy-status" role="status"></p>
+        </div>
+        <div class="wifi-codes">
+          <p>別の端末のカメラで読み取るか、QRコードをタップして拡大してください。</p>
+          <div class="wifi-qr-grid">
+            <figure>
+              <a href="assets/wifi-2f-5ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-5ghz.png" width="492" height="492" alt="Wi-Fi接続用QRコード · 5 GHz" loading="lazy" decoding="async"></a>
+              <figcaption>5 GHz</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/wifi-2f-24ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-24ghz.png" width="492" height="492" alt="Wi-Fi接続用QRコード · 2.4 GHz" loading="lazy" decoding="async"></a>
+              <figcaption>2.4 GHz</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
       <div class="waste-block" id="waste">
         <h3>ごみの分別</h3>
         <details class="waste-guide"><summary>生ごみ <span aria-hidden="true">⌄</span></summary><div><p>生ごみは専用の容器に入れてください。</p><a href="assets/food-waste.png"><img src="assets/food-waste.png" alt="生ごみ" loading="lazy" decoding="async"></a></div></details>

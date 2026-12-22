@@ -9,8 +9,8 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=guide-menu-2">
-  <script src="site.js?v=guide-menu-2" defer></script>
+  <link rel="stylesheet" href="floor.css?v=wifi-2f-1">
+  <script src="site.js?v=wifi-2f-1" defer></script>
 </head>
 <body id="top" data-copied="주소를 복사했어요." data-copy-error="주소를 길게 눌러 복사해 주세요.">
   <header class="site-header">
@@ -146,7 +146,39 @@
     </section>
 
     <section class="daily section-pad" id="wifi" aria-labelledby="wifi-title">
-      <div class="section-heading"><div><h2 id="wifi-title">와이파이</h2><p>객실의 Wi-Fi 안내문을 확인해 주세요. 연결이 어렵다면 예약 메시지로 호스트에게 연락해 주세요.</p></div></div>
+      <div class="section-heading"><div><h2 id="wifi-title">2층 와이파이</h2><p>네트워크를 선택하고 아래 비밀번호를 입력하세요. 연결이 어렵다면 예약 메시지로 호스트에게 연락해 주세요.</p></div></div>
+      <div class="wifi-connect" data-copied="복사했어요." data-copy-error="텍스트를 길게 눌러 복사해 주세요.">
+        <div class="wifi-credentials" hidden>
+          <dl>
+            <div class="wifi-field">
+              <dt>네트워크 · 5 GHz</dt>
+              <dd><span class="wifi-value" data-wifi-value="five" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="five" aria-label="복사 · 네트워크 · 5 GHz">복사</button></dd>
+            </div>
+            <div class="wifi-field">
+              <dt>네트워크 · 2.4 GHz</dt>
+              <dd><span class="wifi-value" data-wifi-value="twoFour" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="twoFour" aria-label="복사 · 네트워크 · 2.4 GHz">복사</button></dd>
+            </div>
+            <div class="wifi-field">
+              <dt>공통 비밀번호</dt>
+              <dd><span class="wifi-value" data-wifi-value="password" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="password" aria-label="복사 · 공통 비밀번호">복사</button></dd>
+            </div>
+          </dl>
+          <p class="wifi-copy-status" role="status"></p>
+        </div>
+        <div class="wifi-codes">
+          <p>다른 기기의 카메라로 스캔하거나 QR을 눌러 크게 보세요.</p>
+          <div class="wifi-qr-grid">
+            <figure>
+              <a href="assets/wifi-2f-5ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-5ghz.png" width="492" height="492" alt="Wi-Fi 연결 QR · 5 GHz" loading="lazy" decoding="async"></a>
+              <figcaption>5 GHz</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/wifi-2f-24ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-24ghz.png" width="492" height="492" alt="Wi-Fi 연결 QR · 2.4 GHz" loading="lazy" decoding="async"></a>
+              <figcaption>2.4 GHz</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
       <div class="waste-block" id="waste">
         <h3>쓰레기 분리배출</h3>
         <details class="waste-guide"><summary>음식물 쓰레기 <span aria-hidden="true">⌄</span></summary><div><p>음식물은 음식물 전용 통에 넣어 주세요.</p><a href="assets/food-waste.png"><img src="assets/food-waste.png" alt="음식물 쓰레기" loading="lazy" decoding="async"></a></div></details>
