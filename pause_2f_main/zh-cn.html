@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
   <link rel="stylesheet" href="floor.css?v=heating-room-labels-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-refresh-2f-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-readability-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
 <body id="top" data-copied="地址已复制。" data-copy-error="请长按地址后复制。">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="选择语言">简中 <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=heating-room-labels-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=heating-room-labels-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=heating-room-labels-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=heating-room-labels-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
+          <a href="ko.html?v=luggage-readability-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=luggage-readability-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=luggage-readability-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=luggage-readability-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
         </div>
       </details>
     </nav>
@@ -129,7 +129,18 @@
         </div>
       </div>
       <div class="luggage-block" id="luggage">
-        <div><h3>入住前寄存行李</h3><p>入住当天中午12点起可免费寄存行李，无需提前预约。请使用我们在中午12点发送的大门密码进入，将行李放在左侧通往二楼的楼梯下方。退房后无法寄存行李。</p><p class="luggage-shared">这是1楼和2楼共用区域，可能有其他住客的行李。</p></div>
+        <div><h3>入住前寄存行李</h3>
+          <dl class="luggage-facts">
+            <div><dt>寄存时间</dt><dd>入住当天中午 12 点起</dd></div>
+            <div><dt>费用与预约</dt><dd>免费 · 无需提前预约</dd></div>
+          </dl>
+          <ol class="luggage-steps">
+            <li>请用我们中午 12 点发给您的大门密码进入。</li>
+            <li>请将行李放在<strong>左侧通往二楼的楼梯下方</strong>。</li>
+          </ol>
+          <p class="luggage-shared">这是1楼和2楼共用区域，可能有其他住客的行李。</p>
+          <p class="luggage-limit">退房后无法在住宿内寄存行李。</p>
+        </div>
         <img src="assets/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="住宅大门内左侧楼梯下的共用行李存放处" loading="lazy">
       </div>
     </section>

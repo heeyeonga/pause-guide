@@ -208,7 +208,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-cards-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-readability-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -295,7 +295,18 @@ def build(code, c):
         <div class="v3-airport-routes">{airport_routes}</div>
       </div>
       <div class="luggage-block" id="luggage">
-        <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>{t('luggage_title')}</h3><p>{t('luggage_text')}</p><p class="luggage-shared">{t('luggage_shared')}</p></div>
+        <div><span class="sub-index">03 / BEFORE CHECK-IN</span><h3>{t('luggage_title')}</h3>
+          <dl class="luggage-facts">
+            <div><dt>{t('luggage_when_label')}</dt><dd>{t('luggage_when')}</dd></div>
+            <div><dt>{t('luggage_cost_label')}</dt><dd>{t('luggage_cost')}</dd></div>
+          </dl>
+          <ol class="luggage-steps">
+            <li>{t('luggage_gate_step')}</li>
+            <li>{t('luggage_place_before')}<strong>{t('luggage_place')}</strong>{t('luggage_place_after')}</li>
+          </ol>
+          <p class="luggage-shared">{t('luggage_shared')}</p>
+          <p class="luggage-limit">{t('checkout_no_luggage')}</p>
+        </div>
         <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="{t('luggage_photo_alt')}" loading="lazy">
       </div>
     </section>
