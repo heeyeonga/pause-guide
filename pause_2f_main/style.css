@@ -273,8 +273,8 @@ footer>span{letter-spacing:.1em}
 .facility-guide summary span{font-family:"MaruBuri",Georgia,serif;font-size:.78rem;color:#8a7865}
 .facility-guide summary strong{min-width:0;font-size:1rem;font-weight:500;overflow-wrap:anywhere}
 .facility-guide summary b{font-size:1.2rem;font-weight:400;transition:transform .15s}
-.facility-guide[open] summary{border-bottom:1px solid var(--line)}
-.facility-guide[open] summary b{transform:rotate(180deg)}
+.facility-guide[open]>summary{border-bottom:1px solid var(--line)}
+.facility-guide[open]>summary b{transform:rotate(180deg)}
 .facility-guide-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,4rem);padding:2rem 0 2.8rem}
 .facility-guide-copy,.facility-diagram{min-width:0}
 .facility-guide-copy h3{font-family:"MaruBuri","Noto Serif CJK KR","AppleMyungjo",serif;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:400;line-height:1.45;word-break:keep-all}

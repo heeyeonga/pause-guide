@@ -49,7 +49,12 @@
 .entry-caption p,.heat-steps{line-height:1.65}
 .entry-caption p{margin-top:.45rem;color:var(--soft)}
 .facilities .facility-guides{width:100%;max-width:76rem;margin-inline:auto}
-#facilities .facility-guide>summary{grid-template-columns:minmax(0,1fr) auto}
+#facilities .heating-option>summary{grid-template-columns:minmax(0,1fr) auto;min-height:3.6rem}
+.heating-options{padding-inline:clamp(.65rem,2vw,1.4rem)}
+.heating-option:last-child{border-bottom:0}
+.facilities .facility-diagram :is(figcaption,img){display:block}
+.facility-diagram .laundry-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
+.facility-diagram .laundry-photo img{position:absolute;top:-73%;left:-51%;width:200%;max-width:none;height:auto}
 #facilities .heat-grid{padding-block:clamp(1.25rem,3vw,2.5rem)}
 .heat-control{margin-bottom:1rem;color:var(--soft)}
 .heat-mode{margin-top:.9rem;color:var(--soft);line-height:1.6}

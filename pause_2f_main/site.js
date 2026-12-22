@@ -55,12 +55,15 @@ document.querySelectorAll('button[data-copy]').forEach(button => {
 
 const facilities = document.querySelector('#facilities');
 if (facilities) {
-  const openLinkedHeating = () => {
+  const openLinkedFacility = () => {
     const guide = document.getElementById(location.hash.slice(1));
-    if (guide instanceof HTMLDetailsElement && facilities.contains(guide)) guide.open = true;
+    if (!(guide instanceof HTMLDetailsElement) || !facilities.contains(guide)) return;
+    const parent = guide.parentElement.closest('details');
+    if (parent && facilities.contains(parent)) parent.open = true;
+    guide.open = true;
   };
-  openLinkedHeating();
-  window.addEventListener('hashchange', openLinkedHeating);
+  openLinkedFacility();
+  window.addEventListener('hashchange', openLinkedFacility);
 }
 
 const heatDialog = document.querySelector('.heat-dialog');
