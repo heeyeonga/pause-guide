@@ -6,6 +6,8 @@
 .quick-index>.quick-group:last-child{grid-column:auto}
 .arrival-body,.luggage-block,.floor-gallery,.entry-grid,.heat-grid,.room-list{max-width:76rem;margin-inline:auto}
 .arrival-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+.walking-steps .route-photo{width:100%;height:auto;max-width:32rem}
+.walking-steps .route-photo--portrait{max-width:20rem}
 .entry-timing,.yard-note{max-width:76rem;margin-inline:auto;color:var(--soft)}
 .entry-timing{margin-bottom:1.25rem}
 .yard-note{margin-top:1.55rem}
