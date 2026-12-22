@@ -620,3 +620,6 @@ footer>span{letter-spacing:.1em}
   .mobile-welcome-panel{padding:clamp(1.5rem,4vw,3rem)}
   .mobile-welcome h1{font-size:clamp(4rem,10vw,6rem)}
 }
+
+.walking-steps .route-photo{width:100%;height:auto;max-width:32rem}
+.walking-steps .route-photo--portrait{max-width:20rem}
