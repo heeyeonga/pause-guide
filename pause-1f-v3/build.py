@@ -301,7 +301,7 @@ def build(code, c):
     </section>
 
     <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
-      <div class="section-heading"><span class="section-index">04 / DURING YOUR STAY</span><div><h2 id="wifi-title">{t("wifi_title")}</h2><p>{t("wifi_intro")}</p></div></div>
+      <div class="section-heading"><span class="section-index">04 / WI-FI</span><div><h2 id="wifi-title">{t("wifi_title")}</h2><p>{t("wifi_intro")}</p></div></div>
       <div class="wifi-info">
         {wifi_fields}
         <details class="wifi-qr-view"><summary>{t('wifi_qr_label')} <span aria-hidden="true">⌄</span></summary><img src="../assets/home/wifi-1f.jpg" width="1080" height="1527" alt="{t('wifi_qr_alt')}" loading="lazy"><p>{t('wifi_qr_note')}</p></details>
