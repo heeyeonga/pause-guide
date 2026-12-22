@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=parking-refresh-2f-1">
-  <link rel="stylesheet" href="floor.css?v=section-order-2f-1">
+  <link rel="stylesheet" href="floor.css?v=checkin-path-2f-1">
   <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-refresh-2f-1">
   <script src="site.js?v=delivery-intercom-2f-1" defer></script>
 </head>
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="选择语言">简中 <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=parking-refresh-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=parking-refresh-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=parking-refresh-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=parking-refresh-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
+          <a href="ko.html?v=checkin-path-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=checkin-path-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=checkin-path-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=checkin-path-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
         </div>
       </details>
     </nav>
@@ -142,12 +142,31 @@
         <div><dt>二楼入户门密码</dt><dd>15:00</dd></div>
         <div><dt>开始入住</dt><dd>16:00起</dd></div>
       </dl>
-      <ol class="entry-grid">
-        <li><div class="entry-visual"><img src="assets/main-gate.jpg" alt="共用大门" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">01</span><div><h3>共用大门</h3><p>请使用预订消息中提供的大门密码。向上推开门锁盖，输入密码后放下盖子。</p></div></div></li>
-        <li><div class="entry-visual entry-visual--sign"><img src="assets/door-sign.png" alt="室外楼梯旁的“2F GUEST ENTRANCE”标识" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">02</span><div><h3>楼梯旁的二楼入口标识</h3><p>进入共用大门后，请先找到楼梯旁的“2F GUEST ENTRANCE”标识，并沿箭头方向走。</p></div></div></li>
-        <li><div class="entry-visual entry-visual--stairs"><img src="assets/stairs.jpg" alt="通往二楼专用入口的室外楼梯" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">03</span><div><h3>室外楼梯和二楼专用入口</h3><p>沿室外楼梯上楼，到达二楼专用入口。轻触门锁屏幕点亮键盘，输入预订消息中提供的房门密码数字，再按星号键（*）。</p></div></div></li>
-      </ol>
-      <p class="yard-note">大门内的院子和出入通道由一、二楼共用。为让大家都能安心休息，经过一楼入户门时，请轻声通行。</p>
+      <section class="entry-section" aria-labelledby="entry-route-title">
+        <div class="entry-section-heading">
+          <h3 id="entry-route-title">如何到达二楼入口</h3>
+          <a class="entry-jump" href="#door-opening">大门和入户门的打开方法 <span aria-hidden="true">↓</span></a>
+        </div>
+        <ol class="entry-grid" role="list">
+          <li><div class="entry-visual"><img src="assets/main-gate.jpg" alt="共用大门" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">01</span><div><h4>共用大门</h4><p>穿过共用大门，进入里面的院子。</p></div></div></li>
+          <li><div class="entry-visual entry-visual--sign"><img src="assets/door-sign.png" alt="室外楼梯旁的“2F GUEST ENTRANCE”标识" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">02</span><div><h4>楼梯旁的二楼入口标识</h4><p>进入共用大门后，请先找到楼梯旁的“2F GUEST ENTRANCE”标识，并沿箭头方向走。</p></div></div></li>
+          <li><div class="entry-visual entry-visual--stairs"><img src="assets/stairs.jpg" alt="通往二楼专用入口的室外楼梯" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">03</span><div><h4>室外楼梯</h4><p>沿室外楼梯上楼，到达二楼专用入口。</p></div></div></li>
+        </ol>
+        <p class="yard-note">大门内的院子和出入通道由一、二楼共用。为让大家都能安心休息，经过一楼入户门时，请轻声通行。</p>
+      </section>
+      <section class="entry-section" id="door-opening" aria-labelledby="door-opening-title">
+        <h3 id="door-opening-title">大门和入户门的打开方法</h3>
+        <div class="door-steps">
+          <article>
+            <div><span aria-hidden="true">01</span><h4>共用大门</h4><p>请使用预订消息中提供的大门密码。向上推开门锁盖，输入密码后放下盖子。</p></div>
+            <img src="../assets/home/main-gate.webp" width="680" height="682" alt="上下滑动共用大门门锁盖的示意图" loading="lazy" decoding="async">
+          </article>
+          <article>
+            <div><span aria-hidden="true">02</span><h4>PAUSE 二楼入户门</h4><p>轻触门锁屏幕点亮键盘，输入预订消息中提供的房门密码数字，再按<strong>星号键（*）</strong>。</p></div>
+            <img src="../assets/home/first-floor-door.webp" width="568" height="568" alt="轻触入户门锁屏幕点亮数字键盘的示意图" loading="lazy" decoding="async">
+          </article>
+        </div>
+      </section>
     </section>
 
     <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">

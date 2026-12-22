@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=parking-refresh-2f-1">
-  <link rel="stylesheet" href="floor.css?v=section-order-2f-1">
+  <link rel="stylesheet" href="floor.css?v=checkin-path-2f-1">
   <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-refresh-2f-1">
   <script src="site.js?v=delivery-intercom-2f-1" defer></script>
 </head>
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="Choose your language">EN <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=parking-refresh-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=parking-refresh-2f-1" lang="en" hreflang="en" data-site-language="en" aria-current="page">English</a>
-          <a href="ja.html?v=parking-refresh-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=parking-refresh-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=checkin-path-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=checkin-path-2f-1" lang="en" hreflang="en" data-site-language="en" aria-current="page">English</a>
+          <a href="ja.html?v=checkin-path-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=checkin-path-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -142,12 +142,31 @@
         <div><dt>2F door code</dt><dd>15:00</dd></div>
         <div><dt>Check-in begins</dt><dd>From 16:00</dd></div>
       </dl>
-      <ol class="entry-grid">
-        <li><div class="entry-visual"><img src="assets/main-gate.jpg" alt="Shared gate" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">01</span><div><h3>Shared gate</h3><p>Use the gate code from your booking messages. Lift the lock cover, enter the code and lower the cover.</p></div></div></li>
-        <li><div class="entry-visual entry-visual--sign"><img src="assets/door-sign.png" alt="2F GUEST ENTRANCE sign beside the outdoor stairs" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">02</span><div><h3>2F sign beside the stairs</h3><p>Once inside the shared gate, look for the “2F GUEST ENTRANCE” sign beside the stairs. Follow the arrow on the sign.</p></div></div></li>
-        <li><div class="entry-visual entry-visual--stairs"><img src="assets/stairs.jpg" alt="Outdoor stairs leading up to the private 2F entrance" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">03</span><div><h3>Outdoor stairs and private 2F entrance</h3><p>Go up the outdoor stairs to the private 2F entrance. Touch the lock screen to wake the keypad, enter the digits of the door code from your booking message, then press the asterisk (*) key.</p></div></div></li>
-      </ol>
-      <p class="yard-note">The courtyard and path inside the gate are shared by both floors. For everyone’s privacy, please pass quietly by the first-floor entrance.</p>
+      <section class="entry-section" aria-labelledby="entry-route-title">
+        <div class="entry-section-heading">
+          <h3 id="entry-route-title">How to reach the 2F entrance</h3>
+          <a class="entry-jump" href="#door-opening">How to open the doors <span aria-hidden="true">↓</span></a>
+        </div>
+        <ol class="entry-grid" role="list">
+          <li><div class="entry-visual"><img src="assets/main-gate.jpg" alt="Shared gate" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">01</span><div><h4>Shared gate</h4><p>Go through the shared gate into the courtyard.</p></div></div></li>
+          <li><div class="entry-visual entry-visual--sign"><img src="assets/door-sign.png" alt="2F GUEST ENTRANCE sign beside the outdoor stairs" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">02</span><div><h4>2F sign beside the stairs</h4><p>Once inside the shared gate, look for the “2F GUEST ENTRANCE” sign beside the stairs. Follow the arrow on the sign.</p></div></div></li>
+          <li><div class="entry-visual entry-visual--stairs"><img src="assets/stairs.jpg" alt="Outdoor stairs leading up to the private 2F entrance" decoding="async"></div><div class="entry-caption"><span aria-hidden="true">03</span><div><h4>Outdoor stairs</h4><p>Go up the outdoor stairs to the private 2F entrance.</p></div></div></li>
+        </ol>
+        <p class="yard-note">The courtyard and path inside the gate are shared by both floors. For everyone’s privacy, please pass quietly by the first-floor entrance.</p>
+      </section>
+      <section class="entry-section" id="door-opening" aria-labelledby="door-opening-title">
+        <h3 id="door-opening-title">How to open the doors</h3>
+        <div class="door-steps">
+          <article>
+            <div><span aria-hidden="true">01</span><h4>Shared gate</h4><p>Use the gate code from your booking messages. Lift the lock cover, enter the code and lower the cover.</p></div>
+            <img src="../assets/home/main-gate.webp" width="680" height="682" alt="Diagram showing how to slide the gate lock cover up and down" loading="lazy" decoding="async">
+          </article>
+          <article>
+            <div><span aria-hidden="true">02</span><h4>PAUSE 2F entrance door</h4><p>Touch the lock screen to wake the keypad, enter the digits of the door code from your booking message, then press the <strong>asterisk (*)</strong> key.</p></div>
+            <img src="../assets/home/first-floor-door.webp" width="568" height="568" alt="Diagram showing how to wake the entrance keypad by touching the lock screen" loading="lazy" decoding="async">
+          </article>
+        </div>
+      </section>
     </section>
 
     <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">

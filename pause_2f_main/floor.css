@@ -27,7 +27,17 @@
 .waste-location figcaption{margin-top:.4rem;color:var(--soft);font-size:.8rem;line-height:1.5}
 .entry-timing:lang(ko),.entry-schedule:lang(ko),.guest-checklist:lang(ko),.checkout-details:lang(ko){word-break:keep-all}
 .yard-note{margin-top:1.55rem}
-.entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;list-style:none}
+.entry-section{max-width:76rem;margin:clamp(2rem,4vw,3.2rem) auto 0}
+.entry-section-heading{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;column-gap:1rem;margin-bottom:1rem}
+.entry-section h3{
+  font-family:"MaruBuri","Noto Serif CJK KR","AppleMyungjo",serif;
+  font-size:clamp(1.35rem,2.45vw,1.8rem);
+  font-weight:400;
+  line-height:1.4;
+}
+.entry-jump{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;color:#6d5137;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:650}
+.entry-jump:hover,.entry-jump:focus-visible{border-bottom-color:#6d5137}
+.entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .entry-grid li{background:var(--ivory);min-width:0}
 .entry-visual{aspect-ratio:4/3;background:var(--paper);overflow:hidden}
 .entry-visual img{height:100%;object-fit:cover}
@@ -35,7 +45,7 @@
 .entry-visual--sign img{object-fit:contain;padding:clamp(.65rem,2vw,1.5rem)}
 .entry-caption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;padding:1.1rem}
 .entry-caption>span{color:#6d5137;font-variant-numeric:tabular-nums;font-weight:700}
-.entry-caption h3{font-size:1.13rem;line-height:1.4}
+.entry-caption h4{margin:0;font-size:1.13rem;line-height:1.4}
 .entry-caption p,.heat-steps{line-height:1.65}
 .entry-caption p{margin-top:.45rem;color:var(--soft)}
 .facilities .facility-guides{width:100%;max-width:76rem;margin-inline:auto}
@@ -48,7 +58,19 @@
 .heat-steps{margin:1.1rem 0;padding-inline-start:1.4rem}
 .heat-steps li+li{margin-top:.45rem}
 .heat-grid .full-guide-link{width:fit-content;max-width:100%;min-width:0;gap:.8rem;margin-top:.4rem}
-.entry-caption p:lang(ko),.heat-steps:lang(ko){word-break:keep-all}
+.entry-caption p:lang(ko),.entry-section .door-steps p:lang(ko),.heat-steps:lang(ko){word-break:keep-all}
+.entry-section .door-steps{margin-top:1rem}
+.entry-section .door-steps article{display:flex;flex-direction:column}
+.entry-section .door-steps article>div{padding:0 0 1rem}
+.entry-section .door-steps h4{
+  margin:0;
+  font-family:"MaruBuri","Noto Serif CJK KR","AppleMyungjo",serif;
+  font-size:1.15rem;
+  font-weight:400;
+  line-height:1.45;
+}
+.entry-section .door-steps p{font-size:.95rem}
+.entry-section .door-steps img{margin-top:auto}
 .heat-sheet a{display:block;border:1px solid var(--line);background:var(--paper)}
 .heat-sheet img{height:auto}
 .heat-sheet a>span{display:flex;justify-content:space-between;padding:.75rem 1rem;border-top:1px solid var(--line);font-weight:700}
