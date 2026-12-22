@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=delivery-intercom-2f-1">
+  <link rel="stylesheet" href="floor.css?v=daily-stay-2f-1">
   <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
   <script src="site.js?v=delivery-intercom-2f-1" defer></script>
 </head>
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="言語を選択">JA <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=delivery-guide-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=delivery-guide-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=delivery-guide-2f-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
-          <a href="zh-cn.html?v=delivery-guide-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=daily-stay-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=daily-stay-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=daily-stay-2f-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
+          <a href="zh-cn.html?v=daily-stay-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -180,7 +180,7 @@
       </dialog>
     </section>
 
-    <section class="daily section-pad" id="wifi" aria-labelledby="wifi-title">
+    <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
       <div class="section-heading"><div><h2 id="wifi-title">2階のWi-Fi</h2><p>ネットワークを選び、下記のパスワードを入力してください。接続できない場合は、予約サイトからホストにご連絡ください。</p></div></div>
       <div class="wifi-connect" data-copied="コピーしました。" data-copy-error="文字を長押ししてコピーしてください。">
         <div class="wifi-credentials" hidden>
@@ -214,8 +214,31 @@
           </div>
         </div>
       </div>
-      <article class="delivery-block" id="delivery" aria-labelledby="delivery-title">
-          <h3 id="delivery-title">出前・インターホン</h3>
+    </section>
+
+    <section class="daily section-pad" aria-labelledby="daily-title">
+      <div class="section-heading"><span class="section-index">06 / DAILY LIFE</span><div><h2 id="daily-title">滞在中のご案内</h2><p>出前やゴミ出しなど、滞在中に必要な情報です。</p></div></div>
+      <div class="daily-grid">
+        <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
+          <h3 id="house-rules-title">宿泊時のルール</h3>
+          <dl class="stay-rules-list">
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>靴とスリッパ</span></dt>
+              <dd>玄関で靴を脱ぎ、室内用スリッパに履き替えてください。浴室用スリッパは浴室内でのみご使用ください。外出時は屋外用スリッパかご自身の靴に履き替えてください。</dd>
+            </div>
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>屋内・屋外は全面禁煙</span></dt>
+              <dd>室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。</dd>
+            </div>
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>夜間のインターホン</span></dt>
+              <dd>午後9時から翌朝8時まではインターホンを鳴らさないでください。お困りの際はAirbnbのメッセージでご連絡ください。</dd>
+            </div>
+          </dl>
+        </section>
+
+        <article class="delivery-block" id="delivery" aria-labelledby="delivery-title">
+          <span class="sub-index">01 / DELIVERY</span><h3 id="delivery-title">出前・インターホン</h3>
           <ol class="delivery-steps"><li>ベルが鳴ったら、室内インターホンの画面で配達員を確認してください。</li><li>画面左側にある銀色のインターホンの上の大きなボタンを押して門を開けてください。</li></ol>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><span class="intercom-image"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="室内インターホンと壁の案内。銀色の機器の上の大きなボタンで門を開けます。" loading="lazy"><i class="intercom-target" aria-hidden="true"></i></span><span class="intercom-caption">共用門を開けるボタンの参考写真 ↗</span></a>
           <p class="delivery-note">出前アプリの備考欄に「PAUSE 2階」と入力してください。午後9時から翌朝8時までは、インターホンを鳴らさず、アプリで連絡してもらうようにお願いしてください。</p>
@@ -246,44 +269,36 @@
             </div>
           </details>
         </article>
-      <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
-        <h3 id="house-rules-title">宿泊時のルール</h3>
-        <dl class="stay-rules-list">
-          <div>
-            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>靴とスリッパ</span></dt>
-            <dd>玄関で靴を脱ぎ、室内用スリッパに履き替えてください。浴室用スリッパは浴室内でのみご使用ください。外出時は屋外用スリッパかご自身の靴に履き替えてください。</dd>
+
+        <article class="waste-block" id="waste" aria-labelledby="waste-title">
+          <span class="sub-index">02 / WASTE</span><h3 id="waste-title">ゴミ出し</h3>
+          <p class="waste-intro">以下の方法で分別をお願いします。分別が難しい場合は、そのままで大丈夫です。</p>
+          <div class="waste-groups">
+            <div id="waste-inside">
+              <h4>生ごみ</h4>
+              <ul>
+                <li>食べ残しはシンク横の生ごみ用のごみ箱へ入れてください。生ごみと一般ごみは分けてください。処理が難しい場合は、配達時の容器のまま冷蔵庫に入れてください。</li>
+                <li>生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>資源ごみと一般ごみ</h4>
+              <ul>
+                <li>プラスチック・紙・缶などの資源ごみは、材質ごとに表示のある容器へ入れてください。</li>
+                <li>各部屋の一般ごみはまとめて一般ごみ用の袋に入れてください。予備の袋はシンク向かいの収納棚にあります。</li>
+              </ul>
+            </div>
+            <div id="waste-outside">
+              <h4>屋外のゴミ出し案内</h4>
+              <ul>
+                <li>ごみ箱がいっぱいになったときや、においが気になるときだけ、屋外の指定場所へお出しください。</li>
+                <li>生ごみは共用門の外にあるオレンジ色の容器へ入れてください。</li>
+                <li>一般ごみと資源ごみは塀の前に置いてください。</li>
+              </ul>
+            </div>
           </div>
-          <div>
-            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>屋内・屋外は全面禁煙</span></dt>
-            <dd>室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。</dd>
-          </div>
-          <div>
-            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>夜間のインターホン</span></dt>
-            <dd>午後9時から翌朝8時まではインターホンを鳴らさないでください。お困りの際はAirbnbのメッセージでご連絡ください。</dd>
-          </div>
-        </dl>
-      </section>
-      <div class="waste-block" id="waste">
-        <h3>ごみの分別</h3>
-        <p class="waste-intro">以下の方法で分別をお願いします。分別が難しい場合は、そのままで大丈夫です。</p>
-        <div class="waste-groups">
-          <div>
-            <h4>生ごみ</h4>
-            <ul class="guest-checklist">
-            <li>食べ残しはシンク横の生ごみ用のごみ箱へ入れてください。生ごみと一般ごみは分けてください。処理が難しい場合は、配達時の容器のまま冷蔵庫に入れてください。</li>
-            <li>生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。</li>
-            <li>ごみ箱がいっぱいになったときや、においが気になるときだけ、屋外の指定場所へお出しください。共用門の外にあるオレンジ色の容器に生ごみを入れ、一般ごみ・資源ごみは塀の前に置いてください。</li>
-            </ul>
-          </div>
-          <div>
-            <h4>資源ごみと一般ごみ</h4>
-            <ul class="guest-checklist">
-            <li>プラスチック・紙・缶などの資源ごみは、材質ごとに表示のある容器へ入れてください。</li>
-            <li>各部屋の一般ごみはまとめて一般ごみ用の袋に入れてください。予備の袋はシンク向かいの収納棚にあります。</li>
-            </ul>
-          </div>
-        </div>
-        <details class="waste-guide waste-photo-guide">
+          <div class="waste-guides">
+            <details class="waste-guide waste-photo-guide">
             <summary>ごみ箱と屋外の排出場所の写真を見る <span aria-hidden="true">⌄</span></summary>
             <div class="waste-photos waste-photos--three">
               <figure class="waste-location">
@@ -306,6 +321,8 @@
               </figure>
             </div>
           </details>
+          </div>
+        </article>
       </div>
     </section>
 

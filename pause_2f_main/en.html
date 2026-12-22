@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=delivery-intercom-2f-1">
+  <link rel="stylesheet" href="floor.css?v=daily-stay-2f-1">
   <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
   <script src="site.js?v=delivery-intercom-2f-1" defer></script>
 </head>
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="Choose your language">EN <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=delivery-guide-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=delivery-guide-2f-1" lang="en" hreflang="en" data-site-language="en" aria-current="page">English</a>
-          <a href="ja.html?v=delivery-guide-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=delivery-guide-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=daily-stay-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=daily-stay-2f-1" lang="en" hreflang="en" data-site-language="en" aria-current="page">English</a>
+          <a href="ja.html?v=daily-stay-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=daily-stay-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -180,7 +180,7 @@
       </dialog>
     </section>
 
-    <section class="daily section-pad" id="wifi" aria-labelledby="wifi-title">
+    <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
       <div class="section-heading"><div><h2 id="wifi-title">2F Wi-Fi</h2><p>Select a network and enter the password below. If you have trouble connecting, message your host on the booking platform.</p></div></div>
       <div class="wifi-connect" data-copied="Copied." data-copy-error="Press and hold the text to copy it.">
         <div class="wifi-credentials" hidden>
@@ -214,8 +214,31 @@
           </div>
         </div>
       </div>
-      <article class="delivery-block" id="delivery" aria-labelledby="delivery-title">
-          <h3 id="delivery-title">Food delivery &amp; intercom</h3>
+    </section>
+
+    <section class="daily section-pad" aria-labelledby="daily-title">
+      <div class="section-heading"><span class="section-index">06 / DAILY LIFE</span><div><h2 id="daily-title">While you are here</h2><p>Practical guidance for deliveries and waste during your stay.</p></div></div>
+      <div class="daily-grid">
+        <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
+          <h3 id="house-rules-title">House rules</h3>
+          <dl class="stay-rules-list">
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>Shoes and slippers</span></dt>
+              <dd>Take off your outdoor shoes at the entrance and wear the indoor slippers inside. Bathroom slippers are for the bathroom only. When going out, change into the outdoor slippers or your own shoes.</dd>
+            </div>
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>No smoking or vaping</span></dt>
+              <dd>Smoking and vaping are prohibited indoors and in all outdoor areas inside the gate, including the courtyard. CCTV operates in shared outdoor areas.</dd>
+            </div>
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>Doorbell at night</span></dt>
+              <dd>Please avoid ringing the doorbell from 9 p.m. to 8 a.m. If you need help, contact us through Airbnb messages.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <article class="delivery-block" id="delivery" aria-labelledby="delivery-title">
+          <span class="sub-index">01 / DELIVERY</span><h3 id="delivery-title">Food delivery &amp; intercom</h3>
           <ol class="delivery-steps"><li>When the bell rings, check the indoor intercom screen to confirm the rider.</li><li>Press the large top button on the silver intercom to the left of the screen to open the house gate.</li></ol>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><span class="intercom-image"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="Indoor intercom and wall sign. The large top button on the silver unit opens the house gate." loading="lazy"><i class="intercom-target" aria-hidden="true"></i></span><span class="intercom-caption">Main gate button reference photo ↗</span></a>
           <p class="delivery-note">Put “PAUSE 2F” in the delivery notes. Between 9 p.m. and 8 a.m., ask the rider to message you through the app instead of ringing the bell.</p>
@@ -246,44 +269,36 @@
             </div>
           </details>
         </article>
-      <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
-        <h3 id="house-rules-title">House rules</h3>
-        <dl class="stay-rules-list">
-          <div>
-            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>Shoes and slippers</span></dt>
-            <dd>Take off your outdoor shoes at the entrance and wear the indoor slippers inside. Bathroom slippers are for the bathroom only. When going out, change into the outdoor slippers or your own shoes.</dd>
+
+        <article class="waste-block" id="waste" aria-labelledby="waste-title">
+          <span class="sub-index">02 / WASTE</span><h3 id="waste-title">Waste disposal</h3>
+          <p class="waste-intro">Use the bins below to sort your waste. If sorting is difficult, you can leave it as it is.</p>
+          <div class="waste-groups">
+            <div id="waste-inside">
+              <h4>Food waste</h4>
+              <ul>
+                <li>Put leftovers in the food waste bin next to the sink. Keep food waste and general waste separate. If you have trouble disposing of leftovers, leave them in the fridge in their takeaway containers.</li>
+                <li>If you run out of food waste bags, seal the leftovers and put them in the freezer.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Recycling and general waste</h4>
+              <ul>
+                <li>Sort recyclables such as plastic, paper, and cans by material and use the marked bins.</li>
+                <li>Collect general waste from the rooms in a general waste bag. Spare bags are in the cabinet opposite the sink.</li>
+              </ul>
+            </div>
+            <div id="waste-outside">
+              <h4>Outdoor disposal</h4>
+              <ul>
+                <li>Only take rubbish to the designated outdoor spots when the bins are full or starting to smell.</li>
+                <li>Put food waste in the orange bin outside the shared gate.</li>
+                <li>Leave general waste and recycling by the wall.</li>
+              </ul>
+            </div>
           </div>
-          <div>
-            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>No smoking or vaping</span></dt>
-            <dd>Smoking and vaping are prohibited indoors and in all outdoor areas inside the gate, including the courtyard. CCTV operates in shared outdoor areas.</dd>
-          </div>
-          <div>
-            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>Doorbell at night</span></dt>
-            <dd>Please avoid ringing the doorbell from 9 p.m. to 8 a.m. If you need help, contact us through Airbnb messages.</dd>
-          </div>
-        </dl>
-      </section>
-      <div class="waste-block" id="waste">
-        <h3>Sorting waste</h3>
-        <p class="waste-intro">Use the bins below to sort your waste. If sorting is difficult, you can leave it as it is.</p>
-        <div class="waste-groups">
-          <div>
-            <h4>Food waste</h4>
-            <ul class="guest-checklist">
-            <li>Put leftovers in the food waste bin next to the sink. Keep food waste and general waste separate. If you have trouble disposing of leftovers, leave them in the fridge in their takeaway containers.</li>
-            <li>If you run out of food waste bags, seal the leftovers and put them in the freezer.</li>
-            <li>Only take rubbish to the designated outdoor spots when the bins are full or starting to smell. Outside the shared gate, use the orange bin for food waste and place general waste and recycling by the wall.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Recycling and general waste</h4>
-            <ul class="guest-checklist">
-            <li>Sort recyclables such as plastic, paper, and cans by material and use the marked bins.</li>
-            <li>Collect general waste from the rooms in a general waste bag. Spare bags are in the cabinet opposite the sink.</li>
-            </ul>
-          </div>
-        </div>
-        <details class="waste-guide waste-photo-guide">
+          <div class="waste-guides">
+            <details class="waste-guide waste-photo-guide">
             <summary>See the bins and outdoor disposal location <span aria-hidden="true">⌄</span></summary>
             <div class="waste-photos waste-photos--three">
               <figure class="waste-location">
@@ -306,6 +321,8 @@
               </figure>
             </div>
           </details>
+          </div>
+        </article>
       </div>
     </section>
 
