@@ -8,9 +8,9 @@
   <title>파우제 1F | PAUSE — 서울 동대문 프라이빗 스테이</title>
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=responsive-directory-1f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
-  <script src="site.js?v=house-rules-1f-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=parking-cards-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-cards-1">
+  <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="복사했어요" data-copy-error="복사할 수 없어요. 주소를 길게 눌러 복사해 주세요.">
   <header class="site-header">
@@ -94,14 +94,30 @@
 <li><p>붉은 벽돌 벽에 그려진 흰 화살표를 찾으세요.</p><img class="route-photo" src="assets/walk/08.jpg" width="1024" height="768" alt="붉은 벽돌 벽의 흰 화살표" loading="lazy" decoding="async"></li>
 <li><p>두 붉은 벽돌 건물 사이의 좁은 골목으로 들어가세요.</p><img class="route-photo" src="assets/walk/09.jpg" width="1024" height="768" alt="붉은 벽돌집 두 채 사이의 좁은 통로" loading="lazy" decoding="async"></li>
 <li><p>파란색 38-2 주소 표지판 옆 갈색 대문이 파우제 입구예요.</p><img class="route-photo route-photo--portrait" src="assets/walk/10.jpg" width="768" height="1024" alt="파란색 38-2 번지 표지판 옆 갈색 대문" loading="lazy" decoding="async"></li></ol></div></details>
-          <div class="parking-summary">
+          <div class="parking-summary" id="parking">
             <h4>주차</h4>
             <p>숙소 내 주차는 불가합니다. 아래 인근 주차장을 이용해 주세요.</p>
-            <p>숙소 앞 지정 주차구역과 고가도로 앞 거주자우선주차구역에는 주차하지 마세요.</p>
-            <ul>
-              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">동대문구청 주차장 · 지도 ↗</a><small lang="ko">서울 동대문구 천호대로 145</small><small>평일 09:00–18:00 · 최초 30분 무료, 이후 요금 부과</small></li>
-              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">마장축산물시장 공영주차장 · 지도 ↗</a><small lang="ko">서울 성동구 살곶이길 18</small><small>매일 24시간 · 5분당 250원</small></li>
+            <ul class="parking-options" role="list">
+              <li class="parking-option">
+                <h5>마장축산물시장 공영주차장</h5>
+                <p class="parking-address" lang="ko">서울 성동구 살곶이길 18</p>
+                <dl class="parking-facts">
+                  <div><dt>운영시간</dt><dd>매일 24시간</dd></div>
+                  <div><dt>요금</dt><dd>5분당 250원</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도 · 마장축산물시장 공영주차장">네이버 지도 <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="parking-option">
+                <h5>동대문구청 주차장</h5>
+                <p class="parking-address" lang="ko">서울 동대문구 천호대로 145</p>
+                <dl class="parking-facts">
+                  <div><dt>운영시간</dt><dd>평일 09:00–18:00</dd></div>
+                  <div><dt>요금</dt><dd>최초 30분 무료, 이후 요금 부과</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도 · 동대문구청 주차장">네이버 지도 <span aria-hidden="true">↗</span></a>
+              </li>
             </ul>
+            <p class="parking-caution">숙소 앞 지정 주차구역과 고가도로 앞 거주자우선주차구역에는 주차하지 마세요.</p>
             <p class="parking-note">운영시간과 요금은 방문 전 지도에서 다시 확인해 주세요.</p>
           </div>
         </div>

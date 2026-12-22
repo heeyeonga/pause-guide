@@ -8,9 +8,9 @@
   <title>파우제 2층 · 숙소 안내</title>
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=parking-cards-1">
   <link rel="stylesheet" href="floor.css?v=section-order-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-cards-1">
   <script src="site.js?v=delivery-intercom-2f-1" defer></script>
 </head>
 <body id="top" data-copied="주소를 복사했어요." data-copy-error="주소를 길게 눌러 복사해 주세요.">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="언어 선택">KO <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=menu-numbers-2f-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
-          <a href="en.html?v=menu-numbers-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=menu-numbers-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=menu-numbers-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=parking-cards-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
+          <a href="en.html?v=parking-cards-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=parking-cards-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=parking-cards-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -102,11 +102,27 @@
           <div class="parking-summary" id="parking">
             <h4>주차</h4>
             <p>숙소 내 주차는 불가합니다. 아래 인근 주차장을 이용해 주세요.</p>
-            <ul>
-              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer"><strong class="parking-type">24시간 운영</strong>마장축산물시장 공영주차장 · 지도 ↗</a><small lang="ko">서울 성동구 살곶이길 18</small><small>매일 24시간 · 5분당 250원</small></li>
-              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer"><strong class="parking-type">평일 주간 운영</strong>동대문구청 주차장 · 지도 ↗</a><small lang="ko">서울 동대문구 천호대로 145</small><small>평일 09:00–18:00 · 최초 30분 무료, 이후 요금 부과</small></li>
+            <ul class="parking-options" role="list">
+              <li class="parking-option">
+                <h5>마장축산물시장 공영주차장</h5>
+                <p class="parking-address" lang="ko">서울 성동구 살곶이길 18</p>
+                <dl class="parking-facts">
+                  <div><dt>운영시간</dt><dd>매일 24시간</dd></div>
+                  <div><dt>요금</dt><dd>5분당 250원</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도 · 마장축산물시장 공영주차장">네이버 지도 <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="parking-option">
+                <h5>동대문구청 주차장</h5>
+                <p class="parking-address" lang="ko">서울 동대문구 천호대로 145</p>
+                <dl class="parking-facts">
+                  <div><dt>운영시간</dt><dd>평일 09:00–18:00</dd></div>
+                  <div><dt>요금</dt><dd>최초 30분 무료, 이후 요금 부과</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도 · 동대문구청 주차장">네이버 지도 <span aria-hidden="true">↗</span></a>
+              </li>
             </ul>
-            <p>숙소 앞 지정 주차구역과 고가도로 앞 거주자우선주차구역에는 주차하지 마세요.</p>
+            <p class="parking-caution">숙소 앞 지정 주차구역과 고가도로 앞 거주자우선주차구역에는 주차하지 마세요.</p>
             <p class="parking-note">운영시간과 요금은 방문 전 지도에서 다시 확인해 주세요.</p>
           </div>
 

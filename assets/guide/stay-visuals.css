@@ -50,3 +50,92 @@
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+.parking-summary{
+  margin-top:2.2rem;
+  padding-top:1.5rem;
+  border-top:1px solid var(--line);
+}
+.parking-summary:lang(ko){word-break:keep-all}
+.parking-summary h4{
+  margin:0;
+  font-family:"MaruBuri","Noto Serif CJK KR","AppleMyungjo",serif;
+  font-size:1.6rem;
+  font-weight:400;
+  line-height:1.35;
+}
+.transport-block .parking-summary p{
+  margin:.55rem 0 0;
+  color:var(--soft);
+  font-family:inherit;
+  font-size:1rem;
+  line-height:1.65;
+}
+.parking-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+  margin:1.2rem 0 0;
+  padding:0;
+  list-style:none;
+}
+.parking-option{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:clamp(1rem,2.5vw,1.4rem);
+  border:1px solid var(--line);
+  background:var(--ivory);
+  overflow-wrap:anywhere;
+}
+.parking-option h5{
+  margin:0;
+  font-size:1.2rem;
+  font-weight:700;
+  line-height:1.4;
+}
+.transport-block .parking-summary .parking-address{
+  margin:.25rem 0 0;
+  font-size:.95rem;
+}
+.parking-facts{
+  margin:1rem 0 1.1rem;
+  color:var(--ink);
+  font-size:1rem;
+  line-height:1.5;
+}
+.parking-facts>div{
+  display:grid;
+  grid-template-columns:5rem minmax(0,1fr);
+  align-items:baseline;
+  gap:.75rem;
+  padding:.55rem 0;
+  border-top:1px solid var(--line);
+}
+.parking-facts dt{color:var(--soft);font-size:.9rem}
+.parking-facts dd{font-weight:650;font-variant-numeric:tabular-nums}
+.transport-block .parking-map{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  align-self:flex-start;
+  gap:1rem;
+  min-height:2.75rem;
+  margin:auto 0 0;
+  padding:.5rem .85rem;
+  border:1px solid #947b62;
+  color:#634c38;
+  font-size:.92rem;
+  font-weight:650;
+}
+.transport-block .parking-map:hover,.transport-block .parking-map:focus-visible{background:var(--sand);color:var(--ink)}
+.transport-block .parking-summary .parking-caution{
+  margin-top:1rem;
+  padding:.7rem .9rem;
+  border-inline-start:2px solid #a4876c;
+  background:#ece4d7;
+}
+.transport-block .parking-summary .parking-note{margin-top:.65rem;font-size:.875rem}
+@media(max-width:700px){
+  .parking-options{grid-template-columns:minmax(0,1fr);gap:.75rem}
+}

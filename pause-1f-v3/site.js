@@ -17,7 +17,6 @@ const guideLabels = {
     rooms: '방 사진', checkout: '퇴실 안내', help: '호스트 연락',
     wifiLead: '먼저 5 GHz에 연결하세요. 신호가 약하면 2.4 GHz를 선택하세요.',
     wifiPrimary: '먼저 연결 · 5 GHz', wifiFallback: '신호가 약할 때 · 2.4 GHz',
-    parkingAllDay: '24시간 운영', parkingWeekday: '평일 주간 운영',
   },
   en: {
     browse: 'Full guide', languageHome: 'Language', before: 'Before check-in', during: 'After check-in', departure: 'Check-out',
@@ -29,7 +28,6 @@ const guideLabels = {
     rooms: 'Room photos', checkout: 'Check-out guide', help: 'Host contact',
     wifiLead: 'Try 5 GHz first. If the signal is weak, choose 2.4 GHz.',
     wifiPrimary: 'Try first · 5 GHz', wifiFallback: 'Weak signal · 2.4 GHz',
-    parkingAllDay: 'Open 24 hours', parkingWeekday: 'Weekdays, daytime',
   },
   ja: {
     browse: '案内一覧', languageHome: '言語選択', before: 'チェックイン前', during: 'チェックイン後', departure: 'チェックアウト',
@@ -41,7 +39,6 @@ const guideLabels = {
     rooms: '部屋の写真', checkout: '退室案内', help: 'ホストに連絡',
     wifiLead: 'まず5 GHzに接続してください。電波が弱い場合は2.4 GHzを選んでください。',
     wifiPrimary: 'まず接続 · 5 GHz', wifiFallback: '電波が弱い時 · 2.4 GHz',
-    parkingAllDay: '24時間営業', parkingWeekday: '平日の日中',
   },
   zh: {
     browse: '完整指南', languageHome: '选择语言', before: '入住前', during: '入住后', departure: '退房',
@@ -53,7 +50,6 @@ const guideLabels = {
     rooms: '房间照片', checkout: '退房指南', help: '联系房东',
     wifiLead: '先连接5 GHz。信号较弱时，请改用2.4 GHz。',
     wifiPrimary: '优先连接 · 5 GHz', wifiFallback: '信号较弱时 · 2.4 GHz',
-    parkingAllDay: '24小时开放', parkingWeekday: '工作日白天',
   },
 };
 
@@ -174,7 +170,6 @@ if (guideIndex) {
     fragment.append(group);
   });
   guideIndex.replaceChildren(fragment);
-  document.querySelector('.parking-summary')?.setAttribute('id', 'parking');
   document.querySelector('.more-guide')?.setAttribute('id', 'help');
   const browseLink = document.querySelector('.hero-primary');
   if (browseLink) {
@@ -207,22 +202,6 @@ if (guideIndex) {
   if (wifiNames.length >= 2) {
     wifiNames[0].textContent = labels.wifiPrimary;
     wifiNames[1].textContent = labels.wifiFallback;
-  }
-  const parkingList = document.querySelector('.parking-summary ul');
-  if (parkingList) {
-    const allDay = parkingList.querySelector('a[href*="1700591572"]')?.closest('li');
-    const weekday = parkingList.querySelector('a[href*="36003346"]')?.closest('li');
-    if (allDay && weekday) {
-      parkingList.prepend(allDay);
-      const parkingCaution = parkingList.previousElementSibling;
-      if (parkingCaution?.tagName === 'P') parkingList.after(parkingCaution);
-      for (const [item, caption] of [[allDay, labels.parkingAllDay], [weekday, labels.parkingWeekday]]) {
-        const timing = document.createElement('strong');
-        timing.className = 'parking-type';
-        timing.textContent = caption;
-        item.querySelector('a')?.prepend(timing);
-      }
-    }
   }
 }
 

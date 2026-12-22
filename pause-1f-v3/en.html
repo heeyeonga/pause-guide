@@ -9,9 +9,9 @@
   
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=responsive-directory-1f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
-  <script src="site.js?v=house-rules-1f-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=parking-cards-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-cards-1">
+  <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="Copied" data-copy-error="Could not copy. Please select the address manually.">
   <header class="site-header">
@@ -95,14 +95,30 @@
 <li><p>Look for the white arrow painted on the red-brick wall.</p><img class="route-photo" src="assets/walk/08.jpg" width="1024" height="768" alt="White arrow on the red-brick wall" loading="lazy" decoding="async"></li>
 <li><p>Enter the narrow passage between the two red-brick buildings.</p><img class="route-photo" src="assets/walk/09.jpg" width="1024" height="768" alt="Narrow passage between two red-brick buildings" loading="lazy" decoding="async"></li>
 <li><p>The PAUSE entrance is the brown gate beside the blue 38-2 address plate.</p><img class="route-photo route-photo--portrait" src="assets/walk/10.jpg" width="768" height="1024" alt="Brown gate beside the blue 38-2 address plate" loading="lazy" decoding="async"></li></ol></div></details>
-          <div class="parking-summary">
+          <div class="parking-summary" id="parking">
             <h4>Parking</h4>
             <p>There is no parking at the stay. Please use one of the nearby car parks.</p>
-            <p>Do not park in the reserved spaces in front of the house or by the overpass.</p>
-            <ul>
-              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">Dongdaemun District Office car park · map ↗</a><small lang="ko">서울 동대문구 천호대로 145</small><small>Weekdays 09:00–18:00 · first 30 min free; fees apply after</small></li>
-              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">Majang Livestock Market public car park · map ↗</a><small lang="ko">서울 성동구 살곶이길 18</small><small>Open 24 hours · ₩250 per 5 min</small></li>
+            <ul class="parking-options" role="list">
+              <li class="parking-option">
+                <h5>Majang Livestock Market public car park</h5>
+                <p class="parking-address" lang="ko">서울 성동구 살곶이길 18</p>
+                <dl class="parking-facts">
+                  <div><dt>Hours</dt><dd>Open 24 hours</dd></div>
+                  <div><dt>Rates</dt><dd>₩250 per 5 min</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer" aria-label="Naver Map · Majang Livestock Market public car park">Naver Map <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="parking-option">
+                <h5>Dongdaemun District Office car park</h5>
+                <p class="parking-address" lang="ko">서울 동대문구 천호대로 145</p>
+                <dl class="parking-facts">
+                  <div><dt>Hours</dt><dd>Weekdays 09:00–18:00</dd></div>
+                  <div><dt>Rates</dt><dd>first 30 min free; fees apply after</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer" aria-label="Naver Map · Dongdaemun District Office car park">Naver Map <span aria-hidden="true">↗</span></a>
+              </li>
             </ul>
+            <p class="parking-caution">Do not park in the reserved spaces in front of the house or by the overpass.</p>
             <p class="parking-note">Check current hours and rates on the map before you go.</p>
           </div>
         </div>

@@ -39,13 +39,6 @@ html:lang(ja) .more-guide h2,html:lang(zh-Hans) .more-guide h2{word-break:normal
 /* Practical guest information retains the quiet editorial rhythm of V3. */
 .mobile-quick{display:none}
 .transport-block h3,.luggage-block h3,.daily-grid h3{margin-top:1.2rem;font-family:"MaruBuri","Noto Serif CJK KR","AppleMyungjo",serif;font-size:1.75rem;font-weight:400;line-height:1.35}
-.parking-summary{margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-.parking-summary h4{font-size:.96rem;font-weight:650}
-.transport-block .parking-summary p{margin-top:.75rem;font-family:inherit;font-size:.88rem;line-height:1.75;color:var(--soft)}
-.parking-summary ul{list-style:none;margin:1.1rem 0 0;padding:0;border-top:1px solid var(--line)}
-.parking-summary li{border-bottom:1px solid var(--line)}
-.transport-block .parking-summary li a{display:block;margin:0;padding:.85rem 0;border:0;font-size:.85rem;line-height:1.45}
-.transport-block .parking-summary>a{margin-top:1rem}
 .luggage-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,.72fr);gap:2.5rem;align-items:start;margin:4.5rem 0 0 calc(27% + 2rem);padding-top:1.5rem;border-top:1px solid #a89a87}
 .luggage-block p{margin-top:1rem;max-width:32rem;font-size:.95rem;line-height:1.8;color:var(--soft)}
 .luggage-block .luggage-shared{color:#725d46}
@@ -197,9 +190,6 @@ footer>span{letter-spacing:.1em}
 .walk-photo{position:relative;overflow:hidden;width:min(100%,24rem);aspect-ratio:var(--photo-ratio);background:#e4dcd0}
 .walk-photo--portrait{max-width:13rem}
 .walk-photo img{position:absolute;top:var(--photo-top);left:var(--photo-left);width:var(--photo-width);max-width:none;height:auto}
-.parking-summary li{padding:.1rem 0 .8rem}
-.parking-summary li small{display:block;margin-top:.2rem;color:var(--soft);font-size:.78rem;line-height:1.5}
-.transport-block .parking-summary .parking-note{margin-top:.9rem;font-size:.75rem}
 .delivery-block .delivery-action{padding:1rem 1.1rem;border-left:2px solid #806a55;background:#f8f5ef;color:var(--ink);font-size:1.02rem;font-weight:650;line-height:1.65}
 
 @media(max-width:600px){
@@ -502,10 +492,7 @@ footer>span{letter-spacing:.1em}
 
 /* Put the useful choice first in Wi-Fi and parking details. */
 .wifi-info .copy-label{font-size:.83rem;font-weight:650}
-.parking-summary .parking-type{display:block;margin-bottom:.28rem;color:#755e49;font-size:.78rem;font-weight:650}
 @media(max-width:600px){
-  .transport-block .parking-summary li a{font-size:.93rem}
-  .parking-summary li small{font-size:.82rem}
   .stay-info.section-pad{padding-top:2.4rem}
   .stay-info .section-heading{margin-bottom:1.25rem}
   .stay-info .section-heading h2{margin-top:.55rem}

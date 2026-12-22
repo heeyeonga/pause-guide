@@ -112,6 +112,21 @@ def build(code, c):
     def rules(key):
         return "".join(f"<li>{escape(item)}</li>" for item in c[key])
 
+    def parking_card(number, place, address):
+        title = t(f"parking_lot_{number}")
+        hours = t(f"parking_lot_{number}_hours")
+        rate = t(f"parking_lot_{number}_rate")
+        map_label = t("naver")
+        return f"""              <li class="parking-option">
+                <h5>{title}</h5>
+                <p class="parking-address" lang="ko">{escape(address)}</p>
+                <dl class="parking-facts">
+                  <div><dt>{t('parking_hours')}</dt><dd>{hours}</dd></div>
+                  <div><dt>{t('parking_rate')}</dt><dd>{rate}</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/{place}" target="_blank" rel="noopener noreferrer" aria-label="{map_label} · {title}">{map_label} <span aria-hidden="true">↗</span></a>
+              </li>"""
+
     filename = c["file"]
     wifi_fields = existing_wifi_fields(c["guide"])
     airport_title, airport_intro, airport_routes = existing_airport_routes(c["guide"])
@@ -193,8 +208,8 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-cards-1">
+  <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
   <header class="site-header">
@@ -263,14 +278,14 @@ def build(code, c):
           <h3>{t('transport_title')}</h3>
           <p>{t("subway")}</p>
           <details class="walk-guide" id="walking-route"><summary>{t("route_photos")} <span aria-hidden="true">⌄</span></summary><div class="walk-guide-body"><p class="walk-notice">{t('walk_notice')}</p><ol class="walking-steps">{walking_steps}</ol></div></details>
-          <div class="parking-summary">
+          <div class="parking-summary" id="parking">
             <h4>{t('parking_title')}</h4>
             <p>{t('parking_no_onsite')}</p>
-            <p>{t('parking_avoid')}</p>
-            <ul>
-              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer">{t('parking_lot_1')} ↗</a><small lang="ko">서울 동대문구 천호대로 145</small><small>{t('parking_lot_1_info')}</small></li>
-              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer">{t('parking_lot_2')} ↗</a><small lang="ko">서울 성동구 살곶이길 18</small><small>{t('parking_lot_2_info')}</small></li>
+            <ul class="parking-options" role="list">
+{parking_card(2, "1700591572", "서울 성동구 살곶이길 18")}
+{parking_card(1, "36003346", "서울 동대문구 천호대로 145")}
             </ul>
+            <p class="parking-caution">{t('parking_avoid')}</p>
             <p class="parking-note">{t('parking_verify')}</p>
           </div>
         </div>

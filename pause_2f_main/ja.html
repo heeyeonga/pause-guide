@@ -8,9 +8,9 @@
   <title>PAUSE 2階 · 宿泊ガイド</title>
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=parking-cards-1">
   <link rel="stylesheet" href="floor.css?v=section-order-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-cards-1">
   <script src="site.js?v=delivery-intercom-2f-1" defer></script>
 </head>
 <body id="top" data-copied="住所をコピーしました。" data-copy-error="住所を長押ししてコピーしてください。">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="言語を選択">JA <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=menu-numbers-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=menu-numbers-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=menu-numbers-2f-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
-          <a href="zh-cn.html?v=menu-numbers-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=parking-cards-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=parking-cards-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=parking-cards-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
+          <a href="zh-cn.html?v=parking-cards-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -102,11 +102,27 @@
           <div class="parking-summary" id="parking">
             <h4>駐車場</h4>
             <p>宿泊施設内に駐車場はありません。近隣の駐車場をご利用ください。</p>
-            <ul>
-              <li><a href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer"><strong class="parking-type">24時間営業</strong>馬場畜産物市場公営駐車場 · 地図 ↗</a><small lang="ko">서울 성동구 살곶이길 18</small><small>毎日24時間 · 5分ごとに250ウォン</small></li>
-              <li><a href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer"><strong class="parking-type">平日の日中</strong>東大門区庁駐車場 · 地図 ↗</a><small lang="ko">서울 동대문구 천호대로 145</small><small>平日 09:00–18:00 · 最初の30分無料、以降有料</small></li>
+            <ul class="parking-options" role="list">
+              <li class="parking-option">
+                <h5>馬場畜産物市場公営駐車場</h5>
+                <p class="parking-address" lang="ko">서울 성동구 살곶이길 18</p>
+                <dl class="parking-facts">
+                  <div><dt>営業時間</dt><dd>毎日24時間</dd></div>
+                  <div><dt>料金</dt><dd>5分ごとに250ウォン</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/1700591572" target="_blank" rel="noopener noreferrer" aria-label="NAVER地図 · 馬場畜産物市場公営駐車場">NAVER地図 <span aria-hidden="true">↗</span></a>
+              </li>
+              <li class="parking-option">
+                <h5>東大門区庁駐車場</h5>
+                <p class="parking-address" lang="ko">서울 동대문구 천호대로 145</p>
+                <dl class="parking-facts">
+                  <div><dt>営業時間</dt><dd>平日 09:00–18:00</dd></div>
+                  <div><dt>料金</dt><dd>最初の30分無料、以降有料</dd></div>
+                </dl>
+                <a class="parking-map" href="https://map.naver.com/p/entry/place/36003346" target="_blank" rel="noopener noreferrer" aria-label="NAVER地図 · 東大門区庁駐車場">NAVER地図 <span aria-hidden="true">↗</span></a>
+              </li>
             </ul>
-            <p>建物前の指定駐車区画や高架道路前の居住者優先駐車区画には駐車しないでください。</p>
+            <p class="parking-caution">建物前の指定駐車区画や高架道路前の居住者優先駐車区画には駐車しないでください。</p>
             <p class="parking-note">営業時間と料金は出発前に地図で再確認してください。</p>
           </div>
 
