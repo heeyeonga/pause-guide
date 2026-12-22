@@ -128,7 +128,6 @@
     "luggage_place": "LUGGAGE STORAGE 1F & 2F",
     "luggage_place_after": "’ 표지판을 찾으세요. 표지판 아래 공간에 짐을 놓아 주세요.",
     "luggage_shared": "1·2층 공용 공간으로, 다른 손님의 짐이 놓여 있을 수 있어요.",
-    "luggage_photo_alt": "주택 대문 안쪽 왼편 계단 아래의 공용 짐 보관 공간",
     "luggage_full": "짐 보관 사진과 상세 안내",
     "daily_title": "머무는 동안",
     "daily_intro": "배달과 쓰레기 배출처럼 머무는 중 필요한 안내입니다.",
@@ -221,8 +220,7 @@
       "각 방의 일반 쓰레기는 모아서 일반 쓰레기봉투에 담아 주세요. 여분 봉투는 싱크대 맞은편 서랍장 맨 위 칸에 있어요."
     ],
     "waste_photos_label": "쓰레기통·외부 배출 위치 사진 보기",
-    "luggage_location_alt": "회색 문 옆 2층 계단과 계단 벽에 붙은 짐 보관 표지판",
-    "luggage_detail_label": "짐 놓는 자리 자세히 보기"
+    "luggage_location_alt": "회색 문 옆 2층 계단과 계단 벽에 붙은 짐 보관 표지판"
   },
   "en": {
     "file": "en.html",
@@ -353,7 +351,6 @@
     "luggage_place": "LUGGAGE STORAGE 1F & 2F",
     "luggage_place_after": "” sign on the stairs to the second floor. Leave your bags in the space directly below the sign.",
     "luggage_shared": "Guests on both floors share this area. You may see other guests’ bags.",
-    "luggage_photo_alt": "Shared luggage area under the stairs, to the left of the house gate",
     "luggage_full": "Luggage photo and details",
     "daily_title": "While you are here",
     "daily_intro": "Practical guidance for deliveries and waste during your stay.",
@@ -446,8 +443,7 @@
       "Collect general waste from the rooms in a general waste bag. Spare bags are in the top drawer across from the sink."
     ],
     "waste_photos_label": "See the bins and outdoor disposal location",
-    "luggage_location_alt": "Stairs to the second floor next to the gray door, with the luggage storage sign on the stair wall",
-    "luggage_detail_label": "See exactly where to leave your bags"
+    "luggage_location_alt": "Stairs to the second floor next to the gray door, with the luggage storage sign on the stair wall"
   },
   "ja": {
     "file": "ja.html",
@@ -578,7 +574,6 @@
     "luggage_place": "LUGGAGE STORAGE 1F & 2F",
     "luggage_place_after": "」の案内板を目印に、その下のスペースに荷物を置いてください。",
     "luggage_shared": "1階・2階共用のスペースです。ほかの宿泊者の荷物がある場合があります。",
-    "luggage_photo_alt": "住宅の門の左側、階段下にある共用荷物置き場",
     "luggage_full": "荷物置き場の写真と詳細",
     "daily_title": "滞在中のご案内",
     "daily_intro": "出前やゴミ出しなど、滞在中に必要な情報です。",
@@ -671,8 +666,7 @@
       "各部屋の一般ごみはまとめて一般ごみ用の袋に入れてください。予備の袋はシンク向かいの引き出しの一番上にあります。"
     ],
     "waste_photos_label": "ごみ箱と屋外の排出場所の写真を見る",
-    "luggage_location_alt": "灰色の扉の横にある2階への階段と、階段の壁に貼られた荷物置き場の案内板",
-    "luggage_detail_label": "荷物を置く場所の詳細を見る"
+    "luggage_location_alt": "灰色の扉の横にある2階への階段と、階段の壁に貼られた荷物置き場の案内板"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -803,7 +797,6 @@
     "luggage_place": "LUGGAGE STORAGE 1F & 2F",
     "luggage_place_after": "”标牌，并将行李放在标牌正下方的空间。",
     "luggage_shared": "这是1楼和2楼共用区域，可能有其他住客的行李。",
-    "luggage_photo_alt": "住宅大门内左侧楼梯下的共用行李存放处",
     "luggage_full": "查看行李存放处照片与详情",
     "daily_title": "入住期间",
     "daily_intro": "外卖和垃圾分类等入住期间会用到的信息。",
@@ -896,7 +889,6 @@
       "请将各房间的普通垃圾集中装入普通垃圾袋。备用袋在水槽对面的最上层抽屉里。"
     ],
     "waste_photos_label": "查看垃圾桶和室外投放地点的照片",
-    "luggage_location_alt": "灰色门旁通往二楼的楼梯，以及贴在楼梯墙上的行李寄存标牌",
-    "luggage_detail_label": "查看行李摆放位置"
+    "luggage_location_alt": "灰色门旁通往二楼的楼梯，以及贴在楼梯墙上的行李寄存标牌"
   }
 }

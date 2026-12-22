@@ -172,9 +172,8 @@
   .luggage-facts dd{margin-top:0}
 }
 
-.luggage-media{min-width:0}
-.luggage-location{position:relative;isolation:isolate}
-.luggage-block .luggage-media img{
+.luggage-location{position:relative;isolation:isolate;min-width:0}
+.luggage-block .luggage-location img{
   display:block;
   width:100%;
   height:auto;
@@ -194,19 +193,6 @@
   -webkit-mask-image:radial-gradient(ellipse 14% 23% at 42% 58%, #000 25%, transparent 100%);
   mask-image:radial-gradient(ellipse 14% 23% at 42% 58%, #000 25%, transparent 100%);
 }
-.luggage-photo-detail{
-  margin-top:.8rem;
-  border:1px solid var(--line);
-  background:var(--ivory);
-}
-.luggage-photo-detail summary{
-  padding:.72rem .9rem;
-  color:#725d46;
-  font-size:.9rem;
-  font-weight:650;
-  line-height:1.5;
-  cursor:pointer;
-}
 @media(max-width:600px){
-  .luggage-media{max-width:27rem;margin-top:1.7rem}
+  .luggage-location{max-width:27rem;margin-top:1.7rem}
 }

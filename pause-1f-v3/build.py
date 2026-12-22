@@ -208,7 +208,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-sign-photo-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-single-photo-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -307,14 +307,8 @@ def build(code, c):
           <p class="luggage-shared">{t('luggage_shared')}</p>
           <p class="luggage-limit">{t('checkout_no_luggage')}</p>
         </div>
-        <div class="luggage-media">
-          <div class="luggage-location">
-            <img src="../assets/guide/luggage-storage-sign.jpg" width="480" height="360" alt="{t('luggage_location_alt')}" loading="lazy" decoding="async">
-          </div>
-          <details class="luggage-photo-detail">
-            <summary>{t('luggage_detail_label')}</summary>
-          <img src="../assets/home/shared-luggage-under-stairs.jpg" width="1024" height="768" alt="{t('luggage_photo_alt')}" loading="lazy">
-          </details>
+        <div class="luggage-location">
+          <img src="../assets/guide/luggage-storage-sign.jpg" width="480" height="360" alt="{t('luggage_location_alt')}" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
