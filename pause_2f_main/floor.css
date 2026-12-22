@@ -98,7 +98,7 @@ body:has(.heat-dialog[open]){overflow:hidden}
 .wifi-qr-grid img{width:100%;height:auto}
 .wifi-qr-grid figcaption{margin-top:.35rem;font-weight:650;font-size:.88rem}
 .more-guide.section-pad{display:block}
-.more-guide.section-pad>div{max-width:76rem;margin-inline:auto}
+.more-guide.section-pad>.section-index,.more-guide.section-pad>div{display:block;max-width:76rem;margin-inline:auto}
 :focus-visible{outline:2px solid #98683a;outline-offset:3px}
 
 @media(min-width:601px){
@@ -120,7 +120,8 @@ body:has(.heat-dialog[open]){overflow:hidden}
   .mobile-welcome-photo img{object-position:45% 45%}
   .hero,.header-nav .nav-overview{display:none}
   .essentials.section-pad{padding-top:1.1rem}
-  .essentials .section-heading .mobile-guide-floor{display:block;margin:0 0 .25rem;color:var(--soft);font-size:.7rem;letter-spacing:.14em}
+  .essentials .section-heading .section-index{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.25rem}
+  .essentials .section-heading .mobile-guide-floor{display:inline;color:var(--soft);font-size:.7rem;letter-spacing:.14em;white-space:nowrap}
   .entry-grid,.heat-grid,.floor-gallery{grid-template-columns:minmax(0,1fr)}
   .wifi-connect{grid-template-columns:minmax(0,1fr)}
   .entry-visual{aspect-ratio:16/11}

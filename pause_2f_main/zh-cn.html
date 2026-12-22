@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=daily-stay-2f-1">
+  <link rel="stylesheet" href="floor.css?v=section-order-2f-1">
   <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
   <script src="site.js?v=delivery-intercom-2f-1" defer></script>
 </head>
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="选择语言">简中 <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=daily-stay-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=daily-stay-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=daily-stay-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=daily-stay-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
+          <a href="ko.html?v=section-order-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=section-order-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=section-order-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=section-order-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
         </div>
       </details>
     </nav>
@@ -46,7 +46,7 @@
       </div>
     </section>
     <section class="essentials section-pad" id="essentials" aria-labelledby="essentials-title">
-      <div class="section-heading"><div><p class="mobile-guide-floor" lang="en">PAUSE 2F</p><h2 id="essentials-title">住宿指南</h2></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">01 / GUEST ESSENTIALS <span class="mobile-guide-floor">PAUSE 2F</span></span><div><h2 id="essentials-title">住宿指南</h2></div></div>
       <nav class="quick-index" aria-label="住宿指南">
         <div class="quick-group">
           <h3>入住前</h3>
@@ -74,7 +74,7 @@
     </section>
 
     <section class="arrival section-pad" id="arrival" aria-labelledby="arrival-title">
-      <div class="section-heading"><div><h2 id="arrival-title">如何到达 PAUSE</h2><p>乘坐出租车时，请向司机出示韩文地址。</p></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">02 / ARRIVAL</span><div><h2 id="arrival-title">如何到达 PAUSE</h2><p>乘坐出租车时，请向司机出示韩文地址。</p></div></div>
       <div class="arrival-body">
         <div class="address-block" id="address">
 
@@ -119,7 +119,7 @@
     </section>
 
     <section class="checkin section-pad" id="checkin" aria-labelledby="checkin-title">
-      <div class="section-heading"><div><h2 id="checkin-title">二楼入住</h2><p>进入共用大门后，请先找二楼入口标识，再走室外楼梯上楼。</p></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">03 / CHECK-IN</span><div><h2 id="checkin-title">二楼入住</h2><p>进入共用大门后，请先找二楼入口标识，再走室外楼梯上楼。</p></div></div>
       <p class="entry-timing">我们会在入住当天通过 Airbnb 消息发送密码。</p>
       <dl class="entry-schedule">
         <div><dt>共用大门密码</dt><dd>12:00</dd></div>
@@ -134,8 +134,44 @@
       <p class="yard-note">大门内的院子和出入通道由一、二楼共用。为让大家都能安心休息，经过一楼入户门时，请轻声通行。</p>
     </section>
 
+    <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
+      <div class="section-heading"><span class="section-index" lang="en">04 / DURING YOUR STAY</span><div><h2 id="wifi-title">二楼 Wi-Fi</h2><p>选择网络并输入下方密码。若无法连接，请通过预订平台联系房东。</p></div></div>
+      <div class="wifi-connect" data-copied="已复制。" data-copy-error="请长按文字后复制。">
+        <div class="wifi-credentials" hidden>
+          <dl>
+            <div class="wifi-field">
+              <dt>网络名称 · 5 GHz</dt>
+              <dd><span class="wifi-value" data-wifi-value="five" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="five" aria-label="复制 · 网络名称 · 5 GHz">复制</button></dd>
+            </div>
+            <div class="wifi-field">
+              <dt>网络名称 · 2.4 GHz</dt>
+              <dd><span class="wifi-value" data-wifi-value="twoFour" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="twoFour" aria-label="复制 · 网络名称 · 2.4 GHz">复制</button></dd>
+            </div>
+            <div class="wifi-field">
+              <dt>通用密码</dt>
+              <dd><span class="wifi-value" data-wifi-value="password" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="password" aria-label="复制 · 通用密码">复制</button></dd>
+            </div>
+          </dl>
+          <p class="wifi-copy-status" role="status"></p>
+        </div>
+        <div class="wifi-codes">
+          <p>请用另一台设备的相机扫描，或点击二维码放大。</p>
+          <div class="wifi-qr-grid">
+            <figure>
+              <a href="assets/wifi-2f-5ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-5ghz.png" width="492" height="492" alt="Wi-Fi 连接二维码 · 5 GHz" loading="lazy" decoding="async"></a>
+              <figcaption>5 GHz</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/wifi-2f-24ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-24ghz.png" width="492" height="492" alt="Wi-Fi 连接二维码 · 2.4 GHz" loading="lazy" decoding="async"></a>
+              <figcaption>2.4 GHz</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
-      <div class="section-heading"><div><h2 id="facilities-title">空调·家电</h2><p>二楼不同区域使用不同的温控器。请打开对应区域的指南。</p></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">05 / FACILITIES</span><div><h2 id="facilities-title">空调·家电</h2><p>二楼不同区域使用不同的温控器。请打开对应区域的指南。</p></div></div>
       <div class="facility-guides">
         <details class="facility-guide" id="heating">
           <summary><strong>地暖 · 推拉门卧室</strong><b aria-hidden="true">⌄</b></summary>
@@ -178,42 +214,6 @@
         </div>
         <div class="heat-dialog-content"><img alt=""></div>
       </dialog>
-    </section>
-
-    <section class="stay-info section-pad" id="wifi" aria-labelledby="wifi-title">
-      <div class="section-heading"><div><h2 id="wifi-title">二楼 Wi-Fi</h2><p>选择网络并输入下方密码。若无法连接，请通过预订平台联系房东。</p></div></div>
-      <div class="wifi-connect" data-copied="已复制。" data-copy-error="请长按文字后复制。">
-        <div class="wifi-credentials" hidden>
-          <dl>
-            <div class="wifi-field">
-              <dt>网络名称 · 5 GHz</dt>
-              <dd><span class="wifi-value" data-wifi-value="five" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="five" aria-label="复制 · 网络名称 · 5 GHz">复制</button></dd>
-            </div>
-            <div class="wifi-field">
-              <dt>网络名称 · 2.4 GHz</dt>
-              <dd><span class="wifi-value" data-wifi-value="twoFour" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="twoFour" aria-label="复制 · 网络名称 · 2.4 GHz">复制</button></dd>
-            </div>
-            <div class="wifi-field">
-              <dt>通用密码</dt>
-              <dd><span class="wifi-value" data-wifi-value="password" dir="ltr"></span><button class="copy-button" type="button" data-wifi-copy="password" aria-label="复制 · 通用密码">复制</button></dd>
-            </div>
-          </dl>
-          <p class="wifi-copy-status" role="status"></p>
-        </div>
-        <div class="wifi-codes">
-          <p>请用另一台设备的相机扫描，或点击二维码放大。</p>
-          <div class="wifi-qr-grid">
-            <figure>
-              <a href="assets/wifi-2f-5ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-5ghz.png" width="492" height="492" alt="Wi-Fi 连接二维码 · 5 GHz" loading="lazy" decoding="async"></a>
-              <figcaption>5 GHz</figcaption>
-            </figure>
-            <figure>
-              <a href="assets/wifi-2f-24ghz.png" target="_blank" rel="noopener"><img src="assets/wifi-2f-24ghz.png" width="492" height="492" alt="Wi-Fi 连接二维码 · 2.4 GHz" loading="lazy" decoding="async"></a>
-              <figcaption>2.4 GHz</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="daily section-pad" aria-labelledby="daily-title">
@@ -327,7 +327,7 @@
     </section>
 
     <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
-      <div class="section-heading"><div><h2 id="checkout-title">退房</h2><p>请在 11:00 前退房。</p></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">07 / CHECK-OUT</span><div><h2 id="checkout-title">退房</h2><p>请在 11:00 前退房。</p></div></div>
       <div class="checkout-details">
           <ul class="guest-checklist">
             <li>请将用过的毛巾放进浴室门外的洗衣篮。</li>
@@ -340,7 +340,7 @@
       </div>
     </section>
     <section class="space section-pad" id="space" aria-labelledby="space-title">
-      <div class="section-heading"><div><h2 id="space-title">木质拱门后的 PAUSE 二楼</h2></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">08 / THE SPACE</span><div><h2 id="space-title">木质拱门后的 PAUSE 二楼</h2></div></div>
       <div class="floor-gallery">
         <figure class="gallery-feature"><img src="assets/space.jpg" alt="二楼室内" loading="lazy" decoding="async"><figcaption>二楼室内</figcaption></figure>
         <figure><img src="assets/dining.jpg" alt="用餐区" loading="lazy" decoding="async"><figcaption>用餐区</figcaption></figure>
@@ -348,7 +348,7 @@
       </div>
     </section>
     <section class="rooms section-pad" id="rooms" aria-labelledby="rooms-title">
-      <div class="section-heading"><div><h2 id="rooms-title">查看卧室</h2></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">09 / THE ROOMS</span><div><h2 id="rooms-title">查看卧室</h2></div></div>
       <div class="room-list">
         <figure><img src="assets/room-double.jpg" alt="配有两张床的卧室" loading="lazy" decoding="async"><figcaption>配有两张床的卧室</figcaption></figure>
         <figure><img src="assets/room-wood.jpg" alt="带木质推拉门的卧室" loading="lazy" decoding="async"><figcaption>带木质推拉门的卧室</figcaption></figure>
@@ -356,6 +356,7 @@
       </div>
     </section>
     <section class="more-guide section-pad" id="help" aria-labelledby="help-title">
+      <span class="section-index" lang="en">10 / GUEST GUIDE</span>
       <div><h2 id="help-title">联系房东</h2><p>如有疑问，请通过预订平台给房东发消息。</p><a class="full-guide-link" href="#essentials">返回住宿指南 <span aria-hidden="true">↑</span></a></div>
     </section>
   </main>
