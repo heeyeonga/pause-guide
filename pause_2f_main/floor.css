@@ -2,6 +2,7 @@
 .brand img{height:100%;object-fit:contain;mix-blend-mode:multiply}
 .hero-photo img,.mobile-welcome-photo img{object-position:33% 43%}
 .section-pad .section-heading{grid-template-columns:minmax(0,1fr);gap:0;max-width:76rem;margin-inline:auto}
+.mobile-guide-floor{display:none}
 .quick-index{grid-template-columns:repeat(3,minmax(0,1fr));max-width:76rem;margin-inline:auto}
 .quick-index>.quick-group:last-child{grid-column:auto}
 .arrival-body,.luggage-block,.floor-gallery,.entry-grid,.heat-grid,.room-list{max-width:76rem;margin-inline:auto}
@@ -22,6 +23,10 @@
 .entry-caption h3{font-size:1.13rem;line-height:1.4}
 .entry-caption p,.heat-steps{line-height:1.65}
 .entry-caption p{margin-top:.45rem;color:var(--soft)}
+.facilities .facility-guides{width:100%;max-width:76rem;margin-inline:auto}
+#heating>summary{grid-template-columns:minmax(0,1fr) auto}
+#heating .heat-grid{padding-block:clamp(1.25rem,3vw,2.5rem)}
+.heat-control{margin-bottom:1rem;color:var(--soft)}
 .heat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28rem);align-items:start;gap:clamp(1.5rem,5vw,5rem)}
 .heat-warning{border-inline-start:3px solid #a24736;background:#f8eee9;color:#762f26;padding:.9rem 1rem;font-weight:700}
 .heat-steps{margin:1.1rem 0;padding-inline-start:1.4rem}
@@ -50,7 +55,6 @@ body:has(.heat-dialog[open]){overflow:hidden}
 .daily .waste-guide a{display:block;margin-top:.65rem}
 .more-guide.section-pad{display:block}
 .more-guide.section-pad>div{max-width:76rem;margin-inline:auto}
-.hero-mobile-actions a{min-height:2.75rem}
 :focus-visible{outline:2px solid #98683a;outline-offset:3px}
 
 @media(min-width:601px){
@@ -69,12 +73,10 @@ body:has(.heat-dialog[open]){overflow:hidden}
 @media(max-width:600px){
   html{scroll-padding-top:4.5rem}
   .mobile-welcome-choose{margin-top:clamp(1.4rem,5vh,2.65rem)}
-  .hero-photo img,.mobile-welcome-photo img{object-position:45% 45%}
-  .hero-photo{display:block;height:clamp(8rem,41vw,12rem)}
-  .hero-panel{padding:.6rem 1.1rem}
-  .hero-mobile-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:0}
-  .hero-mobile-actions a,.hero-mobile-actions a:last-child{grid-column:auto;min-height:2.8rem;padding:.45rem .5rem;font-size:.78rem}
-  .hero-mobile-actions a+a{border-inline-start:1px solid #6d655d}
+  .mobile-welcome-photo img{object-position:45% 45%}
+  .hero,.header-nav .nav-overview{display:none}
+  .essentials.section-pad{padding-top:1.1rem}
+  .essentials .section-heading .mobile-guide-floor{display:block;margin:0 0 .25rem;color:var(--soft);font-size:.7rem;letter-spacing:.14em}
   .entry-grid,.heat-grid,.floor-gallery{grid-template-columns:minmax(0,1fr)}
   .entry-visual{aspect-ratio:16/11}
   .entry-grid li:nth-child(2) .entry-visual{aspect-ratio:4/5}

@@ -17,7 +17,7 @@ document.querySelectorAll('.language-options [data-site-language]').forEach(link
 
 document.querySelectorAll('button[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
-    const area = button.closest('.address-block, .hero-mobile-address');
+    const area = button.closest('.address-block');
     const status = area?.querySelector('[role="status"]');
     if (!status) return;
     try {
@@ -38,6 +38,15 @@ document.querySelectorAll('button[data-copy]').forEach(button => {
     }
   });
 });
+
+const heating = document.querySelector('details#heating');
+if (heating) {
+  const openLinkedHeating = () => {
+    if (location.hash === '#heating') heating.open = true;
+  };
+  openLinkedHeating();
+  window.addEventListener('hashchange', openLinkedHeating);
+}
 
 const heatDialog = document.querySelector('.heat-dialog');
 const heatLink = document.querySelector('[data-zoom]');

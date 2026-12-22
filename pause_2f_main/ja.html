@@ -9,15 +9,16 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=walk-photos-1">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="floor.css?v=guide-menu-2">
+  <script src="site.js?v=guide-menu-2" defer></script>
 </head>
 <body id="top" data-copied="住所をコピーしました。" data-copy-error="住所を長押ししてコピーしてください。">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="PAUSE 2F · 言語を選択"><img src="assets/pause-logo.jpg" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="宿泊ガイド">
       <a class="nav-space" href="#space">お部屋</a>
-      <a class="nav-guide" href="#essentials">宿泊ガイド <span aria-hidden="true">↗</span></a>
+      <a class="nav-overview" href="#essentials">案内一覧</a>
+      <a class="nav-guide" href="index.html"><span aria-hidden="true">‹</span> 言語選択</a>
       <details class="language-switch">
         <summary aria-label="言語を選択">JA <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
@@ -37,25 +38,34 @@
         <h1 id="hero-title">PAUSE <small>パウゼ</small></h1>
         <p class="hero-statement">ひと休みして、<br>ゆっくり過ごす場所。</p>
         <p class="hero-meaning">PAUSEはドイツ語で「休息・ひと休み」を意味します。</p>
-        <div class="hero-mobile-address">
-          <span>韓国語の住所</span>
-          <div><p lang="ko">서울특별시 동대문구 천호대로29가길 <span class="nowrap">38-2, 2층</span></p><button type="button" class="copy-button" data-copy="서울특별시 동대문구 천호대로29가길 38-2, 2층" aria-label="コピー · 韓国語の住所">コピー</button></div>
-          <a class="hero-mobile-map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C29%EA%B0%80%EA%B8%B8%2038-2" target="_blank" rel="noopener">NAVERマップ ↗</a>
-          <p class="hero-copy-status" role="status"></p>
-        </div>
-        <nav class="hero-mobile-actions" aria-label="宿泊ガイド"><a href="#checkin">2階のチェックイン<span aria-hidden="true">↗</span></a><a href="#heating">床暖房<span aria-hidden="true">↗</span></a><a href="#wifi">Wi-Fi<span aria-hidden="true">↗</span></a></nav>
         <div class="hero-actions">
-          <a class="hero-primary" href="#checkin">2階のチェックイン <span aria-hidden="true">↗</span></a>
-          <a class="hero-secondary" href="#heating">床暖房 <span aria-hidden="true">→</span></a>
+          <a class="hero-primary" href="#checkin">チェックイン案内 <span aria-hidden="true">↗</span></a>
+          <a class="hero-secondary" href="#address">住所・地図 <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
     <section class="essentials section-pad" id="essentials" aria-labelledby="essentials-title">
-      <div class="section-heading"><div><h2 id="essentials-title">宿泊ガイド</h2></div></div>
+      <div class="section-heading"><div><p class="mobile-guide-floor" lang="en">PAUSE 2F</p><h2 id="essentials-title">宿泊ガイド</h2></div></div>
       <nav class="quick-index" aria-label="宿泊ガイド">
-        <div class="quick-group"><h3>アクセス</h3><a href="#address"><span>韓国語の住所</span><b aria-hidden="true">↗</b></a><a href="#checkin"><span>2階のチェックイン</span><b aria-hidden="true">↗</b></a></div>
-        <div class="quick-group"><h3>滞在中</h3><a href="#heating"><span>床暖房</span><b aria-hidden="true">↗</b></a><a href="#wifi"><span>Wi-Fi</span><b aria-hidden="true">↗</b></a><a href="#waste"><span>ごみの分別</span><b aria-hidden="true">↗</b></a></div>
-        <div class="quick-group"><h3>チェックアウト</h3><a href="#checkout"><span>チェックアウト</span><b aria-hidden="true">↗</b></a><a href="#help"><span>ホストに連絡</span><b aria-hidden="true">↗</b></a></div>
+        <div class="quick-group">
+          <h3>チェックイン前</h3>
+          <a href="#address"><span>住所・地図</span><b aria-hidden="true">↗</b></a>
+          <a href="#transport"><span>地下鉄・徒歩</span><b aria-hidden="true">↗</b></a>
+          <a href="#luggage"><span>チェックイン前の荷物</span><b aria-hidden="true">↗</b></a>
+          <a href="#checkin"><span>チェックイン</span><b aria-hidden="true">↗</b></a>
+        </div>
+        <div class="quick-group">
+          <h3>チェックイン後</h3>
+          <a href="#wifi"><span>Wi-Fi</span><b aria-hidden="true">↗</b></a>
+          <a href="#facilities"><span>設備・家電</span><b aria-hidden="true">↗</b></a>
+          <a href="#waste"><span>ゴミ出し</span><b aria-hidden="true">↗</b></a>
+          <a href="#rooms"><span>部屋の写真</span><b aria-hidden="true">↗</b></a>
+          <a href="#help"><span>ホストに連絡</span><b aria-hidden="true">↗</b></a>
+        </div>
+        <div class="quick-group">
+          <h3>チェックアウト</h3>
+          <a href="#checkout"><span>退室案内</span><b aria-hidden="true">↗</b></a>
+        </div>
       </nav>
     </section>
 
@@ -105,20 +115,26 @@
       <p class="yard-note">1階の緑の中庭は1階の宿泊者専用です。</p>
     </section>
 
-    <section class="facilities section-pad" id="heating" aria-labelledby="heating-title">
-      <div class="section-heading"><div><h2 id="heating-title">2階の床暖房の使い方</h2><p>室内の暖房コントローラー · SiHAS TCM-300</p></div></div>
-      <div class="heat-grid">
-        <div>
-          <p class="heat-warning">床暖房とエアコンを同時に使用しないでください。</p>
-          <ol class="heat-steps"><li>電源ボタンを押してコントローラーを入れます。</li><li>▲ / ▼ボタンで設定温度を20〜24°Cに調整してください。</li><li>床が暖まるまで約1〜3時間かかります。</li></ol>
-          <a class="full-guide-link" href="https://heeyeonga.github.io/pause-guide/heating/2f-room/ja/">床暖房のQR案内ページを開く <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="heat-sheet">
-          <a href="assets/heating/ja.png" data-zoom>
-            <img src="assets/heating/ja.png" alt="2階の床暖房の使い方" loading="lazy" decoding="async">
-            <span>案内を拡大 <span aria-hidden="true">↗</span></span>
-          </a>
-        </figure>
+    <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
+      <div class="section-heading"><div><h2 id="facilities-title">設備・家電</h2></div></div>
+      <div class="facility-guides">
+        <details class="facility-guide" id="heating">
+          <summary><strong>床暖房</strong><b aria-hidden="true">⌄</b></summary>
+          <div class="heat-grid">
+            <div>
+              <p class="heat-control">室内の暖房コントローラー · SiHAS TCM-300</p>
+              <p class="heat-warning">床暖房とエアコンを同時に使用しないでください。</p>
+              <ol class="heat-steps"><li>電源ボタンを押してコントローラーを入れます。</li><li>▲ / ▼ボタンで設定温度を20〜24°Cに調整してください。</li><li>床が暖まるまで約1〜3時間かかります。</li></ol>
+              <a class="full-guide-link" href="https://heeyeonga.github.io/pause-guide/heating/2f-room/ja/">床暖房のQR案内ページを開く <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="heat-sheet">
+              <a href="assets/heating/ja.png" data-zoom>
+                <img src="assets/heating/ja.png" alt="2階の床暖房の使い方" loading="lazy" decoding="async">
+                <span>案内を拡大 <span aria-hidden="true">↗</span></span>
+              </a>
+            </figure>
+          </div>
+        </details>
       </div>
       <dialog class="heat-dialog" aria-labelledby="zoom-title">
         <div class="heat-dialog-toolbar">
