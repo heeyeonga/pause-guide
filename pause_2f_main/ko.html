@@ -9,23 +9,23 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=guest-operations-1">
+  <link rel="stylesheet" href="floor.css?v=house-rules-1">
   <script src="site.js?v=room-heating-1" defer></script>
 </head>
 <body id="top" data-copied="주소를 복사했어요." data-copy-error="주소를 길게 눌러 복사해 주세요.">
   <header class="site-header">
-    <a class="brand" href="index.html?choose=1&amp;v=guest-operations-1" aria-label="PAUSE 2F · 언어 선택"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="index.html?choose=1&amp;v=house-rules-1" aria-label="PAUSE 2F · 언어 선택"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="숙소 안내">
       <a class="nav-space" href="#space">공간</a>
       <a class="nav-overview" href="#essentials">전체 안내</a>
-      <a class="nav-guide" href="index.html?choose=1&amp;v=guest-operations-1"><span aria-hidden="true">‹</span> 언어 선택</a>
+      <a class="nav-guide" href="index.html?choose=1&amp;v=house-rules-1"><span aria-hidden="true">‹</span> 언어 선택</a>
       <details class="language-switch">
         <summary aria-label="언어 선택">KO <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=guest-operations-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
-          <a href="en.html?v=guest-operations-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=guest-operations-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=guest-operations-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=house-rules-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
+          <a href="en.html?v=house-rules-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=house-rules-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=house-rules-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -58,6 +58,7 @@
           <h3>체크인 후</h3>
           <a href="#wifi"><span>와이파이</span><b aria-hidden="true">↗</b></a>
           <a href="#facilities"><span>냉난방·가전</span><b aria-hidden="true">↗</b></a>
+          <a href="#house-rules"><span>숙소 이용수칙</span><b aria-hidden="true">↗</b></a>
           <a href="#waste"><span>쓰레기 배출</span><b aria-hidden="true">↗</b></a>
           <a href="#rooms"><span>방 사진</span><b aria-hidden="true">↗</b></a>
           <a href="#help"><span>호스트 연락</span><b aria-hidden="true">↗</b></a>
@@ -200,25 +201,51 @@
           </div>
         </div>
       </div>
+      <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
+        <h3 id="house-rules-title">숙소 이용수칙</h3>
+        <dl class="stay-rules-list">
+          <div>
+            <dt>신발·슬리퍼</dt>
+            <dd>숙소에 들어올 때는 신발을 벗고 실내용 슬리퍼를 신어 주세요. 욕실 슬리퍼는 욕실 안에서만 사용해 주세요. 밖에 나갈 때는 실외용 슬리퍼나 개인 신발로 갈아 신어 주세요.</dd>
+          </div>
+          <div>
+            <dt>실내·실외 전 구역 금연</dt>
+            <dd>숙소 실내와 대문 안쪽 마당 등 모든 실외 공간은 전자담배를 포함해 금연입니다. 공용 실외 구역에는 CCTV가 작동 중입니다.</dd>
+          </div>
+          <div>
+            <dt>야간 초인종</dt>
+            <dd>밤 9시부터 다음 날 오전 8시까지는 초인종을 누르지 말아 주세요. 도움이 필요하면 에어비앤비 메시지로 연락해 주세요.</dd>
+          </div>
+        </dl>
+      </section>
       <div class="waste-block" id="waste">
         <h3>쓰레기 분리배출</h3>
-        <details class="waste-guide"><summary>음식물 쓰레기 <span aria-hidden="true">⌄</span></summary>
+        <p class="waste-intro">아래 방법으로 분리해 주세요. 분리수거가 어려우시면 그대로 두셔도 괜찮아요.</p>
+        <div class="waste-groups">
           <div>
-          <ul class="guest-checklist">
-            <li>남은 음식은 음식물 쓰레기통에 넣어 주세요. 버리기 어려우시면 배달 용기 그대로 냉장고에 넣어 주세요.</li>
+            <h4>음식물 쓰레기</h4>
+            <ul class="guest-checklist">
+            <li>남은 음식은 싱크대 옆 음식물 쓰레기통에 넣어 주세요. 일반 쓰레기와 음식물은 따로 버려 주세요. 음식물을 버리기 어려우시면 배달 용기 그대로 냉장고에 넣어 주세요.</li>
             <li>음식물 쓰레기봉투가 부족하면 남은 음식을 밀봉해 냉동실에 보관해 주세요.</li>
             <li>쓰레기통이 가득 차거나 냄새가 날 때만 외부 지정 장소에 버려 주세요.</li>
-          </ul>
-          <figure class="waste-location">
+            </ul>
+          </div>
+          <div>
+            <h4>재활용·일반 쓰레기</h4>
+            <ul class="guest-checklist">
+            <li>재활용품은 플라스틱·종이·캔처럼 재질별로 나눠 표시된 분리수거함에 넣어 주세요.</li>
+            <li>각 방의 일반 쓰레기는 모아서 일반 쓰레기봉투에 담아 주세요. 여분 봉투는 싱크대 맞은편 수납장에 있어요.</li>
+            </ul>
+          </div>
+        </div>
+        <details class="waste-guide">
+          <summary>쓰레기통 사진 보기 <span aria-hidden="true">⌄</span></summary>
+          <div class="waste-photos">
+            <figure class="waste-location">
             <svg viewBox="85 264 270 340" aria-hidden="true" focusable="false"><image href="assets/food-waste.png" width="1300" height="918"/></svg>
             <figcaption>객실 안 음식물 쓰레기통</figcaption>
           </figure>
-          </div>
-        </details>
-        <details class="waste-guide"><summary>재활용 분리수거 <span aria-hidden="true">⌄</span></summary>
-          <div>
-          <p>일반·재활용·음식물 쓰레기통이 따로 있어요. 분리수거가 어려우시면 그대로 두셔도 괜찮아요.</p>
-          <figure class="waste-location">
+            <figure class="waste-location">
             <svg viewBox="798 278 466 580" aria-hidden="true" focusable="false"><image href="assets/recycling.png" width="1300" height="918"/></svg>
             <figcaption>객실 안 분리수거함</figcaption>
           </figure>
