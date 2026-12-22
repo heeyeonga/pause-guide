@@ -13,7 +13,7 @@ const guideLabels = {
     mobileTagline: '쉬면서 머무는 곳', checkoutFact: '체크아웃',
     address: '주소·지도', transport: '지하철·도보', airport: '공항 교통', parking: '주차',
     luggage: '체크인 전 짐', checkin: '셀프 체크인', wifi: '와이파이',
-    facilities: '냉난방·가전', delivery: '음식 배달 가이드', waste: '쓰레기 배출',
+    facilities: '냉난방·가전', delivery: '음식 배달 가이드', waste: '쓰레기 배출', houseRules: '숙소 이용수칙',
     rooms: '방 사진', checkout: '퇴실 안내', help: '호스트 연락',
     wifiLead: '먼저 5 GHz에 연결하세요. 신호가 약하면 2.4 GHz를 선택하세요.',
     wifiPrimary: '먼저 연결 · 5 GHz', wifiFallback: '신호가 약할 때 · 2.4 GHz',
@@ -25,7 +25,7 @@ const guideLabels = {
     mobileTagline: 'A place to pause and stay', checkoutFact: 'Check-out',
     address: 'Address & maps', transport: 'Subway & walk', airport: 'Airport route', parking: 'Parking',
     luggage: 'Early bag drop', checkin: 'Self check-in', wifi: 'Wi-Fi',
-    facilities: 'Facilities', delivery: 'Food delivery guide', waste: 'Waste',
+    facilities: 'Facilities', delivery: 'Food delivery guide', waste: 'Waste', houseRules: 'House rules',
     rooms: 'Room photos', checkout: 'Check-out guide', help: 'Host contact',
     wifiLead: 'Try 5 GHz first. If the signal is weak, choose 2.4 GHz.',
     wifiPrimary: 'Try first · 5 GHz', wifiFallback: 'Weak signal · 2.4 GHz',
@@ -37,7 +37,7 @@ const guideLabels = {
     mobileTagline: '休みながら滞在する場所', checkoutFact: 'チェックアウト',
     address: '住所・地図', transport: '地下鉄・徒歩', airport: '空港アクセス', parking: '駐車場',
     luggage: 'チェックイン前の荷物', checkin: 'チェックイン', wifi: 'Wi-Fi',
-    facilities: '設備・家電', delivery: '出前ガイド', waste: 'ゴミ出し',
+    facilities: '設備・家電', delivery: '出前ガイド', waste: 'ゴミ出し', houseRules: '宿泊時のルール',
     rooms: '部屋の写真', checkout: '退室案内', help: 'ホストに連絡',
     wifiLead: 'まず5 GHzに接続してください。電波が弱い場合は2.4 GHzを選んでください。',
     wifiPrimary: 'まず接続 · 5 GHz', wifiFallback: '電波が弱い時 · 2.4 GHz',
@@ -49,7 +49,7 @@ const guideLabels = {
     mobileTagline: '放慢脚步，安心停留', checkoutFact: '退房',
     address: '地址·地图', transport: '地铁·步行', airport: '机场交通', parking: '停车',
     luggage: '入住前行李', checkin: '自助入住', wifi: 'Wi-Fi',
-    facilities: '空调·家电', delivery: '外卖指南', waste: '垃圾分类',
+    facilities: '空调·家电', delivery: '外卖指南', waste: '垃圾分类', houseRules: '住宿须知',
     rooms: '房间照片', checkout: '退房指南', help: '联系房东',
     wifiLead: '先连接5 GHz。信号较弱时，请改用2.4 GHz。',
     wifiPrimary: '优先连接 · 5 GHz', wifiFallback: '信号较弱时 · 2.4 GHz',
@@ -148,7 +148,7 @@ if (guideIndex) {
   const labels = guideLabels[language.startsWith('zh') ? 'zh' : language] || guideLabels.en;
   const groups = [
     ['before', [['address', 'address'], ['transport', 'transport'], ['airport', 'airport'], ['parking', 'parking'], ['luggage', 'luggage'], ['checkin', 'checkin']]],
-    ['during', [['wifi', 'wifi'], ['facilities', 'facilities'], ['delivery', 'delivery'], ['waste', 'waste'], ['rooms', 'rooms'], ['help', 'help']]],
+    ['during', [['wifi', 'wifi'], ['facilities', 'facilities'], ['delivery', 'delivery'], ['waste', 'waste'], ['rooms', 'rooms'], ['help', 'help'], ['house-rules', 'houseRules']]],
     ['departure', [['checkout', 'checkout']]],
   ];
   const fragment = document.createDocumentFragment();

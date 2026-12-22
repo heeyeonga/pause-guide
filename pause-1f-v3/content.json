@@ -132,13 +132,12 @@
     "delivery_app_link": "음식 배달 앱과 주소 보기",
     "delivery_address_label": "배달 앱에 입력할 한글 주소",
     "waste_title": "쓰레기 배출",
-    "waste_intro": "객실 안에서의 분리와 외부 배출 위치를 각각 확인해 주세요.",
-    "waste_inside": "객실 내 쓰레기 안내",
+    "waste_intro": "아래 방법으로 분리해 주세요. 분리수거가 어려우시면 그대로 두셔도 괜찮아요.",
+    "waste_inside": "음식물 쓰레기",
     "waste_outside": "외부 쓰레기 배출 안내",
     "waste_inside_rules": [
-      "일반·재활용·음식물 쓰레기통이 따로 있어요. 분리수거가 어려우시면 그대로 두셔도 괜찮아요.",
-      "남은 음식은 음식물 쓰레기통에 넣어 주세요. 버리기 어려우시면 배달 용기 그대로 냉장고에 넣어 주세요.",
-      "음식물 쓰레기봉투가 부족하면 남은 음식을 밀봉해 냉동실에 보관해 주세요. 여분 봉투는 싱크대 맞은편 서랍장 맨 위 칸에 있어요."
+      "남은 음식은 싱크대 옆 음식물 쓰레기통에 넣어 주세요. 일반 쓰레기와 음식물은 따로 버려 주세요. 음식물을 버리기 어려우시면 배달 용기 그대로 냉장고에 넣어 주세요.",
+      "음식물 쓰레기봉투가 부족하면 남은 음식을 밀봉해 냉동실에 보관해 주세요."
     ],
     "waste_outside_rules": [
       "쓰레기통이 가득 차거나 냄새가 날 때만 외부 지정 장소에 버려 주세요.",
@@ -193,7 +192,28 @@
       "두고 가는 물건이 없는지 확인해 주세요.",
       "창문을 닫고 현관문을 잠가 주세요."
     ],
-    "checkout_lost_found": "분실물은 청소 중 발견하는 즉시 알려드려요. 안내 후 2주간 답변이 없으면 폐기돼요."
+    "checkout_lost_found": "분실물은 청소 중 발견하는 즉시 알려드려요. 안내 후 2주간 답변이 없으면 폐기돼요.",
+    "house_rules_title": "숙소 이용수칙",
+    "house_rules": [
+      [
+        "신발·슬리퍼",
+        "숙소에 들어올 때는 신발을 벗고 실내용 슬리퍼를 신어 주세요. 욕실 슬리퍼는 욕실 안에서만 사용해 주세요. 밖에 나갈 때는 실외용 슬리퍼나 개인 신발로 갈아 신어 주세요."
+      ],
+      [
+        "실내·실외 전 구역 금연",
+        "숙소 실내와 대문 안쪽 마당 등 모든 실외 공간은 전자담배를 포함해 금연입니다. 공용 실외 구역에는 CCTV가 작동 중입니다."
+      ],
+      [
+        "야간 초인종",
+        "밤 9시부터 다음 날 오전 8시까지는 초인종을 누르지 말아 주세요. 도움이 필요하면 에어비앤비 메시지로 연락해 주세요."
+      ]
+    ],
+    "waste_sorting_title": "재활용·일반 쓰레기",
+    "waste_sorting_rules": [
+      "재활용품은 플라스틱·종이·캔처럼 재질별로 나눠 표시된 분리수거함에 넣어 주세요.",
+      "각 방의 일반 쓰레기는 모아서 일반 쓰레기봉투에 담아 주세요. 여분 봉투는 싱크대 맞은편 서랍장 맨 위 칸에 있어요."
+    ],
+    "waste_photos_label": "쓰레기통·외부 배출 위치 사진 보기"
   },
   "en": {
     "file": "en.html",
@@ -328,13 +348,12 @@
     "delivery_app_link": "Food delivery apps and address",
     "delivery_address_label": "Korean address for delivery apps",
     "waste_title": "Waste disposal",
-    "waste_intro": "Check how to sort waste inside and where to take it outside.",
-    "waste_inside": "Inside the stay",
+    "waste_intro": "Use the bins below to sort your waste. If sorting is difficult, you can leave it as it is.",
+    "waste_inside": "Food waste",
     "waste_outside": "Outdoor disposal",
     "waste_inside_rules": [
-      "There are separate bins for general waste, recyclables, and food scraps. If sorting is difficult, feel free to leave the waste as it is.",
-      "Put leftovers in the food waste bin. If that’s difficult, leave them in the fridge in their takeaway containers.",
-      "If you run out of food waste bags, seal the leftovers and put them in the freezer. Spare bags are in the top drawer across from the sink."
+      "Put leftovers in the food waste bin next to the sink. Keep food waste and general waste separate. If you have trouble disposing of leftovers, leave them in the fridge in their takeaway containers.",
+      "If you run out of food waste bags, seal the leftovers and put them in the freezer."
     ],
     "waste_outside_rules": [
       "Only take rubbish to the designated outdoor spots when the bins are full or starting to smell.",
@@ -389,7 +408,28 @@
       "Check that you have all your belongings.",
       "Close the windows and lock the entrance door."
     ],
-    "checkout_lost_found": "If we find any belongings while cleaning, we’ll contact you right away. Items will be discarded if we don’t hear back within two weeks of our message."
+    "checkout_lost_found": "If we find any belongings while cleaning, we’ll contact you right away. Items will be discarded if we don’t hear back within two weeks of our message.",
+    "house_rules_title": "House rules",
+    "house_rules": [
+      [
+        "Shoes and slippers",
+        "Take off your outdoor shoes at the entrance and wear the indoor slippers inside. Bathroom slippers are for the bathroom only. When going out, change into the outdoor slippers or your own shoes."
+      ],
+      [
+        "No smoking or vaping",
+        "Smoking and vaping are prohibited indoors and in all outdoor areas inside the gate, including the courtyard. CCTV operates in shared outdoor areas."
+      ],
+      [
+        "Doorbell at night",
+        "Please avoid ringing the doorbell from 9 p.m. to 8 a.m. If you need help, contact us through Airbnb messages."
+      ]
+    ],
+    "waste_sorting_title": "Recycling and general waste",
+    "waste_sorting_rules": [
+      "Sort recyclables such as plastic, paper, and cans by material and use the marked bins.",
+      "Collect general waste from the rooms in a general waste bag. Spare bags are in the top drawer across from the sink."
+    ],
+    "waste_photos_label": "See the bin and outdoor disposal photos"
   },
   "ja": {
     "file": "ja.html",
@@ -524,13 +564,12 @@
     "delivery_app_link": "出前アプリと住所を見る",
     "delivery_address_label": "出前アプリに入力する韓国語の住所",
     "waste_title": "ゴミ出し",
-    "waste_intro": "室内での分別方法と屋外の排出場所をそれぞれご確認ください。",
-    "waste_inside": "室内のゴミ案内",
+    "waste_intro": "以下の方法で分別をお願いします。分別が難しい場合は、そのままで大丈夫です。",
+    "waste_inside": "生ごみ",
     "waste_outside": "屋外のゴミ出し案内",
     "waste_inside_rules": [
-      "一般ごみ・資源ごみ・生ごみ用のごみ箱をご用意しています。分別が難しい場合は、そのままで大丈夫です。",
-      "食べ残しは生ごみ用のごみ箱へ入れてください。難しい場合は、配達時の容器のまま冷蔵庫に入れてください。",
-      "生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。予備の袋はシンク向かいの引き出しの一番上にあります。"
+      "食べ残しはシンク横の生ごみ用のごみ箱へ入れてください。生ごみと一般ごみは分けてください。処理が難しい場合は、配達時の容器のまま冷蔵庫に入れてください。",
+      "生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。"
     ],
     "waste_outside_rules": [
       "ごみ箱がいっぱいになったときや、においが気になるときだけ、屋外の指定場所へお出しください。",
@@ -585,7 +624,28 @@
       "お忘れ物がないかご確認ください。",
       "窓を閉め、玄関の鍵をかけてください。"
     ],
-    "checkout_lost_found": "清掃中にお忘れ物が見つかった場合は、すぐにご連絡します。ご連絡から2週間以内にお返事がない場合は、処分いたします。"
+    "checkout_lost_found": "清掃中にお忘れ物が見つかった場合は、すぐにご連絡します。ご連絡から2週間以内にお返事がない場合は、処分いたします。",
+    "house_rules_title": "宿泊時のルール",
+    "house_rules": [
+      [
+        "靴とスリッパ",
+        "玄関で靴を脱ぎ、室内用スリッパに履き替えてください。浴室用スリッパは浴室内でのみご使用ください。外出時は屋外用スリッパかご自身の靴に履き替えてください。"
+      ],
+      [
+        "屋内・屋外は全面禁煙",
+        "室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。"
+      ],
+      [
+        "夜間のインターホン",
+        "午後9時から翌朝8時まではインターホンを鳴らさないでください。お困りの際はAirbnbのメッセージでご連絡ください。"
+      ]
+    ],
+    "waste_sorting_title": "資源ごみと一般ごみ",
+    "waste_sorting_rules": [
+      "プラスチック・紙・缶などの資源ごみは、材質ごとに表示のある容器へ入れてください。",
+      "各部屋の一般ごみはまとめて一般ごみ用の袋に入れてください。予備の袋はシンク向かいの引き出しの一番上にあります。"
+    ],
+    "waste_photos_label": "ごみ箱と屋外の排出場所の写真を見る"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -720,13 +780,12 @@
     "delivery_app_link": "查看外卖应用和地址",
     "delivery_address_label": "外卖应用中填写的韩文地址",
     "waste_title": "垃圾分类",
-    "waste_intro": "请分别查看室内分类方法和室外投放位置。",
-    "waste_inside": "室内垃圾说明",
+    "waste_intro": "请按以下方法分类。若不方便分类，保持原样即可。",
+    "waste_inside": "厨余垃圾",
     "waste_outside": "室外垃圾投放说明",
     "waste_inside_rules": [
-      "室内备有普通垃圾、可回收物和厨余垃圾桶。若不方便分类，保持原样即可。",
-      "请把剩饭剩菜倒入厨余垃圾桶。若不方便处理，可连同外卖容器一起放进冰箱冷藏室。",
-      "厨余垃圾袋不够时，请将剩饭剩菜密封后放进冷冻室。备用袋在水槽对面的最上层抽屉里。"
+      "请把剩饭剩菜倒入水槽旁的厨余垃圾桶。厨余垃圾和普通垃圾请分开。若不方便处理，可连同外卖容器一起放进冰箱冷藏室。",
+      "厨余垃圾袋不够时，请将剩饭剩菜密封后放进冷冻室。"
     ],
     "waste_outside_rules": [
       "只有在垃圾桶装满或有异味时，才需要把垃圾拿到室外指定地点。",
@@ -781,6 +840,27 @@
       "确认没有遗漏任何随身物品。",
       "请关好窗户并锁好入户门。"
     ],
-    "checkout_lost_found": "如在清洁时发现遗留物品，我们会立即联系您。通知发出后两周内未收到回复，物品将被处理。"
+    "checkout_lost_found": "如在清洁时发现遗留物品，我们会立即联系您。通知发出后两周内未收到回复，物品将被处理。",
+    "house_rules_title": "住宿须知",
+    "house_rules": [
+      [
+        "鞋子和拖鞋",
+        "进入住宿时请脱鞋，换上室内拖鞋。浴室拖鞋仅限在浴室内使用。外出时请换上室外拖鞋或自己的鞋。"
+      ],
+      [
+        "室内外全面禁烟",
+        "客房内及大门内的院子等所有室外区域均禁止吸烟，包括电子烟。室外公共区域设有监控摄像头。"
+      ],
+      [
+        "夜间门铃",
+        "晚上 9 点至次日早上 8 点请勿按门铃。如需帮助，请通过 Airbnb 消息联系我们。"
+      ]
+    ],
+    "waste_sorting_title": "可回收物和普通垃圾",
+    "waste_sorting_rules": [
+      "请将塑料、纸张和金属罐等可回收物按材质分类，放入相应的标识桶。",
+      "请将各房间的普通垃圾集中装入普通垃圾袋。备用袋在水槽对面的最上层抽屉里。"
+    ],
+    "waste_photos_label": "查看垃圾桶和室外投放地点照片"
   }
 }

@@ -152,6 +152,10 @@ def build(code, c):
     address_html = escape(KOREAN_ADDRESS).replace(
         "38-2, 1층", '<span class="nowrap">38-2, 1층</span>'
     )
+    house_rules = "\n".join(
+        f"            <div><dt>{escape(title)}</dt><dd>{escape(description)}</dd></div>"
+        for title, description in c["house_rules"]
+    )
     quick_groups = [
         ("quick_before", [
             ("address", "quick_address"), ("transport", "quick_transport"),
@@ -160,6 +164,7 @@ def build(code, c):
         ("quick_during", [
             ("wifi", "quick_wifi"), ("facilities", "quick_facilities"),
             ("delivery", "quick_delivery"), ("waste", "quick_waste"),
+            ("house-rules", "house_rules_title"),
         ]),
     ]
     quick_links = "\n".join(
@@ -310,6 +315,12 @@ def build(code, c):
     <section class="daily section-pad" aria-labelledby="daily-title">
       <div class="section-heading"><span class="section-index">06 / DAILY LIFE</span><div><h2 id="daily-title">{t('daily_title')}</h2><p>{t('daily_intro')}</p></div></div>
       <div class="daily-grid">
+        <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
+          <h3 id="house-rules-title">{t('house_rules_title')}</h3>
+          <dl class="stay-rules-list">
+{house_rules}
+          </dl>
+        </section>
         <article class="delivery-block" id="delivery">
           <span class="sub-index">01 / DELIVERY</span><h3>{t('delivery_title')}</h3>
           <ol class="delivery-steps"><li>{t('delivery_step1')}</li><li>{t('delivery_step2')}</li></ol>
@@ -325,10 +336,30 @@ def build(code, c):
           </details>
         </article>
         <article class="waste-block" id="waste">
-          <span class="sub-index">02 / WASTE</span><h3>{t('waste_title')}</h3><p>{t('waste_intro')}</p>
+          <span class="sub-index">02 / WASTE</span><h3>{t('waste_title')}</h3>
+          <p>{t('waste_intro')}</p>
+          <div class="waste-groups">
+            <div id="waste-inside">
+              <h4>{t('waste_inside')}</h4>
+              <ul>{rules('waste_inside_rules')}</ul>
+            </div>
+            <div>
+              <h4>{t('waste_sorting_title')}</h4>
+              <ul>{rules('waste_sorting_rules')}</ul>
+            </div>
+            <div id="waste-outside">
+              <h4>{t('waste_outside')}</h4>
+              <ul>{rules('waste_outside_rules')}</ul>
+            </div>
+          </div>
           <div class="waste-guides">
-            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_inside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_inside_photo_caption')}</figcaption></figure></div></details>
-            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_outside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_outside_photo_caption')}</figcaption></figure></div></details>
+            <details class="waste-guide">
+              <summary>{t('waste_photos_label')} <span aria-hidden="true">⌄</span></summary>
+              <div class="waste-photos">
+                <figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_inside_photo_caption')}</figcaption></figure>
+                <figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_outside_photo_caption')}</figcaption></figure>
+              </div>
+            </details>
           </div>
         </article>
       </div>

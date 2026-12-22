@@ -390,10 +390,6 @@ footer>span{letter-spacing:.1em}
 .delivery-block .delivery-steps li{counter-increment:step;display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.75rem;align-items:start;margin:0;padding:.75rem 0;border-top:1px solid var(--line);font-size:.94rem;line-height:1.6}
 .delivery-block .delivery-steps li::before{content:counter(step,decimal-leading-zero);color:#886d52;font-family:"MaruBuri",Georgia,serif;font-size:.81rem}
 .delivery-block .delivery-steps li:last-child{border-bottom:1px solid var(--line)}
-.waste-brief{list-style:none;margin:0 0 1rem;padding:0}
-.waste-brief li{padding:.68rem 0;border-top:1px solid var(--line);color:#403b35;font-size:.88rem;line-height:1.6;overflow-wrap:anywhere}
-.waste-brief li:first-child{border-top:0}
-.waste-brief li::before{content:"·";margin-right:.5rem;color:#866d54;font-weight:700}
 @media(max-width:600px){
   .hero-photo{height:clamp(7.5rem,32vw,10rem)}
   .facility-mobile-visual{display:block;margin:1.2rem 0 1.1rem}
@@ -641,3 +637,23 @@ footer>span{letter-spacing:.1em}
 .wifi-qr-grid img{width:100%;height:auto}
 .wifi-qr-grid figcaption{margin-top:.35rem;font-weight:650;font-size:.88rem}
 @media(max-width:600px){#wifi .wifi-info{grid-template-columns:minmax(0,1fr)}}
+
+.stay-rules{grid-column:1/-1}
+.stay-rules h3{margin-bottom:.7rem}
+.stay-rules-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,1.8rem)}
+.stay-rules-list>div{border-top:1px solid var(--line);padding-top:.8rem}
+.stay-rules-list dt,.waste-groups h4{font-weight:700;line-height:1.45}
+.stay-rules-list dd,.waste-groups ul{color:var(--soft);font-size:.9rem;line-height:1.7}
+.stay-rules-list dd,.waste-groups ul{margin-top:.35rem}
+.waste-groups{display:grid;gap:1.05rem;margin-top:1.05rem}
+.waste-groups ul{padding-inline-start:1.15rem}
+.waste-groups li+li{margin-top:.35rem}
+.waste-photos{display:grid;gap:1.25rem}
+.stay-rules:lang(ko),.waste-groups:lang(ko){word-break:keep-all}
+@media(max-width:760px){
+  .stay-rules-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .stay-rules{margin-bottom:2rem}
+  .quick-index .quick-group a[href="#house-rules"]{grid-column:1/-1}
+}
