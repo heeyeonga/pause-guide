@@ -53,22 +53,26 @@ document.querySelectorAll('button[data-copy]').forEach(button => {
   });
 });
 
-const heating = document.querySelector('details#heating');
-if (heating) {
+const facilities = document.querySelector('#facilities');
+if (facilities) {
   const openLinkedHeating = () => {
-    if (location.hash === '#heating') heating.open = true;
+    const guide = document.getElementById(location.hash.slice(1));
+    if (guide instanceof HTMLDetailsElement && facilities.contains(guide)) guide.open = true;
   };
   openLinkedHeating();
   window.addEventListener('hashchange', openLinkedHeating);
 }
 
 const heatDialog = document.querySelector('.heat-dialog');
-const heatLink = document.querySelector('[data-zoom]');
-if (heatLink && heatDialog?.showModal) {
-  heatLink.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    heatDialog.querySelector('img').src = heatLink.href;
-    heatDialog.showModal();
+if (heatDialog?.showModal) {
+  const zoomImage = heatDialog.querySelector('img');
+  facilities?.querySelectorAll('[data-zoom]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      zoomImage.alt = link.querySelector('img').alt;
+      zoomImage.src = link.href;
+      heatDialog.showModal();
+    });
   });
 }

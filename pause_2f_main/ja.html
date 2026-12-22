@@ -9,12 +9,12 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=wifi-2f-1">
-  <script src="site.js?v=wifi-2f-1" defer></script>
+  <link rel="stylesheet" href="floor.css?v=room-heating-1">
+  <script src="site.js?v=room-heating-1" defer></script>
 </head>
 <body id="top" data-copied="住所をコピーしました。" data-copy-error="住所を長押ししてコピーしてください。">
   <header class="site-header">
-    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · 言語を選択"><img src="assets/pause-logo.jpg" alt="PAUSE" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · 言語を選択"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="宿泊ガイド">
       <a class="nav-space" href="#space">お部屋</a>
       <a class="nav-overview" href="#essentials">案内一覧</a>
@@ -116,20 +116,36 @@
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
-      <div class="section-heading"><div><h2 id="facilities-title">設備・家電</h2></div></div>
+      <div class="section-heading"><div><h2 id="facilities-title">設備・家電</h2><p>2階は場所によって暖房の操作パネルが異なります。お使いの場所の案内を開いてください。</p></div></div>
       <div class="facility-guides">
         <details class="facility-guide" id="heating">
-          <summary><strong>床暖房</strong><b aria-hidden="true">⌄</b></summary>
+          <summary><strong>床暖房 · 引き戸の部屋</strong><b aria-hidden="true">⌄</b></summary>
           <div class="heat-grid">
             <div>
-              <p class="heat-control">室内の暖房コントローラー · SiHAS TCM-300</p>
+              <p class="heat-control">洗濯機の隣の部屋 · SiHAS TCM-300</p>
               <p class="heat-warning">床暖房とエアコンを同時に使用しないでください。</p>
+              <p class="heat-mode">モード（M）は変更しないでください。</p>
               <ol class="heat-steps"><li>電源ボタンを押してコントローラーを入れます。</li><li>▲ / ▼ボタンで設定温度を20〜24°Cに調整してください。</li><li>床が暖まるまで約1〜3時間かかります。</li></ol>
-              <a class="full-guide-link" href="https://heeyeonga.github.io/pause-guide/heating/2f-room/ja/">床暖房のQR案内ページを開く <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="heat-sheet">
-              <a href="assets/heating/ja.png" data-zoom>
-                <img src="assets/heating/ja.png" alt="2階の床暖房の使い方" loading="lazy" decoding="async">
+              <a href="assets/heating/sliding-ja.webp" data-zoom>
+                <img src="assets/heating/sliding-ja.webp" alt="床暖房 · 引き戸の部屋" loading="lazy" decoding="async">
+                <span>案内を拡大 <span aria-hidden="true">↗</span></span>
+              </a>
+            </figure>
+          </div>
+        </details>
+        <details class="facility-guide" id="heating-common">
+          <summary><strong>床暖房 · その他のスペース</strong><b aria-hidden="true">⌄</b></summary>
+          <div class="heat-grid">
+            <div>
+              <p class="heat-control">1階と同じボタン式の暖房コントローラー</p>
+              <p class="heat-mode">暖房は室内暖房モードをご利用ください。温度調整がうまくいかないときは、予約サイトのメッセージでホストにご連絡ください。</p>
+              <ol class="heat-steps"><li>壁のリモコン右下にある電源ボタン（전원）を押します。</li><li>家と温度計のマークが付いた室内暖房ボタン（실내난방）を押します。</li><li>中央の上げる（올림）・下げる（내림）ボタンで、温度を20〜24°Cに設定します。</li></ol>
+            </div>
+            <figure class="heat-sheet">
+              <a href="../heating/images/ja.png" data-zoom>
+                <img src="../heating/images/ja.png" alt="床暖房 · その他のスペース" loading="lazy" decoding="async">
                 <span>案内を拡大 <span aria-hidden="true">↗</span></span>
               </a>
             </figure>
@@ -138,10 +154,10 @@
       </div>
       <dialog class="heat-dialog" aria-labelledby="zoom-title">
         <div class="heat-dialog-toolbar">
-          <h2 id="zoom-title">2階の床暖房の使い方</h2>
+          <h2 id="zoom-title">暖房の案内を拡大</h2>
           <form method="dialog"><button autofocus>閉じる</button></form>
         </div>
-        <div class="heat-dialog-content"><img alt="2階の床暖房の使い方"></div>
+        <div class="heat-dialog-content"><img alt=""></div>
       </dialog>
     </section>
 

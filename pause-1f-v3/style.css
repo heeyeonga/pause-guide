@@ -623,3 +623,15 @@ footer>span{letter-spacing:.1em}
 
 .walking-steps .route-photo{width:100%;height:auto;max-width:32rem}
 .walking-steps .route-photo--portrait{max-width:20rem}
+
+#wifi .section-heading,#wifi .wifi-info{width:100%;max-width:76rem;margin-inline:auto}
+#wifi .wifi-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:clamp(1.25rem,4vw,4rem);border-top:0}
+#wifi .copy-fields{border-top:1px solid var(--line)}
+#wifi .copy-status:not(:empty){position:static;width:auto;height:auto;margin:.6rem 0 0;overflow:visible;clip:auto;white-space:normal;color:var(--soft);font-size:.88rem}
+.wifi-codes p{margin-bottom:.75rem;color:var(--soft);line-height:1.5}
+.wifi-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.wifi-qr-grid figure{max-width:11rem;width:100%;padding:.5rem;border:1px solid var(--line);background:var(--paper);text-align:center}
+.wifi-qr-grid a{display:block}
+.wifi-qr-grid img{width:100%;height:auto}
+.wifi-qr-grid figcaption{margin-top:.35rem;font-weight:650;font-size:.88rem}
+@media(max-width:600px){#wifi .wifi-info{grid-template-columns:minmax(0,1fr)}}

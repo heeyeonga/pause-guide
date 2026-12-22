@@ -9,12 +9,12 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=wifi-2f-1">
-  <script src="site.js?v=wifi-2f-1" defer></script>
+  <link rel="stylesheet" href="floor.css?v=room-heating-1">
+  <script src="site.js?v=room-heating-1" defer></script>
 </head>
 <body id="top" data-copied="Address copied." data-copy-error="Press and hold the address to copy it.">
   <header class="site-header">
-    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · Choose your language"><img src="assets/pause-logo.jpg" alt="PAUSE" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · Choose your language"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="Guest guide">
       <a class="nav-space" href="#space">The space</a>
       <a class="nav-overview" href="#essentials">Full guide</a>
@@ -116,20 +116,36 @@
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
-      <div class="section-heading"><div><h2 id="facilities-title">Facilities</h2></div></div>
+      <div class="section-heading"><div><h2 id="facilities-title">Facilities</h2><p>The second floor has two types of heating controls. Open the guide for your room or area.</p></div></div>
       <div class="facility-guides">
         <details class="facility-guide" id="heating">
-          <summary><strong>Floor heating</strong><b aria-hidden="true">⌄</b></summary>
+          <summary><strong>Floor heating · sliding-door bedroom</strong><b aria-hidden="true">⌄</b></summary>
           <div class="heat-grid">
             <div>
-              <p class="heat-control">Room thermostat · SiHAS TCM-300</p>
+              <p class="heat-control">Room next to the washing machine · SiHAS TCM-300</p>
               <p class="heat-warning">Do not run the floor heating and air conditioner at the same time.</p>
+              <p class="heat-mode">Leave the mode (M) as set.</p>
               <ol class="heat-steps"><li>Press the power button to turn on the thermostat.</li><li>Use ▲ / ▼ to set the temperature between 20 and 24°C.</li><li>Allow about 1–3 hours for the floor to warm up.</li></ol>
-              <a class="full-guide-link" href="https://heeyeonga.github.io/pause-guide/heating/2f-room/en/">Open the existing heating QR page <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="heat-sheet">
-              <a href="assets/heating/en.png" data-zoom>
-                <img src="assets/heating/en.png" alt="Using the 2F floor heating" loading="lazy" decoding="async">
+              <a href="assets/heating/sliding-en.webp" data-zoom>
+                <img src="assets/heating/sliding-en.webp" alt="Floor heating · sliding-door bedroom" loading="lazy" decoding="async">
+                <span>Enlarge the guide <span aria-hidden="true">↗</span></span>
+              </a>
+            </figure>
+          </div>
+        </details>
+        <details class="facility-guide" id="heating-common">
+          <summary><strong>Floor heating · other rooms and areas</strong><b aria-hidden="true">⌄</b></summary>
+          <div class="heat-grid">
+            <div>
+              <p class="heat-control">Same button-operated thermostat as on the first floor</p>
+              <p class="heat-mode">Use Room Heating mode only. If you need help adjusting the temperature, message your host through your booking platform.</p>
+              <ol class="heat-steps"><li>Press Power (전원) at the bottom right of the wall controller.</li><li>Press Room Heating (실내난방), marked with a house and thermometer.</li><li>Use the center Up (올림) and Down (내림) buttons to set the temperature between 20 and 24°C.</li></ol>
+            </div>
+            <figure class="heat-sheet">
+              <a href="../heating/images/en.png" data-zoom>
+                <img src="../heating/images/en.png" alt="Floor heating · other rooms and areas" loading="lazy" decoding="async">
                 <span>Enlarge the guide <span aria-hidden="true">↗</span></span>
               </a>
             </figure>
@@ -138,10 +154,10 @@
       </div>
       <dialog class="heat-dialog" aria-labelledby="zoom-title">
         <div class="heat-dialog-toolbar">
-          <h2 id="zoom-title">Using the 2F floor heating</h2>
+          <h2 id="zoom-title">Enlarge the heating guide</h2>
           <form method="dialog"><button autofocus>Close</button></form>
         </div>
-        <div class="heat-dialog-content"><img alt="Using the 2F floor heating"></div>
+        <div class="heat-dialog-content"><img alt=""></div>
       </dialog>
     </section>
 

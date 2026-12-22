@@ -9,12 +9,12 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=wifi-2f-1">
-  <script src="site.js?v=wifi-2f-1" defer></script>
+  <link rel="stylesheet" href="floor.css?v=room-heating-1">
+  <script src="site.js?v=room-heating-1" defer></script>
 </head>
 <body id="top" data-copied="地址已复制。" data-copy-error="请长按地址后复制。">
   <header class="site-header">
-    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · 选择语言"><img src="assets/pause-logo.jpg" alt="PAUSE" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · 选择语言"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="住宿指南">
       <a class="nav-space" href="#space">住宿空间</a>
       <a class="nav-overview" href="#essentials">完整指南</a>
@@ -116,20 +116,36 @@
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
-      <div class="section-heading"><div><h2 id="facilities-title">空调·家电</h2></div></div>
+      <div class="section-heading"><div><h2 id="facilities-title">空调·家电</h2><p>二楼不同区域使用不同的温控器。请打开对应区域的指南。</p></div></div>
       <div class="facility-guides">
         <details class="facility-guide" id="heating">
-          <summary><strong>地暖</strong><b aria-hidden="true">⌄</b></summary>
+          <summary><strong>地暖 · 推拉门卧室</strong><b aria-hidden="true">⌄</b></summary>
           <div class="heat-grid">
             <div>
-              <p class="heat-control">房间温控器 · SiHAS TCM-300</p>
+              <p class="heat-control">洗衣机旁的房间 · SiHAS TCM-300</p>
               <p class="heat-warning">请勿同时开启地暖和空调。</p>
+              <p class="heat-mode">请勿更改模式（M）。</p>
               <ol class="heat-steps"><li>按电源键开启温控器。</li><li>使用 ▲ / ▼ 键将设定温度保持在 20–24°C。</li><li>地面升温约需 1–3 小时。</li></ol>
-              <a class="full-guide-link" href="https://heeyeonga.github.io/pause-guide/heating/2f-room/zh-cn/">打开现有的地暖二维码指南 <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="heat-sheet">
-              <a href="assets/heating/zh-cn.png" data-zoom>
-                <img src="assets/heating/zh-cn.png" alt="二楼地暖使用指南" loading="lazy" decoding="async">
+              <a href="assets/heating/sliding-zh-cn.webp" data-zoom>
+                <img src="assets/heating/sliding-zh-cn.webp" alt="地暖 · 推拉门卧室" loading="lazy" decoding="async">
+                <span>放大指南 <span aria-hidden="true">↗</span></span>
+              </a>
+            </figure>
+          </div>
+        </details>
+        <details class="facility-guide" id="heating-common">
+          <summary><strong>地暖 · 其他房间及区域</strong><b aria-hidden="true">⌄</b></summary>
+          <div class="heat-grid">
+            <div>
+              <p class="heat-control">与一楼相同的按键式温控器</p>
+              <p class="heat-mode">请只使用室内供暖模式。如需帮助调温，请通过预订平台联系房东。</p>
+              <ol class="heat-steps"><li>按下墙上控制器右下角的电源键（전원）。</li><li>按下带房屋和温度计图标的室内供暖键（실내난방）。</li><li>用中间的上调（올림）和下调（내림）键，将温度设在 20–24°C。</li></ol>
+            </div>
+            <figure class="heat-sheet">
+              <a href="../heating/images/zh-cn.png" data-zoom>
+                <img src="../heating/images/zh-cn.png" alt="地暖 · 其他房间及区域" loading="lazy" decoding="async">
                 <span>放大指南 <span aria-hidden="true">↗</span></span>
               </a>
             </figure>
@@ -138,10 +154,10 @@
       </div>
       <dialog class="heat-dialog" aria-labelledby="zoom-title">
         <div class="heat-dialog-toolbar">
-          <h2 id="zoom-title">二楼地暖使用指南</h2>
+          <h2 id="zoom-title">放大供暖指南</h2>
           <form method="dialog"><button autofocus>关闭</button></form>
         </div>
-        <div class="heat-dialog-content"><img alt="二楼地暖使用指南"></div>
+        <div class="heat-dialog-content"><img alt=""></div>
       </dialog>
     </section>
 

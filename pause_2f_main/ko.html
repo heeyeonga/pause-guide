@@ -9,12 +9,12 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=wifi-2f-1">
-  <script src="site.js?v=wifi-2f-1" defer></script>
+  <link rel="stylesheet" href="floor.css?v=room-heating-1">
+  <script src="site.js?v=room-heating-1" defer></script>
 </head>
 <body id="top" data-copied="주소를 복사했어요." data-copy-error="주소를 길게 눌러 복사해 주세요.">
   <header class="site-header">
-    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · 언어 선택"><img src="assets/pause-logo.jpg" alt="PAUSE" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="index.html?choose=1" aria-label="PAUSE 2F · 언어 선택"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="숙소 안내">
       <a class="nav-space" href="#space">공간</a>
       <a class="nav-overview" href="#essentials">전체 안내</a>
@@ -116,20 +116,36 @@
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
-      <div class="section-heading"><div><h2 id="facilities-title">냉난방·가전</h2></div></div>
+      <div class="section-heading"><div><h2 id="facilities-title">냉난방·가전</h2><p>2층은 공간에 따라 조절기가 달라요. 해당하는 공간의 안내를 열어 주세요.</p></div></div>
       <div class="facility-guides">
         <details class="facility-guide" id="heating">
-          <summary><strong>바닥난방</strong><b aria-hidden="true">⌄</b></summary>
+          <summary><strong>바닥난방 · 미닫이문 방</strong><b aria-hidden="true">⌄</b></summary>
           <div class="heat-grid">
             <div>
-              <p class="heat-control">객실 난방 조절기 · SiHAS TCM-300</p>
+              <p class="heat-control">세탁기 옆 방 · SiHAS TCM-300</p>
               <p class="heat-warning">바닥난방과 에어컨을 동시에 켜지 마세요.</p>
+              <p class="heat-mode">모드(M)는 바꾸지 말아 주세요.</p>
               <ol class="heat-steps"><li>전원 버튼을 눌러 난방 조절기를 켜세요.</li><li>▲ / ▼ 버튼으로 20–24°C 사이에서 온도를 맞춰 주세요.</li><li>바닥이 따뜻해지기까지 약 1–3시간이 걸려요.</li></ol>
-              <a class="full-guide-link" href="https://heeyeonga.github.io/pause-guide/heating/2f-room/ko/">기존 난방 QR 안내 페이지 <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="heat-sheet">
-              <a href="assets/heating/ko.png" data-zoom>
-                <img src="assets/heating/ko.png" alt="2층 바닥난방 사용법" loading="lazy" decoding="async">
+              <a href="assets/heating/sliding-ko.webp" data-zoom>
+                <img src="assets/heating/sliding-ko.webp" alt="바닥난방 · 미닫이문 방" loading="lazy" decoding="async">
+                <span>안내문 크게 보기 <span aria-hidden="true">↗</span></span>
+              </a>
+            </figure>
+          </div>
+        </details>
+        <details class="facility-guide" id="heating-common">
+          <summary><strong>바닥난방 · 그 외 공간</strong><b aria-hidden="true">⌄</b></summary>
+          <div class="heat-grid">
+            <div>
+              <p class="heat-control">1층과 같은 버튼식 조절기</p>
+              <p class="heat-mode">난방은 ‘실내난방’ 모드만 사용해 주세요. 온도 조절이 어려우면 예약 메시지로 호스트에게 연락해 주세요.</p>
+              <ol class="heat-steps"><li>벽 조절기 오른쪽 아래의 ‘전원’ 버튼을 누르세요.</li><li>온도계가 그려진 ‘실내난방’ 버튼을 누르세요.</li><li>가운데 ▲(올림) / ▼(내림) 버튼으로 온도를 20–24°C 사이로 맞춰 주세요.</li></ol>
+            </div>
+            <figure class="heat-sheet">
+              <a href="../heating/images/ko.png" data-zoom>
+                <img src="../heating/images/ko.png" alt="바닥난방 · 그 외 공간" loading="lazy" decoding="async">
                 <span>안내문 크게 보기 <span aria-hidden="true">↗</span></span>
               </a>
             </figure>
@@ -138,10 +154,10 @@
       </div>
       <dialog class="heat-dialog" aria-labelledby="zoom-title">
         <div class="heat-dialog-toolbar">
-          <h2 id="zoom-title">2층 바닥난방 사용법</h2>
+          <h2 id="zoom-title">난방 안내문 크게 보기</h2>
           <form method="dialog"><button autofocus>닫기</button></form>
         </div>
-        <div class="heat-dialog-content"><img alt="2층 바닥난방 사용법"></div>
+        <div class="heat-dialog-content"><img alt=""></div>
       </dialog>
     </section>
 

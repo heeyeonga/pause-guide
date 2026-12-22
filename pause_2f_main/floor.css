@@ -1,5 +1,5 @@
 /* PAUSE 2F uses the first-floor guide's type, colors and base layout. */
-.brand img{height:100%;object-fit:contain;mix-blend-mode:multiply}
+.brand img{height:100%;object-fit:contain}
 .hero-photo img,.mobile-welcome-photo img{object-position:33% 43%}
 .section-pad .section-heading{grid-template-columns:minmax(0,1fr);gap:0;max-width:76rem;margin-inline:auto}
 .mobile-guide-floor{display:none}
@@ -24,9 +24,10 @@
 .entry-caption p,.heat-steps{line-height:1.65}
 .entry-caption p{margin-top:.45rem;color:var(--soft)}
 .facilities .facility-guides{width:100%;max-width:76rem;margin-inline:auto}
-#heating>summary{grid-template-columns:minmax(0,1fr) auto}
-#heating .heat-grid{padding-block:clamp(1.25rem,3vw,2.5rem)}
+#facilities .facility-guide>summary{grid-template-columns:minmax(0,1fr) auto}
+#facilities .heat-grid{padding-block:clamp(1.25rem,3vw,2.5rem)}
 .heat-control{margin-bottom:1rem;color:var(--soft)}
+.heat-mode{margin-top:.9rem;color:var(--soft);line-height:1.6}
 .heat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28rem);align-items:start;gap:clamp(1.5rem,5vw,5rem)}
 .heat-warning{border-inline-start:3px solid #a24736;background:#f8eee9;color:#762f26;padding:.9rem 1rem;font-weight:700}
 .heat-steps{margin:1.1rem 0;padding-inline-start:1.4rem}
@@ -34,7 +35,7 @@
 .heat-grid .full-guide-link{width:fit-content;max-width:100%;min-width:0;gap:.8rem;margin-top:.4rem}
 .entry-caption p:lang(ko),.heat-steps:lang(ko){word-break:keep-all}
 .heat-sheet a{display:block;border:1px solid var(--line);background:var(--paper)}
-.heat-sheet img{aspect-ratio:1054/1492;object-fit:contain}
+.heat-sheet img{height:auto}
 .heat-sheet a>span{display:flex;justify-content:space-between;padding:.75rem 1rem;border-top:1px solid var(--line);font-weight:700}
 .heat-dialog{width:min(100% - 1.5rem,58rem);max-height:calc(100dvh - 1.5rem);padding:0;border:1px solid var(--line);color:var(--ink);background:var(--ivory)}
 .heat-dialog::backdrop{background:#211b16cc}
