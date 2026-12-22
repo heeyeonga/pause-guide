@@ -408,7 +408,6 @@ footer>span{letter-spacing:.1em}
 
 /* The arrival guide uses one reading column on desktop as well as mobile. */
 @media(min-width:901px){
-  .arrival .section-heading,.arrival-body,.airport-block,.luggage-block{width:100%;max-width:54rem;margin-left:auto;margin-right:auto}
   .arrival .section-heading{display:block}
   .arrival .section-heading h2{margin-top:.85rem}
   .arrival .section-heading p{margin-top:.65rem}
@@ -417,22 +416,27 @@ footer>span{letter-spacing:.1em}
   .airport-block,.luggage-block{margin-top:3.2rem}
 }
 
-/* One desktop reading edge for arrival, luggage, and the later guide sections. */
+/* Align the first-floor content with the second-floor guide. */
 @media(min-width:901px){
-  .section-heading,.checkin-body,.wifi-info,.facility-guides,.daily-grid,.checkout-body{width:100%;max-width:54rem;margin-left:auto;margin-right:auto}
-  .quick-index{width:100%;max-width:54rem;margin-left:auto;margin-right:auto}
+  .section-heading,.quick-index,.arrival-body,.airport-block,.luggage-block,
+  .checkin-body,.facility-guides,.daily-grid,.checkout-body,.photo-story,
+  .room-list,.more-guide>.section-index,.more-guide>div{
+    width:100%;
+    max-width:76rem;
+    margin-inline:auto;
+  }
   .section-heading{display:block}
   .section-heading h2{margin-top:.85rem}
   .section-heading p{margin-top:.65rem}
   .luggage-block{grid-template-columns:minmax(0,1fr) minmax(13rem,.72fr);gap:2.5rem}
   .more-guide{display:block}
-  .more-guide>.section-index,.more-guide>div{display:block;max-width:54rem;margin-left:auto;margin-right:auto}
+  .more-guide>.section-index,.more-guide>div{display:block}
   .more-guide h2{margin-top:.85rem}
 }
 
 /* Overview and dining form one vertical photo story on desktop. */
 @media(min-width:901px){
-  .photo-story{display:block;max-width:54rem;margin-left:auto;margin-right:auto}
+  .photo-story{display:block}
   .photo-narrow{margin-top:3.5rem}
   .photo-story img{aspect-ratio:4/3;object-fit:cover}
 }
