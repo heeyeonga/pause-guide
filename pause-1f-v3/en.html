@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=two-stay-rules-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-single-photo-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-readability-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="Copied" data-copy-error="Could not copy. Please select the address manually.">
@@ -297,8 +297,23 @@
         <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
           <h3 id="house-rules-title">House rules</h3>
           <dl class="stay-rules-list">
-            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>Shoes and slippers</span></dt><dd>Take off your outdoor shoes at the entrance and wear the indoor slippers inside. Bathroom slippers are for the bathroom only. When going out, change into the outdoor slippers or your own shoes.</dd></div>
-            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>No smoking or vaping</span></dt><dd>Smoking and vaping are prohibited indoors and in all outdoor areas inside the gate, including the courtyard. CCTV operates in shared outdoor areas.</dd></div>
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>Shoes and slippers</span></dt>
+              <dd>
+                <dl class="stay-footwear">
+                  <div><dt>Coming inside</dt><dd>Take off your shoes and put on the indoor slippers.</dd></div>
+                  <div><dt>In the bathroom</dt><dd>Use bathroom slippers only in the bathroom.</dd></div>
+                  <div><dt>Going outside</dt><dd>Change into the outdoor slippers or your own shoes.</dd></div>
+                </dl>
+              </dd>
+            </div>
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>No smoking or vaping</span></dt>
+              <dd class="stay-smoking">
+                <p><strong>No smoking or vaping</strong> indoors or in any outdoor area inside the gate, including the courtyard.</p>
+                <p class="stay-cctv">CCTV is in operation in shared outdoor areas.</p>
+              </dd>
+            </div>
           </dl>
         </section>
         <article class="delivery-block" id="delivery">

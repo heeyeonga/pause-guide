@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
   <link rel="stylesheet" href="floor.css?v=heating-room-labels-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-single-photo-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-readability-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
 <body id="top" data-copied="住所をコピーしました。" data-copy-error="住所を長押ししてコピーしてください。">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="言語を選択">JA <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=luggage-single-photo-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=luggage-single-photo-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=luggage-single-photo-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
-          <a href="zh-cn.html?v=luggage-single-photo-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=house-rules-readability-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=house-rules-readability-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=house-rules-readability-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
+          <a href="zh-cn.html?v=house-rules-readability-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -296,11 +296,20 @@
           <dl class="stay-rules-list">
             <div>
               <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>靴とスリッパ</span></dt>
-              <dd>玄関で靴を脱ぎ、室内用スリッパに履き替えてください。浴室用スリッパは浴室内でのみご使用ください。外出時は屋外用スリッパかご自身の靴に履き替えてください。</dd>
+              <dd>
+                <dl class="stay-footwear">
+                  <div><dt>入室時</dt><dd>靴を脱いで室内用スリッパに履き替えてください。</dd></div>
+                  <div><dt>浴室</dt><dd>浴室用スリッパは浴室内でのみご使用ください。</dd></div>
+                  <div><dt>外出時</dt><dd>屋外用スリッパかご自身の靴に履き替えてください。</dd></div>
+                </dl>
+              </dd>
             </div>
             <div>
               <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>屋内・屋外は全面禁煙</span></dt>
-              <dd>室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。</dd>
+              <dd class="stay-smoking">
+                <p>室内や門の内側の庭など、すべての屋外スペースでは<strong>電子たばこを含めて禁煙</strong>です。</p>
+                <p class="stay-cctv">屋外の共用スペースでは防犯カメラが作動しています。</p>
+              </dd>
             </div>
           </dl>
         </section>

@@ -167,9 +167,9 @@ def build(code, c):
     address_html = escape(KOREAN_ADDRESS).replace(
         "38-2, 1층", '<span class="nowrap">38-2, 1층</span>'
     )
-    house_rules = "\n".join(
-        f'            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#{icon}"></use></svg><span>{escape(title)}</span></dt><dd>{escape(description)}</dd></div>'
-        for icon, (title, description) in zip(("slippers", "no-smoking"), c["house_rules"])
+    footwear_steps = "\n".join(
+        f'                  <div><dt>{escape(label)}</dt><dd>{escape(description)}</dd></div>'
+        for label, description in c["footwear_steps"]
     )
     quick_groups = [
         ("quick_before", [
@@ -208,7 +208,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-single-photo-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-readability-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -347,7 +347,21 @@ def build(code, c):
         <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
           <h3 id="house-rules-title">{t('house_rules_title')}</h3>
           <dl class="stay-rules-list">
-{house_rules}
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>{t('footwear_title')}</span></dt>
+              <dd>
+                <dl class="stay-footwear">
+{footwear_steps}
+                </dl>
+              </dd>
+            </div>
+            <div>
+              <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>{t('smoking_title')}</span></dt>
+              <dd class="stay-smoking">
+                <p>{t('smoking_scope_before')}<strong>{t('smoking_scope_emphasis')}</strong>{t('smoking_scope_after')}</p>
+                <p class="stay-cctv">{t('smoking_cctv')}</p>
+              </dd>
+            </div>
           </dl>
         </section>
         <article class="delivery-block" id="delivery">

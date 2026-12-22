@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
   <link rel="stylesheet" href="floor.css?v=heating-room-labels-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-single-photo-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-readability-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
 <body id="top" data-copied="Address copied." data-copy-error="Press and hold the address to copy it.">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="Choose your language">EN <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=luggage-single-photo-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=luggage-single-photo-1" lang="en" hreflang="en" data-site-language="en" aria-current="page">English</a>
-          <a href="ja.html?v=luggage-single-photo-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=luggage-single-photo-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=house-rules-readability-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=house-rules-readability-1" lang="en" hreflang="en" data-site-language="en" aria-current="page">English</a>
+          <a href="ja.html?v=house-rules-readability-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=house-rules-readability-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -296,11 +296,20 @@
           <dl class="stay-rules-list">
             <div>
               <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>Shoes and slippers</span></dt>
-              <dd>Take off your outdoor shoes at the entrance and wear the indoor slippers inside. Bathroom slippers are for the bathroom only. When going out, change into the outdoor slippers or your own shoes.</dd>
+              <dd>
+                <dl class="stay-footwear">
+                  <div><dt>Coming inside</dt><dd>Take off your shoes and put on the indoor slippers.</dd></div>
+                  <div><dt>In the bathroom</dt><dd>Use bathroom slippers only in the bathroom.</dd></div>
+                  <div><dt>Going outside</dt><dd>Change into the outdoor slippers or your own shoes.</dd></div>
+                </dl>
+              </dd>
             </div>
             <div>
               <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>No smoking or vaping</span></dt>
-              <dd>Smoking and vaping are prohibited indoors and in all outdoor areas inside the gate, including the courtyard. CCTV operates in shared outdoor areas.</dd>
+              <dd class="stay-smoking">
+                <p><strong>No smoking or vaping</strong> indoors or in any outdoor area inside the gate, including the courtyard.</p>
+                <p class="stay-cctv">CCTV is in operation in shared outdoor areas.</p>
+              </dd>
             </div>
           </dl>
         </section>

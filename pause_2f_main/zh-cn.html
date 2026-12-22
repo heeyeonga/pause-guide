@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
   <link rel="stylesheet" href="floor.css?v=heating-room-labels-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=luggage-single-photo-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-readability-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
 <body id="top" data-copied="地址已复制。" data-copy-error="请长按地址后复制。">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="选择语言">简中 <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=luggage-single-photo-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=luggage-single-photo-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=luggage-single-photo-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=luggage-single-photo-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
+          <a href="ko.html?v=house-rules-readability-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=house-rules-readability-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=house-rules-readability-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=house-rules-readability-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
         </div>
       </details>
     </nav>
@@ -296,11 +296,20 @@
           <dl class="stay-rules-list">
             <div>
               <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>鞋子和拖鞋</span></dt>
-              <dd>进入住宿时请脱鞋，换上室内拖鞋。浴室拖鞋仅限在浴室内使用。外出时请换上室外拖鞋或自己的鞋。</dd>
+              <dd>
+                <dl class="stay-footwear">
+                  <div><dt>进屋时</dt><dd>请脱鞋并换上室内拖鞋。</dd></div>
+                  <div><dt>浴室内</dt><dd>浴室拖鞋仅限在浴室内使用。</dd></div>
+                  <div><dt>外出时</dt><dd>请换上室外拖鞋或自己的鞋子。</dd></div>
+                </dl>
+              </dd>
             </div>
             <div>
               <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>室内外全面禁烟</span></dt>
-              <dd>客房内及大门内的院子等所有室外区域均禁止吸烟，包括电子烟。室外公共区域设有监控摄像头。</dd>
+              <dd class="stay-smoking">
+                <p>室内和大门内的院子等所有室外区域均<strong>禁止吸烟，包括电子烟</strong>。</p>
+                <p class="stay-cctv">室外公共区域的监控摄像头正在运行。</p>
+              </dd>
             </div>
           </dl>
         </section>
