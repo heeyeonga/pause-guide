@@ -19,8 +19,8 @@ const escape = (value) => value.replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
 const assetVersion = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12);
-const [homeStyle, guideStyle, viewerScript, languageStyle, weatherScript, addressScript, searchScript, arrivalScript] = await Promise.all(
-  ['assets/css/home.css', 'assets/css/guide.css', 'assets/js/viewer.js', 'assets/css/language-menu.css', 'assets/js/weather.js', 'assets/js/address.js', 'assets/js/guide-search.js', 'assets/js/arrival.js'].map(
+const [homeStyle, guideStyle, dryerStyle, viewerScript, languageStyle, weatherScript, addressScript, searchScript, arrivalScript] = await Promise.all(
+  ['assets/css/home.css', 'assets/css/guide.css', 'assets/css/dryer.css', 'assets/js/viewer.js', 'assets/css/language-menu.css', 'assets/js/weather.js', 'assets/js/address.js', 'assets/js/guide-search.js', 'assets/js/arrival.js'].map(
     async (path) => assetVersion(await readFile(join(root, path))),
   ),
 );
@@ -48,25 +48,42 @@ async function imageAsset(directory, stem) {
   };
 }
 
-function shell({ lang, base, title, body, logo, viewer = false, languageMenu = '' }) {
+function shell({ lang, base, title, body, logo, viewer = false, languageMenu = '', dryer = false, languageBack = '' }) {
   const wordmark = logo
     ? `<div class="brand-logo-frame"><img class="brand-logo" src="${base}assets/brand/${logo.url}" alt="PAUSE — INSPIRED KOREAN STAY"></div>`
     : '<span class="wordmark">PAUSE</span><p lang="en" class="brand-line">INSPIRED KOREAN STAY</p>';
+  const dryerCover = dryer && !languageMenu;
+  let header = `  <header class="brand${languageMenu ? ' brand--manual' : ''}">
+    ${wordmark}${languageMenu ? `\n    ${languageMenu}` : ''}
+  </header>
+`;
+  if (dryerCover) {
+    header = '';
+  } else if (dryer) {
+    header = `  <header class="dryer-header">
+    <img class="dryer-logo" src="${base}pause-1f-v3/assets/pause-logo.png" alt="PAUSE">
+    <div class="dryer-language-controls">
+      <a class="dryer-language-back" href="../"><span aria-hidden="true">‹</span> ${escape(languageBack)}</a>
+      ${languageMenu}
+    </div>
+  </header>
+`;
+  }
+  const themeColor = dryerCover ? '#25221E' : dryer ? '#F3EFE7' : '#FBF7F4';
+  const guideCss = dryerCover ? '' : `  <link rel="stylesheet" href="${base}assets/css/guide.css${languageMenu ? `?v=${guideStyle}` : ''}">\n`;
+  const languageCss = languageMenu ? `  <link rel="stylesheet" href="${base}assets/css/language-menu.css?v=${languageStyle}">\n` : '';
+  const dryerCss = dryer ? `  <link rel="stylesheet" href="${base}assets/css/dryer.css?v=${dryerStyle}">\n` : '';
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}"${dryer ? ' class="dryer-theme"' : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FBF7F4">
+  <meta name="theme-color" content="${themeColor}">
   <title>${escape(title)} | PAUSE</title>
-  <link rel="stylesheet" href="${base}assets/css/guide.css${languageMenu ? `?v=${guideStyle}` : ''}">${languageMenu ? `\n  <link rel="stylesheet" href="${base}assets/css/language-menu.css?v=${languageStyle}">` : ''}
-  ${viewer ? `<script src="${base}assets/js/viewer.js?v=${viewerScript}" defer></script>` : ''}
+${guideCss}${languageCss}${dryerCss}  ${viewer ? `<script src="${base}assets/js/viewer.js?v=${viewerScript}" defer></script>` : ''}
 </head>
 <body>
-  <header class="brand${languageMenu ? ' brand--manual' : ''}">
-    ${wordmark}${languageMenu ? `\n    ${languageMenu}` : ''}
-  </header>
-${body}
+${header}${body}
 </body>
 </html>
 `;
@@ -90,6 +107,28 @@ function picker(appliance) {
 ${cards}
       </ul>
     </nav>
+  </main>`;
+}
+
+function dryerPicker(appliance, base) {
+  const links = ['ko', 'en', 'ja', 'zh-cn'].map((key) => {
+    const { name, tag } = languages.find((language) => language.key === key);
+    return `          <a href="${key}/?v=${dryerStyle}" lang="${tag}" hreflang="${tag}">${name}<span aria-hidden="true">↗</span></a>`;
+  }).join('\n');
+  return `  <main class="dryer-cover">
+    <div class="dryer-cover-photo">
+      <img src="${base}pause-1f-v3/assets/hero.webp" width="1600" height="1200" alt="" fetchpriority="high">
+    </div>
+    <div class="dryer-cover-panel">
+      <p class="dryer-cover-wordmark" lang="en">PAUSE</p>
+      <h1>${escape(appliance.titles.ko)} <span lang="en">${escape(appliance.titles.en)}</span></h1>
+      <div class="dryer-cover-choice">
+        <p id="dryer-choose-language">언어를 선택하세요 <span lang="en">/ Choose your language</span></p>
+        <nav class="dryer-cover-languages" aria-labelledby="dryer-choose-language">
+${links}
+        </nav>
+      </div>
+    </div>
   </main>`;
 }
 
@@ -126,7 +165,6 @@ function renderManualInstructions(copy) {
 ${items}
       </ol>${copy.note ? `\n      <p class="manual-note">${escape(copy.note)}</p>` : ''}
     </section>
-    <h2 class="diagram-title">${escape(copy.imageTitle)}</h2>
 `;
 }
 
@@ -166,10 +204,11 @@ if (missing.length && !preview) throw new Error(`Add the original images before 
 for (const appliance of appliances) {
   const base = '../'.repeat(appliance.route.split('/').length);
   const manualBase = `../${base}`;
+  const dryer = appliance.route === 'dryer';
   const nextGuide = appliances.find(({ route }) => route === appliance.nextRoute);
   if (appliance.nextRoute && !nextGuide) throw new Error(`Missing next guide: ${appliance.nextRoute}`);
   await output(`${appliance.route}/index.html`, shell({
-    lang: 'ko', base, title: appliance.label, body: picker(appliance), logo,
+    lang: 'ko', base, title: appliance.label, body: dryer ? dryerPicker(appliance, base) : picker(appliance), logo, dryer,
   }));
   for (const { language, image } of guides.filter((guide) => guide.appliance === appliance)) {
     const title = appliance.titles[language.key];
@@ -177,16 +216,33 @@ for (const appliance of appliances) {
     const nextLink = nextGuide
       ? `\n    <a class="language-return next-guide" href="${manualBase}${nextGuide.route}/${language.key}/">${escape(nextGuide.titles[language.key])}</a>`
       : '';
-    const body = `  <main class="manual${instructions ? ' manual--illustrated' : ''}">
+    const diagramTitle = instructions
+      ? `    <h2 class="diagram-title"${dryer ? ' id="dryer-diagram-title"' : ''}>${escape(instructions.imageTitle)}</h2>\n`
+      : '';
+    const instructionsHtml = renderManualInstructions(instructions);
+    const diagram = imageViewer(title, language, image);
+    const body = dryer ? `  <main class="dryer-guide">
+    <div class="dryer-title">
+      <div class="dryer-frame">
+        <p lang="en">PAUSE 1F</p>
+        <h1>${escape(title)}</h1>
+      </div>
+    </div>
+    <div class="dryer-frame dryer-guide-content">
+${instructionsHtml.replace(/^(?=.)/gm, '  ')}      <section class="dryer-diagram" aria-labelledby="dryer-diagram-title">
+${(diagramTitle + diagram).replace(/^(?=.)/gm, '    ')}
+      </section>
+    </div>
+  </main>` : `  <main class="manual${instructions ? ' manual--illustrated' : ''}">
     <div class="manual-navigation">
       <a class="language-return" href="../">${language.back}</a>
     </div>
     <h1>${escape(title)}</h1>
-${renderManualInstructions(instructions)}${imageViewer(title, language, image)}${nextLink}
+${instructionsHtml}${diagramTitle}${diagram}${nextLink}
   </main>`;
     await output(`${appliance.route}/${language.key}/index.html`, shell({
-      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image),
-      languageMenu: renderLanguageMenu(languages, language, (key) => `../${key}/`),
+      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image), dryer, languageBack: language.selectLanguage,
+      languageMenu: renderLanguageMenu(languages, language, (key) => `../${key}/${dryer ? `?v=${dryerStyle}` : ''}`),
     }));
   }
 }

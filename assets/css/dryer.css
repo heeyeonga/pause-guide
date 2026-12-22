@@ -1,0 +1,142 @@
+@font-face {
+  font-family: "SUIT";
+  src: url("../../pause-1f-v3/assets/fonts/SUIT-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MaruBuri";
+  src: url("../../pause-1f-v3/assets/fonts/MaruBuri-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+.dryer-theme {
+  --ink: #26231f;
+  --paper: #f3efe7;
+  --card: #fbf9f4;
+  --line: #c7bdae;
+  --highlight: #e8e0d4;
+  --wood: #72583e;
+  --focus: #a47548;
+  --night: #25221e;
+  --gold: #bda68b;
+  --gutter: clamp(1.3rem, 5vw, 5rem);
+  --display: "MaruBuri", "Noto Serif CJK KR", AppleMyungjo, Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "SUIT", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+}
+
+.dryer-theme *, .dryer-theme *::before, .dryer-theme *::after { box-sizing: border-box; }
+.dryer-theme body { margin: 0; }
+.dryer-theme :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.dryer-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 54%) minmax(0, 46%);
+  min-height: 100svh;
+  color: var(--card);
+  background: var(--night);
+}
+.dryer-cover-photo { position: relative; overflow: hidden; }
+.dryer-cover-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.dryer-cover-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(2rem, 5vw, 5rem);
+}
+.dryer-cover-wordmark {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(4.2rem, 8.5vw, 8rem);
+  font-weight: 300;
+  line-height: 1;
+}
+.dryer-cover h1 {
+  margin: 1.25rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  font-weight: 300;
+  line-height: 1.4;
+}
+.dryer-cover h1 span { display: block; margin-top: .3rem; color: #d3c5b4; font: 500 .94rem/1.5 "SUIT", sans-serif; }
+.dryer-cover-choice { margin-top: auto; padding-top: 2.25rem; }
+.dryer-cover-choice p { margin: 0 0 .65rem; padding-top: .85rem; border-top: 1px solid #6d655d; color: #cfc4b6; font-size: .83rem; }
+.dryer-cover-languages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.dryer-cover-languages a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 3.3rem;
+  padding: .65rem .9rem;
+  border: 1px solid #766d63;
+  color: inherit;
+  font-size: .92rem;
+  text-decoration: none;
+}
+.dryer-cover-languages a span { color: var(--gold); }
+.dryer-cover-languages a:is(:first-child, :hover, :focus-visible) { border-color: var(--card); background: var(--card); color: var(--ink); }
+.dryer-cover-languages a:is(:first-child, :hover, :focus-visible) span { color: var(--wood); }
+
+.dryer-header {
+  display: flex;
+  min-height: 6.1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid #ded7cb;
+}
+.dryer-logo { width: 5.1rem; height: 5.1rem; object-fit: contain; }
+.dryer-language-controls { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 1.6rem); }
+.dryer-language-back { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-size: .85rem; font-weight: 550; text-decoration: none; }
+.dryer-language-back:hover, .dryer-language-back:focus-visible { text-decoration: underline; text-underline-offset: .24em; }
+.dryer-header .language-menu summary, .dryer-header .language-options { border-radius: 0; }
+.dryer-header .language-menu summary { padding-inline: .7rem; }
+
+.dryer-title { padding-block: clamp(1.8rem, 4.2vw, 4rem); color: var(--card); background: var(--night); }
+.dryer-frame { width: min(72rem, 100% - var(--gutter) - var(--gutter)); margin-inline: auto; }
+.dryer-title p { margin: 0 0 .7rem; color: var(--gold); font-size: .69rem; font-weight: 600; letter-spacing: .18em; }
+.dryer-title h1 { margin: 0; font-family: var(--display); font-size: clamp(2rem, 4.8vw, 4rem); font-weight: 300; line-height: 1.3; }
+.dryer-guide-content {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(1.7rem, 4vw, 4rem) max(2.5rem, env(safe-area-inset-bottom));
+}
+.dryer-guide .manual-instructions, .dryer-diagram { margin: 0; padding: .9rem 0 0; border: 0; border-top: 1px solid var(--line); background: transparent; }
+.dryer-guide .manual-instructions h2, .dryer-guide .diagram-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.3vw, 1.95rem);
+  font-weight: 300;
+  line-height: 1.5;
+}
+.dryer-guide .manual-instructions ol { margin: .65rem 0 0; padding-inline-start: 1.5rem; }
+.dryer-guide .manual-instructions li { margin: 0; padding-block: .7rem; border-bottom: 1px solid var(--line); line-height: 1.65; }
+.dryer-guide .sheet img { outline: none; border: 1px solid var(--line); }
+.dryer-guide .zoom-dialog, .dryer-guide .zoom-controls button { border-radius: 0; }
+
+@media (max-width: 900px) {
+  .dryer-cover { grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(12rem, 39svh, 23rem) 1fr; }
+  .dryer-cover-panel { padding: 1.4rem var(--gutter) max(1.4rem, env(safe-area-inset-bottom)); }
+  .dryer-cover-wordmark { font-size: clamp(3.1rem, 13vw, 4.3rem); }
+  .dryer-cover h1 { margin-top: .75rem; font-size: 1.45rem; }
+  .dryer-cover-choice { padding-top: 1.4rem; }
+  .dryer-cover-languages a { min-height: 3rem; padding-inline: .7rem; font-size: .88rem; }
+  .dryer-header { min-height: 4.75rem; }
+  .dryer-logo { width: 4.1rem; height: 4.1rem; }
+  .dryer-guide-content { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+}
