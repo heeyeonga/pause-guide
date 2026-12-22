@@ -160,8 +160,7 @@ footer>span{letter-spacing:.1em}
   .hero-statement{margin-top:1.9rem;font-size:clamp(1.8rem,6vw,2.5rem)}
   .hero-actions{margin-top:2rem}
   .hero-times{margin-top:2rem}
-  .quick-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
-  .quick-index>.quick-group:last-child{grid-column:1/-1}
+  .quick-index{gap:2.5rem}
   .arrival-body{grid-template-columns:1fr;gap:2.5rem}
   .luggage-block{margin-top:4rem}
 }
