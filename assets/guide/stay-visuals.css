@@ -43,6 +43,9 @@
 @media(max-width:720px){
   .stay-footwear>div{grid-template-columns:minmax(0,1fr);gap:.12rem}
 }
+@media(max-width:600px){
+  .stay-rules-list{grid-template-columns:minmax(0,1fr)}
+}
 
 .waste-guide .waste-photos{
   display:grid;
