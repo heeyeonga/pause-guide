@@ -171,3 +171,42 @@
   .luggage-facts>div+div{border-inline-start:0;border-top:1px solid var(--line)}
   .luggage-facts dd{margin-top:0}
 }
+
+.luggage-media{min-width:0}
+.luggage-location{position:relative;isolation:isolate}
+.luggage-block .luggage-media img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:none;
+  margin:0;
+  aspect-ratio:auto;
+  object-fit:contain;
+}
+/* Lift the shadow inside the alcove while keeping both signs outside the mask. */
+.luggage-location::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  -webkit-backdrop-filter:brightness(1.24);
+  backdrop-filter:brightness(1.24);
+  -webkit-mask-image:radial-gradient(ellipse 14% 23% at 42% 58%, #000 25%, transparent 100%);
+  mask-image:radial-gradient(ellipse 14% 23% at 42% 58%, #000 25%, transparent 100%);
+}
+.luggage-photo-detail{
+  margin-top:.8rem;
+  border:1px solid var(--line);
+  background:var(--ivory);
+}
+.luggage-photo-detail summary{
+  padding:.72rem .9rem;
+  color:#725d46;
+  font-size:.9rem;
+  font-weight:650;
+  line-height:1.5;
+  cursor:pointer;
+}
+@media(max-width:600px){
+  .luggage-media{max-width:27rem;margin-top:1.7rem}
+}
