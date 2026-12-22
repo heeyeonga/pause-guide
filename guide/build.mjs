@@ -19,7 +19,7 @@ const escape = (value) => value.replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
 const assetVersion = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12);
-const [homeStyle, guideStyle, laundryStyle, viewerScript, languageStyle, weatherScript, addressScript, searchScript, arrivalScript] = await Promise.all(
+const [homeStyle, guideStyle, qrGuideStyle, viewerScript, languageStyle, weatherScript, addressScript, searchScript, arrivalScript] = await Promise.all(
   ['assets/css/home.css', 'assets/css/guide.css', 'assets/css/dryer.css', 'assets/js/viewer.js', 'assets/css/language-menu.css', 'assets/js/weather.js', 'assets/js/address.js', 'assets/js/guide-search.js', 'assets/js/arrival.js'].map(
     async (path) => assetVersion(await readFile(join(root, path))),
   ),
@@ -48,39 +48,28 @@ async function imageAsset(directory, stem) {
   };
 }
 
-function shell({ lang, base, title, body, logo, viewer = false, languageMenu = '', laundry = false, languageBack = '' }) {
-  const wordmark = logo
-    ? `<div class="brand-logo-frame"><img class="brand-logo" src="${base}assets/brand/${logo.url}" alt="PAUSE — INSPIRED KOREAN STAY"></div>`
-    : '<span class="wordmark">PAUSE</span><p lang="en" class="brand-line">INSPIRED KOREAN STAY</p>';
-  const laundryCover = laundry && !languageMenu;
-  let header = `  <header class="brand${languageMenu ? ' brand--manual' : ''}">
-    ${wordmark}${languageMenu ? `\n    ${languageMenu}` : ''}
-  </header>
-`;
-  if (laundryCover) {
-    header = '';
-  } else if (laundry) {
-    header = `  <header class="dryer-header">
+function shell({ lang, base, title, body, viewer = false, languageMenu = '', languageBack = '' }) {
+  const header = languageMenu ? `  <header class="dryer-header">
     <img class="dryer-logo" src="${base}pause-1f-v3/assets/pause-logo.png" alt="PAUSE">
     <div class="dryer-language-controls">
       <a class="dryer-language-back" href="../"><span aria-hidden="true">‹</span> ${escape(languageBack)}</a>
       ${languageMenu}
     </div>
   </header>
-`;
-  }
-  const themeColor = laundryCover ? '#25221E' : laundry ? '#F3EFE7' : '#FBF7F4';
-  const guideCss = laundryCover ? '' : `  <link rel="stylesheet" href="${base}assets/css/guide.css${languageMenu ? `?v=${guideStyle}` : ''}">\n`;
-  const languageCss = languageMenu ? `  <link rel="stylesheet" href="${base}assets/css/language-menu.css?v=${languageStyle}">\n` : '';
-  const laundryCss = laundry ? `  <link rel="stylesheet" href="${base}assets/css/dryer.css?v=${laundryStyle}">\n` : '';
+` : '';
+  const themeColor = languageMenu ? '#F3EFE7' : '#25221E';
+  const guideCss = languageMenu ? `  <link rel="stylesheet" href="${base}assets/css/guide.css?v=${guideStyle}">
+  <link rel="stylesheet" href="${base}assets/css/language-menu.css?v=${languageStyle}">
+` : '';
   return `<!doctype html>
-<html lang="${lang}"${laundry ? ' class="dryer-theme"' : ''}>
+<html lang="${lang}" class="dryer-theme">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="${themeColor}">
   <title>${escape(title)} | PAUSE</title>
-${guideCss}${languageCss}${laundryCss}  ${viewer ? `<script src="${base}assets/js/viewer.js?v=${viewerScript}" defer></script>` : ''}
+${guideCss}  <link rel="stylesheet" href="${base}assets/css/dryer.css?v=${qrGuideStyle}">
+  ${viewer ? `<script src="${base}assets/js/viewer.js?v=${viewerScript}" defer></script>` : ''}
 </head>
 <body>
 ${header}${body}
@@ -89,31 +78,10 @@ ${header}${body}
 `;
 }
 
-function picker(appliance) {
-  const cards = languages.map((language) => `      <li>
-        <a class="language-card" href="${language.key}/" lang="${language.tag}" hreflang="${language.tag}">
-          <span>${language.name}</span>
-          <span class="language-description">${escape(appliance.titles[language.key])}</span>
-        </a>
-      </li>`).join('\n');
-  return `  <main class="picker">
-    <div class="picker-heading">
-      <span class="appliance-icon appliance-icon--${appliance.type}" aria-hidden="true"></span>
-      <h1>${escape(appliance.label)}</h1>
-      <p>언어 선택 <span aria-hidden="true">/</span> <span lang="en">Choose a language</span></p>
-    </div>
-    <nav aria-label="언어 선택 / Choose a language">
-      <ul class="language-list">
-${cards}
-      </ul>
-    </nav>
-  </main>`;
-}
-
-function laundryPicker(appliance, base) {
+function qrPicker(appliance, base) {
   const links = ['ko', 'en', 'ja', 'zh-cn'].map((key) => {
     const { name, tag } = languages.find((language) => language.key === key);
-    return `          <a href="${key}/?v=${laundryStyle}" lang="${tag}" hreflang="${tag}">${name}<span aria-hidden="true">↗</span></a>`;
+    return `          <a href="${key}/?v=${qrGuideStyle}" lang="${tag}" hreflang="${tag}">${name}<span aria-hidden="true">↗</span></a>`;
   }).join('\n');
   return `  <main class="dryer-cover">
     <div class="dryer-cover-photo">
@@ -178,7 +146,6 @@ async function output(path, html) {
   }
 }
 
-const logo = await imageAsset('assets/brand', 'pause-logo');
 const siteLogo = await imageAsset('assets/brand', 'pause-logo-transparent');
 const seenRoutes = new Set();
 const guides = [];
@@ -195,7 +162,6 @@ for (const appliance of appliances) {
 }
 
 const missing = [
-  ...(!logo ? ['assets/brand/pause-logo'] : []),
   ...(!siteLogo ? ['assets/brand/pause-logo-transparent'] : []),
   ...guides.filter(({ image }) => !image).map(({ appliance, language }) => `${appliance.route}/images/${language.key}`),
 ];
@@ -204,45 +170,38 @@ if (missing.length && !preview) throw new Error(`Add the original images before 
 for (const appliance of appliances) {
   const base = '../'.repeat(appliance.route.split('/').length);
   const manualBase = `../${base}`;
-  const laundry = appliance.route === 'washer' || appliance.route === 'dryer';
   const nextGuide = appliances.find(({ route }) => route === appliance.nextRoute);
   if (appliance.nextRoute && !nextGuide) throw new Error(`Missing next guide: ${appliance.nextRoute}`);
   await output(`${appliance.route}/index.html`, shell({
-    lang: 'ko', base, title: appliance.label, body: laundry ? laundryPicker(appliance, base) : picker(appliance), logo, laundry,
+    lang: 'ko', base, title: appliance.label, body: qrPicker(appliance, base),
   }));
   for (const { language, image } of guides.filter((guide) => guide.appliance === appliance)) {
     const title = appliance.titles[language.key];
     const instructions = facilityInstructions[appliance.route]?.[language.key];
     const nextLink = nextGuide
-      ? `\n    <a class="language-return next-guide" href="${manualBase}${nextGuide.route}/${language.key}/">${escape(nextGuide.titles[language.key])}</a>`
+      ? `\n        <a class="language-return next-guide" href="${manualBase}${nextGuide.route}/${language.key}/?v=${qrGuideStyle}">${escape(nextGuide.titles[language.key])}</a>`
       : '';
     const diagramTitle = instructions
-      ? `    <h2 class="diagram-title"${laundry ? ' id="dryer-diagram-title"' : ''}>${escape(instructions.imageTitle)}</h2>\n`
+      ? `    <h2 class="diagram-title" id="dryer-diagram-title">${escape(instructions.imageTitle)}</h2>\n`
       : '';
     const instructionsHtml = renderManualInstructions(instructions);
     const diagram = imageViewer(title, language, image);
-    const body = laundry ? `  <main class="dryer-guide">
+    const body = `  <main class="dryer-guide">
     <div class="dryer-title">
       <div class="dryer-frame">
-        <p lang="en">PAUSE 1F</p>
+        <p lang="en">PAUSE ${appliance.floor ?? 1}F</p>
         <h1>${escape(title)}</h1>
       </div>
     </div>
     <div class="dryer-frame dryer-guide-content">
-${instructionsHtml.replace(/^(?=.)/gm, '  ')}      <section class="dryer-diagram" aria-labelledby="dryer-diagram-title">
-${(diagramTitle + diagram).replace(/^(?=.)/gm, '    ')}
+${instructionsHtml.replace(/^(?=.)/gm, '  ')}      <section class="dryer-diagram"${instructions ? ' aria-labelledby="dryer-diagram-title"' : ''}>
+${(diagramTitle + diagram).replace(/^(?=.)/gm, '    ')}${nextLink}
       </section>
     </div>
-  </main>` : `  <main class="manual${instructions ? ' manual--illustrated' : ''}">
-    <div class="manual-navigation">
-      <a class="language-return" href="../">${language.back}</a>
-    </div>
-    <h1>${escape(title)}</h1>
-${instructionsHtml}${diagramTitle}${diagram}${nextLink}
   </main>`;
     await output(`${appliance.route}/${language.key}/index.html`, shell({
-      lang: language.tag, base: manualBase, title, body, logo, viewer: Boolean(image), laundry, languageBack: language.selectLanguage,
-      languageMenu: renderLanguageMenu(languages, language, (key) => `../${key}/${laundry ? `?v=${laundryStyle}` : ''}`),
+      lang: language.tag, base: manualBase, title, body, viewer: Boolean(image), languageBack: language.selectLanguage,
+      languageMenu: renderLanguageMenu(languages, language, (key) => `../${key}/?v=${qrGuideStyle}`),
     }));
   }
 }

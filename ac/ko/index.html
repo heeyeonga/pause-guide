@@ -1,76 +1,86 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="dryer-theme">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FBF7F4">
+  <meta name="theme-color" content="#F3EFE7">
   <title>에어컨 사용 안내 | PAUSE</title>
   <link rel="stylesheet" href="../../assets/css/guide.css?v=76b492678dc3">
   <link rel="stylesheet" href="../../assets/css/language-menu.css?v=91620379d604">
+  <link rel="stylesheet" href="../../assets/css/dryer.css?v=16d903871645">
   <script src="../../assets/js/viewer.js?v=54ac865fad5d" defer></script>
 </head>
 <body>
-  <header class="brand brand--manual">
-    <div class="brand-logo-frame"><img class="brand-logo" src="../../assets/brand/pause-logo.jpeg?v=86dbc26901ae" alt="PAUSE — INSPIRED KOREAN STAY"></div>
-    <details class="language-menu">
+  <header class="dryer-header">
+    <img class="dryer-logo" src="../../pause-1f-v3/assets/pause-logo.png" alt="PAUSE">
+    <div class="dryer-language-controls">
+      <a class="dryer-language-back" href="../"><span aria-hidden="true">‹</span> 언어 선택</a>
+      <details class="language-menu">
         <summary aria-label="언어 선택 · 한국어">
           <span class="language-flag" aria-hidden="true">🇰🇷</span>
           <span>한국어</span>
         </summary>
         <nav class="language-options" aria-label="언어 선택">
-          <a href="../ko/" lang="ko" hreflang="ko" aria-current="page">
+          <a href="../ko/?v=16d903871645" lang="ko" hreflang="ko" aria-current="page">
             <span class="language-flag" aria-hidden="true">🇰🇷</span>
             <span>한국어</span>
           </a>
-          <a href="../zh-cn/" lang="zh-Hans" hreflang="zh-Hans">
+          <a href="../zh-cn/?v=16d903871645" lang="zh-Hans" hreflang="zh-Hans">
             <span class="language-flag" aria-hidden="true">🇨🇳</span>
             <span>简体中文</span>
           </a>
-          <a href="../ja/" lang="ja" hreflang="ja">
+          <a href="../ja/?v=16d903871645" lang="ja" hreflang="ja">
             <span class="language-flag" aria-hidden="true">🇯🇵</span>
             <span>日本語</span>
           </a>
-          <a href="../en/" lang="en" hreflang="en">
+          <a href="../en/?v=16d903871645" lang="en" hreflang="en">
             <span class="language-flag" aria-hidden="true">🇺🇸</span>
             <span>English</span>
           </a>
         </nav>
       </details>
-  </header>
-  <main class="manual manual--illustrated">
-    <div class="manual-navigation">
-      <a class="language-return" href="../">언어 다시 선택하기</a>
     </div>
-    <h1>에어컨 사용 안내</h1>
-    <section class="manual-instructions" aria-labelledby="instructions-title">
-      <h2 id="instructions-title">리모컨으로 냉방 켜기</h2>
-      <ol>
-        <li>주황색 전원 버튼을 눌러 에어컨을 켜세요.</li>
-        <li>운전 모드에서 냉방(❄)을 선택하세요.</li>
-        <li>▲ / ▼로 온도를 맞추고, ‘바람 세기’ 버튼으로 풍량을 조절하세요.</li>
-      </ol>
-      <p class="manual-note">권장 실내 온도는 24–26°C예요.</p>
-    </section>
-    <h2 class="diagram-title">리모컨 그림 안내</h2>
-    <a class="sheet" href="../images/ko.png?v=2448b2bb888f" id="open-zoom">
-      <span class="zoom-label"><span aria-hidden="true" class="zoom-icon"></span>이미지 확대</span>
-      <img id="guide-image" src="../images/ko.png?v=2448b2bb888f" width="1080" height="1560" alt="에어컨 사용 안내" decoding="async" fetchpriority="high">
-    </a>
-    <p class="notice" id="image-error" hidden><a href="../images/ko.png?v=2448b2bb888f">안내서 이미지를 불러오지 못했습니다. 다시 열기</a></p>
-    <dialog class="zoom-dialog" id="zoom-dialog" aria-labelledby="zoom-title">
-      <div class="zoom-toolbar">
-        <h2 id="zoom-title">이미지 확대</h2>
-        <div class="zoom-controls">
-          <button type="button" id="zoom-out" aria-label="축소">−</button>
-          <output id="zoom-percent" aria-live="polite">150%</output>
-          <button type="button" id="zoom-in" aria-label="확대">+</button>
-          <form method="dialog"><button type="submit" class="zoom-close" autofocus>닫기</button></form>
-        </div>
+  </header>
+  <main class="dryer-guide">
+    <div class="dryer-title">
+      <div class="dryer-frame">
+        <p lang="en">PAUSE 1F</p>
+        <h1>에어컨 사용 안내</h1>
       </div>
-      <div class="zoom-scroll" id="zoom-scroll" tabindex="0" aria-label="이미지 확대">
-        <img id="zoom-image" alt="에어컨 사용 안내" decoding="async">
-      </div>
-    </dialog>
+    </div>
+    <div class="dryer-frame dryer-guide-content">
+      <section class="manual-instructions" aria-labelledby="instructions-title">
+        <h2 id="instructions-title">리모컨으로 냉방 켜기</h2>
+        <ol>
+          <li>주황색 전원 버튼을 눌러 에어컨을 켜세요.</li>
+          <li>운전 모드에서 냉방(❄)을 선택하세요.</li>
+          <li>▲ / ▼로 온도를 맞추고, ‘바람 세기’ 버튼으로 풍량을 조절하세요.</li>
+        </ol>
+        <p class="manual-note">권장 실내 온도는 24–26°C예요.</p>
+      </section>
+      <section class="dryer-diagram" aria-labelledby="dryer-diagram-title">
+        <h2 class="diagram-title" id="dryer-diagram-title">리모컨 그림 안내</h2>
+        <a class="sheet" href="../images/ko.png?v=2448b2bb888f" id="open-zoom">
+          <span class="zoom-label"><span aria-hidden="true" class="zoom-icon"></span>이미지 확대</span>
+          <img id="guide-image" src="../images/ko.png?v=2448b2bb888f" width="1080" height="1560" alt="에어컨 사용 안내" decoding="async" fetchpriority="high">
+        </a>
+        <p class="notice" id="image-error" hidden><a href="../images/ko.png?v=2448b2bb888f">안내서 이미지를 불러오지 못했습니다. 다시 열기</a></p>
+        <dialog class="zoom-dialog" id="zoom-dialog" aria-labelledby="zoom-title">
+          <div class="zoom-toolbar">
+            <h2 id="zoom-title">이미지 확대</h2>
+            <div class="zoom-controls">
+              <button type="button" id="zoom-out" aria-label="축소">−</button>
+              <output id="zoom-percent" aria-live="polite">150%</output>
+              <button type="button" id="zoom-in" aria-label="확대">+</button>
+              <form method="dialog"><button type="submit" class="zoom-close" autofocus>닫기</button></form>
+            </div>
+          </div>
+          <div class="zoom-scroll" id="zoom-scroll" tabindex="0" aria-label="이미지 확대">
+            <img id="zoom-image" alt="에어컨 사용 안내" decoding="async">
+          </div>
+        </dialog>
+      </section>
+    </div>
   </main>
 </body>
 </html>
