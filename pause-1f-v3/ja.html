@@ -9,7 +9,7 @@
   
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=wifi-1f-1">
+  <link rel="stylesheet" href="style.css?v=0dcf14b174">
   <script src="site.js?v=language-menu-1" defer></script>
 </head>
 <body id="top" data-copied="コピーしました" data-copy-error="コピーできませんでした。住所を選択してコピーしてください。">
@@ -178,9 +178,13 @@
     </section>
 
     <section class="checkin section-pad" id="checkin" aria-labelledby="checkin-title">
-      <div class="section-heading"><span class="section-index">03 / CHECK-IN</span><div><h2 id="checkin-title">到着とセルフチェックイン</h2><p>住宅の門を先に開け、奥にあるPAUSE 1階の玄関からお入りください。</p></div></div>
+      <div class="section-heading"><span class="section-index">03 / CHECK-IN</span><div><h2 id="checkin-title">到着とセルフチェックイン</h2><p>共用の門を開け、奥にあるPAUSE 1階の玄関へお進みください。暗証番号はチェックイン当日にAirbnbのメッセージでお送りします。</p></div></div>
       <div class="checkin-body">
-        <dl class="checkin-times"><div><dt>ドアロックの暗証番号送信</dt><dd>チェックイン当日15:00</dd></div><div><dt>入室開始</dt><dd>16:00から</dd></div></dl>
+        <dl class="checkin-times">
+          <div><dt>共用の門の暗証番号</dt><dd>12:00</dd></div>
+          <div><dt>1階玄関の暗証番号</dt><dd>15:00</dd></div>
+          <div><dt>チェックイン開始</dt><dd>16:00から</dd></div>
+        </dl>
         <div class="door-steps">
           <article><div><span>01</span><h3>住宅の門</h3><p>カバーを上げて暗証番号を入力し、カバーを下ろしてください。</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="住宅の門" loading="lazy"></article>
           <article><div><span>02</span><h3>PAUSE 1階の玄関</h3><p>画面に触れて数字キーを表示し、暗証番号を入力してください。</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="PAUSE 1階の玄関" loading="lazy"></article>
@@ -293,16 +297,23 @@
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>ゴミ出し</h3><p>室内での分別方法と屋外の排出場所をそれぞれご確認ください。</p>
           <div class="waste-guides">
-            <details class="waste-guide" id="waste-inside"><summary>室内のゴミ案内 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>生ごみ：ふたを閉め、少なくとも2日に1回捨てる</li><li>においが気になる場合は密封して冷凍庫へ</li><li>一般ごみ・資源ごみは分別 · 予備の袋はシンク向かいの引き出し最上段</li></ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/ja.png" width="1080" height="1560"/></svg><figcaption>室内の生ごみ容器</figcaption></figure><a class="waste-poster" href="../waste/images/ja.png" target="_blank" rel="noopener noreferrer"><img src="../waste/images/ja.png" width="1080" height="1560" alt="室内のゴミ案内" loading="lazy" decoding="async"><span>画像を拡大 ↗</span></a></div></details>
-            <details class="waste-guide" id="waste-outside"><summary>屋外のゴミ出し案内 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>生ごみは2日に1回 · そのほかはいっぱいか、においが出たとき</li><li>生ごみ → 玄関のすぐ外のオレンジ色の容器</li><li>一般ごみ・資源ごみ → 塀の前</li></ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/ja.png" width="1080" height="1560"/></svg><figcaption>屋外のオレンジ色の容器と塀の前の置き場</figcaption></figure><a class="waste-poster" href="../waste/outdoor/images/ja.png" target="_blank" rel="noopener noreferrer"><img src="../waste/outdoor/images/ja.png" width="1080" height="1560" alt="屋外のゴミ出し案内" loading="lazy" decoding="async"><span>画像を拡大 ↗</span></a></div></details>
+            <details class="waste-guide" id="waste-inside"><summary>室内のゴミ案内 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>一般ごみ・資源ごみ・生ごみ用のごみ箱をご用意しています。分別が難しい場合は、そのままで大丈夫です。</li><li>食べ残しは生ごみ用のごみ箱へ入れてください。難しい場合は、配達時の容器のまま冷蔵庫に入れてください。</li><li>生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。予備の袋はシンク向かいの引き出しの一番上にあります。</li></ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/ja.png" width="1080" height="1560"/></svg><figcaption>室内の生ごみ容器</figcaption></figure></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>屋外のゴミ出し案内 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>ごみ箱がいっぱいになったときや、においが気になるときだけ、屋外の指定場所へお出しください。</li><li>生ごみ → 玄関のすぐ外のオレンジ色の容器</li><li>一般ごみ・資源ごみ → 塀の前</li></ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/ja.png" width="1080" height="1560"/></svg><figcaption>屋外のオレンジ色の容器と塀の前の置き場</figcaption></figure></div></details>
           </div>
         </article>
       </div>
     </section>
 
     <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
-      <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">チェックアウト</h2><p>11:00までにご退出ください。お忘れ物のないようご確認ください。</p></div></div>
-      <div class="checkout-body"><strong>11:00</strong><p>チェックアウト後は施設に荷物を預けられません。退室後は住宅の門の暗証番号も変更されます。</p><p>荷物を預ける場合は龍頭駅のコインロッカーをご利用ください。</p><p>龍頭駅1番出口と3番出口の間の通路にコインロッカーがあります。</p></div>
+      <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">チェックアウト</h2><p>11:00までにご退出ください。</p></div></div>
+      <div class="checkout-body">
+        <strong>11:00</strong>
+        <ul class="checkout-steps"><li>使用済みのタオルは、浴室前の洗濯かごに入れてください。</li><li>ごみの分別をお願いします。難しい場合は、そのままで大丈夫です。</li><li>お忘れ物がないかご確認ください。</li><li>窓を閉め、玄関の鍵をかけてください。</li></ul>
+        <p>チェックアウト後のお荷物のお預かりはできません。</p>
+        <p>清掃中にお忘れ物が見つかった場合は、すぐにご連絡します。ご連絡から2週間以内にお返事がない場合は、処分いたします。</p>
+        <p>荷物を預ける場合は龍頭駅のコインロッカーをご利用ください。</p>
+        <p>龍頭駅1番出口と3番出口の間の通路にコインロッカーがあります。</p>
+      </div>
     </section>
 
     <section class="space section-pad" id="space" aria-labelledby="space-title">

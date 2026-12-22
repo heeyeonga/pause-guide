@@ -74,11 +74,9 @@
     "subway": "용두역 1번 출구에서 도보 약 5분",
     "route_photos": "용두역 도보 사진 보기",
     "checkin_title": "도착과 셀프 체크인",
-    "code_time_label": "도어락 비밀번호 전송",
-    "code_time": "체크인 당일 15:00",
     "entry_time_label": "입실 시작",
     "entry_time": "16:00부터",
-    "door_intro": "주택 대문을 먼저 열고, 안쪽 PAUSE 1층 현관문으로 들어오세요.",
+    "door_intro": "주택 대문을 먼저 열고 안쪽 PAUSE 1층 현관으로 오세요. 비밀번호는 체크인 당일 에어비앤비 메시지로 보내드려요.",
     "gate_title": "주택 대문",
     "gate_text": "커버를 위로 올리고 비밀번호를 입력한 뒤, 커버를 내려주세요.",
     "door_title": "PAUSE 1층 현관문",
@@ -97,7 +95,7 @@
     "facility_washer": "세탁기",
     "facility_dryer": "건조기",
     "checkout_title": "체크아웃",
-    "checkout_text": "오전 11시까지 퇴실해 주세요. 퇴실할 때 짐을 모두 챙겨 주세요.",
+    "checkout_text": "오전 11시까지 퇴실해 주세요.",
     "luggage_link": "체크아웃 후 짐 보관 안내",
     "help_title": "도움이 필요할 때",
     "help_text": "안내에서 답을 찾지 못하셨다면 예약하신 플랫폼의 메시지로 호스트에게 연락해 주세요.",
@@ -137,14 +135,20 @@
     "waste_intro": "객실 안에서의 분리와 외부 배출 위치를 각각 확인해 주세요.",
     "waste_inside": "객실 내 쓰레기 안내",
     "waste_outside": "외부 쓰레기 배출 안내",
-    "waste_inside_summary": "음식물 쓰레기는 뚜껑을 닫고 최소 2일에 한 번 배출하세요. 냄새가 걱정되면 밀봉해 냉동고에 보관하세요. 일반 쓰레기와 재활용품은 분리해 주세요.",
-    "waste_outside_summary": "쓰레기가 가득 차거나 냄새가 날 때만 배출하세요. 현관 밖 바로 앞 주황색 통은 음식물, 담벼락 앞은 일반 쓰레기·재활용품 배출 장소입니다.",
-    "waste_inside_rules": ["음식물: 뚜껑을 닫고 2일에 한 번 비우기", "냄새가 걱정되면 밀봉해 냉동고에 보관", "일반·재활용 분리 · 여분 봉투는 싱크대 맞은편 서랍장 맨 위 칸"],
-    "waste_outside_rules": ["음식물은 2일에 한 번 · 다른 쓰레기는 가득 차거나 냄새가 날 때", "음식물 → 현관 밖 주황색 통", "일반·재활용 → 담벼락 앞"],
+    "waste_inside_rules": [
+      "일반·재활용·음식물 쓰레기통이 따로 있어요. 분리수거가 어려우시면 그대로 두셔도 괜찮아요.",
+      "남은 음식은 음식물 쓰레기통에 넣어 주세요. 버리기 어려우시면 배달 용기 그대로 냉장고에 넣어 주세요.",
+      "음식물 쓰레기봉투가 부족하면 남은 음식을 밀봉해 냉동실에 보관해 주세요. 여분 봉투는 싱크대 맞은편 서랍장 맨 위 칸에 있어요."
+    ],
+    "waste_outside_rules": [
+      "쓰레기통이 가득 차거나 냄새가 날 때만 외부 지정 장소에 버려 주세요.",
+      "음식물 → 현관 밖 주황색 통",
+      "일반·재활용 → 담벼락 앞"
+    ],
     "waste_inside_photo_caption": "객실 안 음식물 쓰레기통",
     "waste_outside_photo_caption": "현관 밖 주황색 통과 담벼락 앞 배출 장소",
     "device_photo_caption": "실제 조작부",
-    "checkout_no_luggage": "체크아웃 후에는 숙소에 짐을 맡길 수 없어요. 퇴실 후 주택 대문 비밀번호도 변경됩니다.",
+    "checkout_no_luggage": "체크아웃 후에는 숙소에 짐을 맡길 수 없어요.",
     "checkout_station": "짐을 더 맡겨야 한다면 용두역 물품보관함을 이용해 주세요.",
     "quick_before": "도착·체크인",
     "quick_during": "머무는 동안",
@@ -180,7 +184,16 @@
     "delivery_action": "벨이 울리면 화면에서 배달원인지 확인하고, 왼쪽 은색 인터폰의 위쪽 큰 버튼으로 대문을 열어 주세요.",
     "wifi_qr_label": "Wi-Fi QR 코드 보기",
     "wifi_qr_alt": "파우제 1층 Wi-Fi 연결 QR 안내문",
-    "wifi_qr_note": "다른 기기로 이 화면을 스캔하거나, 객실에 붙은 QR 안내문을 이용해 주세요."
+    "wifi_qr_note": "다른 기기로 이 화면을 스캔하거나, 객실에 붙은 QR 안내문을 이용해 주세요.",
+    "gate_code_label": "공용 대문 번호",
+    "door_code_label": "1층 현관 번호",
+    "checkout_steps": [
+      "사용한 수건은 화장실 앞 빨래통에 넣어 주세요.",
+      "쓰레기는 분리해 주세요. 어려우시면 그대로 두셔도 괜찮아요.",
+      "두고 가는 물건이 없는지 확인해 주세요.",
+      "창문을 닫고 현관문을 잠가 주세요."
+    ],
+    "checkout_lost_found": "분실물은 청소 중 발견하는 즉시 알려드려요. 안내 후 2주간 답변이 없으면 폐기돼요."
   },
   "en": {
     "file": "en.html",
@@ -257,11 +270,9 @@
     "subway": "About 5 minutes on foot from Yongdu Station Exit 1",
     "route_photos": "View walking directions with photos",
     "checkin_title": "Arrival & self check-in",
-    "code_time_label": "Door code sent",
-    "code_time": "15:00 on check-in day",
     "entry_time_label": "Check-in begins",
     "entry_time": "From 16:00",
-    "door_intro": "Open the house gate first, then enter through the PAUSE first-floor door.",
+    "door_intro": "Open the shared gate first, then head to the PAUSE 1F entrance. We’ll send the codes via Airbnb messages on check-in day.",
     "gate_title": "House gate",
     "gate_text": "Slide the cover up, enter the code, then slide the cover down.",
     "door_title": "PAUSE first-floor door",
@@ -280,7 +291,7 @@
     "facility_washer": "Washing machine",
     "facility_dryer": "Dryer",
     "checkout_title": "Check-out",
-    "checkout_text": "Please leave by 11:00 and take all your belongings with you.",
+    "checkout_text": "Please check out by 11:00.",
     "luggage_link": "Luggage after check-out",
     "help_title": "Need a hand?",
     "help_text": "If you cannot find an answer here, message your host through the booking platform.",
@@ -320,14 +331,20 @@
     "waste_intro": "Check how to sort waste inside and where to take it outside.",
     "waste_inside": "Inside the stay",
     "waste_outside": "Outdoor disposal",
-    "waste_inside_summary": "Keep the food-waste bin lid closed and empty it at least once every two days. Seal and freeze food waste if it may smell. Separate general waste and recyclables.",
-    "waste_outside_summary": "Take rubbish out when it is full or starts to smell. The orange bin just outside the entrance is for food waste; place general waste and recyclables by the wall.",
-    "waste_inside_rules": ["Food waste: close the lid; empty at least every two days", "If it may smell, seal it and keep it in the freezer", "Separate general waste and recycling · spare bags: top drawer opposite the sink"],
-    "waste_outside_rules": ["Food waste: every two days · other waste: when full or smelly", "Food waste → orange bin just outside the entrance", "General waste and recycling → by the wall"],
+    "waste_inside_rules": [
+      "There are separate bins for general waste, recyclables, and food scraps. If sorting is difficult, feel free to leave the waste as it is.",
+      "Put leftovers in the food waste bin. If that’s difficult, leave them in the fridge in their takeaway containers.",
+      "If you run out of food waste bags, seal the leftovers and put them in the freezer. Spare bags are in the top drawer across from the sink."
+    ],
+    "waste_outside_rules": [
+      "Only take rubbish to the designated outdoor spots when the bins are full or starting to smell.",
+      "Food waste → orange bin just outside the entrance",
+      "General waste and recycling → by the wall"
+    ],
     "waste_inside_photo_caption": "Food waste bin inside the stay",
     "waste_outside_photo_caption": "Orange bin and disposal space by the wall",
     "device_photo_caption": "Actual controls",
-    "checkout_no_luggage": "You cannot leave bags at the stay after check-out. The house gate code also changes after departure.",
+    "checkout_no_luggage": "Luggage storage is unavailable after checkout.",
     "checkout_station": "If you need storage, use the lockers at Yongdu Station.",
     "quick_before": "Arrival & check-in",
     "quick_during": "During your stay",
@@ -363,7 +380,16 @@
     "delivery_action": "When the bell rings, confirm the rider on the screen, then press the large top button on the silver intercom to open the gate.",
     "wifi_qr_label": "View Wi-Fi QR codes",
     "wifi_qr_alt": "PAUSE first-floor Wi-Fi QR notice",
-    "wifi_qr_note": "Scan this screen with another device, or use the QR notice inside the stay."
+    "wifi_qr_note": "Scan this screen with another device, or use the QR notice inside the stay.",
+    "gate_code_label": "Shared gate code",
+    "door_code_label": "1F door code",
+    "checkout_steps": [
+      "Put used towels in the laundry basket in front of the bathroom.",
+      "Sort your rubbish if you can. If sorting is difficult, feel free to leave it as it is.",
+      "Check that you have all your belongings.",
+      "Close the windows and lock the entrance door."
+    ],
+    "checkout_lost_found": "If we find any belongings while cleaning, we’ll contact you right away. Items will be discarded if we don’t hear back within two weeks of our message."
   },
   "ja": {
     "file": "ja.html",
@@ -440,11 +466,9 @@
     "subway": "龍頭駅1番出口から徒歩約5分",
     "route_photos": "写真付き徒歩ルートを見る",
     "checkin_title": "到着とセルフチェックイン",
-    "code_time_label": "ドアロックの暗証番号送信",
-    "code_time": "チェックイン当日15:00",
-    "entry_time_label": "入室開始",
+    "entry_time_label": "チェックイン開始",
     "entry_time": "16:00から",
-    "door_intro": "住宅の門を先に開け、奥にあるPAUSE 1階の玄関からお入りください。",
+    "door_intro": "共用の門を開け、奥にあるPAUSE 1階の玄関へお進みください。暗証番号はチェックイン当日にAirbnbのメッセージでお送りします。",
     "gate_title": "住宅の門",
     "gate_text": "カバーを上げて暗証番号を入力し、カバーを下ろしてください。",
     "door_title": "PAUSE 1階の玄関",
@@ -463,7 +487,7 @@
     "facility_washer": "洗濯機",
     "facility_dryer": "乾燥機",
     "checkout_title": "チェックアウト",
-    "checkout_text": "11:00までにご退出ください。お忘れ物のないようご確認ください。",
+    "checkout_text": "11:00までにご退出ください。",
     "luggage_link": "チェックアウト後の荷物預かり",
     "help_title": "お困りのときは",
     "help_text": "こちらで解決しない場合は、予約プラットフォームのメッセージからホストにご連絡ください。",
@@ -503,14 +527,20 @@
     "waste_intro": "室内での分別方法と屋外の排出場所をそれぞれご確認ください。",
     "waste_inside": "室内のゴミ案内",
     "waste_outside": "屋外のゴミ出し案内",
-    "waste_inside_summary": "生ごみ容器のふたを閉め、少なくとも2日に1回捨ててください。においが気になる場合は密封して冷凍庫で保管し、一般ごみと資源ごみは分けてください。",
-    "waste_outside_summary": "ごみがいっぱいになるか、においが出たときに出してください。玄関のすぐ外にあるオレンジ色の容器は生ごみ用、塀の前は一般ごみ・資源ごみの置き場です。",
-    "waste_inside_rules": ["生ごみ：ふたを閉め、少なくとも2日に1回捨てる", "においが気になる場合は密封して冷凍庫へ", "一般ごみ・資源ごみは分別 · 予備の袋はシンク向かいの引き出し最上段"],
-    "waste_outside_rules": ["生ごみは2日に1回 · そのほかはいっぱいか、においが出たとき", "生ごみ → 玄関のすぐ外のオレンジ色の容器", "一般ごみ・資源ごみ → 塀の前"],
+    "waste_inside_rules": [
+      "一般ごみ・資源ごみ・生ごみ用のごみ箱をご用意しています。分別が難しい場合は、そのままで大丈夫です。",
+      "食べ残しは生ごみ用のごみ箱へ入れてください。難しい場合は、配達時の容器のまま冷蔵庫に入れてください。",
+      "生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。予備の袋はシンク向かいの引き出しの一番上にあります。"
+    ],
+    "waste_outside_rules": [
+      "ごみ箱がいっぱいになったときや、においが気になるときだけ、屋外の指定場所へお出しください。",
+      "生ごみ → 玄関のすぐ外のオレンジ色の容器",
+      "一般ごみ・資源ごみ → 塀の前"
+    ],
     "waste_inside_photo_caption": "室内の生ごみ容器",
     "waste_outside_photo_caption": "屋外のオレンジ色の容器と塀の前の置き場",
     "device_photo_caption": "実際の操作部",
-    "checkout_no_luggage": "チェックアウト後は施設に荷物を預けられません。退室後は住宅の門の暗証番号も変更されます。",
+    "checkout_no_luggage": "チェックアウト後のお荷物のお預かりはできません。",
     "checkout_station": "荷物を預ける場合は龍頭駅のコインロッカーをご利用ください。",
     "quick_before": "到着・チェックイン",
     "quick_during": "滞在中",
@@ -546,7 +576,16 @@
     "delivery_action": "ベルが鳴ったら画面で配達員を確認し、左側の銀色のインターホンにある上の大きなボタンで門を開けてください。",
     "wifi_qr_label": "Wi-FiのQRコードを見る",
     "wifi_qr_alt": "PAUSE 1階のWi-Fi接続用QR案内",
-    "wifi_qr_note": "別の端末でこの画面を読み取るか、室内のQR案内をご利用ください。"
+    "wifi_qr_note": "別の端末でこの画面を読み取るか、室内のQR案内をご利用ください。",
+    "gate_code_label": "共用の門の暗証番号",
+    "door_code_label": "1階玄関の暗証番号",
+    "checkout_steps": [
+      "使用済みのタオルは、浴室前の洗濯かごに入れてください。",
+      "ごみの分別をお願いします。難しい場合は、そのままで大丈夫です。",
+      "お忘れ物がないかご確認ください。",
+      "窓を閉め、玄関の鍵をかけてください。"
+    ],
+    "checkout_lost_found": "清掃中にお忘れ物が見つかった場合は、すぐにご連絡します。ご連絡から2週間以内にお返事がない場合は、処分いたします。"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -623,11 +662,9 @@
     "subway": "从龙头站1号出口步行约5分钟",
     "route_photos": "查看带照片的步行路线",
     "checkin_title": "抵达与自助入住",
-    "code_time_label": "门锁密码发送时间",
-    "code_time": "入住当天15:00",
     "entry_time_label": "开始入住",
     "entry_time": "16:00起",
-    "door_intro": "请先打开住宅大门，再从里面的PAUSE一楼入口进入。",
+    "door_intro": "请先打开共用大门，再前往里面的 PAUSE 一楼入口。我们会在入住当天通过 Airbnb 消息发送密码。",
     "gate_title": "住宅大门",
     "gate_text": "向上推开盖子，输入密码后将盖子放下。",
     "door_title": "PAUSE一楼入口",
@@ -646,7 +683,7 @@
     "facility_washer": "洗衣机",
     "facility_dryer": "烘干机",
     "checkout_title": "退房",
-    "checkout_text": "请在11:00前退房，并带走所有个人物品。",
+    "checkout_text": "请在11:00前退房。",
     "luggage_link": "退房后行李寄存说明",
     "help_title": "需要帮助时",
     "help_text": "如果这里没有您需要的答案，请通过预订平台给房东发送消息。",
@@ -686,14 +723,20 @@
     "waste_intro": "请分别查看室内分类方法和室外投放位置。",
     "waste_inside": "室内垃圾说明",
     "waste_outside": "室外垃圾投放说明",
-    "waste_inside_summary": "厨余垃圾桶请盖好盖子，至少每两天清理一次。如担心异味，可密封后暂存冷冻室；普通垃圾和可回收物请分类。",
-    "waste_outside_summary": "垃圾装满或出现异味时再拿到室外。出门正前方的橙色桶放厨余垃圾；围墙前放普通垃圾和可回收物。",
-    "waste_inside_rules": ["厨余垃圾：盖好盖子，至少每两天清理一次", "担心异味时，密封后放入冷冻室", "普通垃圾与可回收物分开 · 备用垃圾袋在水槽对面抽屉最上层"],
-    "waste_outside_rules": ["厨余垃圾每两天一次 · 其他垃圾装满或有异味时再拿出", "厨余垃圾 → 玄关外的橙色桶", "普通垃圾与可回收物 → 围墙前"],
+    "waste_inside_rules": [
+      "室内备有普通垃圾、可回收物和厨余垃圾桶。若不方便分类，保持原样即可。",
+      "请把剩饭剩菜倒入厨余垃圾桶。若不方便处理，可连同外卖容器一起放进冰箱冷藏室。",
+      "厨余垃圾袋不够时，请将剩饭剩菜密封后放进冷冻室。备用袋在水槽对面的最上层抽屉里。"
+    ],
+    "waste_outside_rules": [
+      "只有在垃圾桶装满或有异味时，才需要把垃圾拿到室外指定地点。",
+      "厨余垃圾 → 玄关外的橙色桶",
+      "普通垃圾与可回收物 → 围墙前"
+    ],
     "waste_inside_photo_caption": "室内厨余垃圾桶",
     "waste_outside_photo_caption": "室外橙色桶与围墙前投放处",
     "device_photo_caption": "实际控制面板",
-    "checkout_no_luggage": "退房后不能把行李留在住宿内。离开后住宅大门密码也会更改。",
+    "checkout_no_luggage": "退房后无法在住宿内寄存行李。",
     "checkout_station": "如需寄存行李，请使用龙头站的行李柜。",
     "quick_before": "抵达与入住",
     "quick_during": "入住期间",
@@ -729,6 +772,15 @@
     "delivery_action": "门铃响时，先通过屏幕确认是外卖员，再按左侧银色对讲机上方的大按钮打开大门。",
     "wifi_qr_label": "查看Wi-Fi二维码",
     "wifi_qr_alt": "PAUSE一楼Wi-Fi连接二维码说明",
-    "wifi_qr_note": "可用另一台设备扫描此页面，或扫描房内的二维码说明。"
+    "wifi_qr_note": "可用另一台设备扫描此页面，或扫描房内的二维码说明。",
+    "gate_code_label": "共用大门密码",
+    "door_code_label": "一楼入户门密码",
+    "checkout_steps": [
+      "请将用过的毛巾放进浴室门外的洗衣篮。",
+      "请尽量分类垃圾。若不方便分类，保持原样即可。",
+      "确认没有遗漏任何随身物品。",
+      "请关好窗户并锁好入户门。"
+    ],
+    "checkout_lost_found": "如在清洁时发现遗留物品，我们会立即联系您。通知发出后两周内未收到回复，物品将被处理。"
   }
 }

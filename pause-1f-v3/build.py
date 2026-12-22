@@ -282,7 +282,11 @@ def build(code, c):
     <section class="checkin section-pad" id="checkin" aria-labelledby="checkin-title">
       <div class="section-heading"><span class="section-index">03 / CHECK-IN</span><div><h2 id="checkin-title">{t("checkin_title")}</h2><p>{t("door_intro")}</p></div></div>
       <div class="checkin-body">
-        <dl class="checkin-times"><div><dt>{t("code_time_label")}</dt><dd>{t("code_time")}</dd></div><div><dt>{t("entry_time_label")}</dt><dd>{t("entry_time")}</dd></div></dl>
+        <dl class="checkin-times">
+          <div><dt>{t("gate_code_label")}</dt><dd>12:00</dd></div>
+          <div><dt>{t("door_code_label")}</dt><dd>15:00</dd></div>
+          <div><dt>{t("entry_time_label")}</dt><dd>{t("entry_time")}</dd></div>
+        </dl>
         <div class="door-steps">
           <article><div><span>01</span><h3>{t("gate_title")}</h3><p>{t("gate_text")}</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="{t("gate_title")}" loading="lazy"></article>
           <article><div><span>02</span><h3>{t("door_title")}</h3><p>{t("door_text")}</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="{t("door_title")}" loading="lazy"></article>
@@ -323,8 +327,8 @@ def build(code, c):
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>{t('waste_title')}</h3><p>{t('waste_intro')}</p>
           <div class="waste-guides">
-            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_inside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_inside_photo_caption')}</figcaption></figure><a class="waste-poster" href="../waste/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/images/{code}.png" width="1080" height="1560" alt="{t('waste_inside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
-            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_outside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_outside_photo_caption')}</figcaption></figure><a class="waste-poster" href="../waste/outdoor/images/{code}.png" target="_blank" rel="noopener noreferrer"><img src="../waste/outdoor/images/{code}.png" width="1080" height="1560" alt="{t('waste_outside')}" loading="lazy" decoding="async"><span>{t('open_full_image')} ↗</span></a></div></details>
+            <details class="waste-guide" id="waste-inside"><summary>{t('waste_inside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_inside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_inside_photo_caption')}</figcaption></figure></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>{t('waste_outside')} <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief">{rules('waste_outside_rules')}</ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_outside_photo_caption')}</figcaption></figure></div></details>
           </div>
         </article>
       </div>
@@ -332,7 +336,14 @@ def build(code, c):
 
     <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
       <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">{t('checkout_title')}</h2><p>{t('checkout_text')}</p></div></div>
-      <div class="checkout-body"><strong>11:00</strong><p>{t('checkout_no_luggage')}</p><p>{t('checkout_station')}</p><p>{t('checkout_locker_location')}</p></div>
+      <div class="checkout-body">
+        <strong>11:00</strong>
+        <ul class="checkout-steps">{rules('checkout_steps')}</ul>
+        <p>{t('checkout_no_luggage')}</p>
+        <p>{t('checkout_lost_found')}</p>
+        <p>{t('checkout_station')}</p>
+        <p>{t('checkout_locker_location')}</p>
+      </div>
     </section>
 
     <section class="space section-pad" id="space" aria-labelledby="space-title">

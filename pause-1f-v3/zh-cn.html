@@ -9,7 +9,7 @@
   
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=wifi-1f-1">
+  <link rel="stylesheet" href="style.css?v=0dcf14b174">
   <script src="site.js?v=language-menu-1" defer></script>
 </head>
 <body id="top" data-copied="已复制" data-copy-error="无法复制。请手动选择地址。">
@@ -178,9 +178,13 @@
     </section>
 
     <section class="checkin section-pad" id="checkin" aria-labelledby="checkin-title">
-      <div class="section-heading"><span class="section-index">03 / CHECK-IN</span><div><h2 id="checkin-title">抵达与自助入住</h2><p>请先打开住宅大门，再从里面的PAUSE一楼入口进入。</p></div></div>
+      <div class="section-heading"><span class="section-index">03 / CHECK-IN</span><div><h2 id="checkin-title">抵达与自助入住</h2><p>请先打开共用大门，再前往里面的 PAUSE 一楼入口。我们会在入住当天通过 Airbnb 消息发送密码。</p></div></div>
       <div class="checkin-body">
-        <dl class="checkin-times"><div><dt>门锁密码发送时间</dt><dd>入住当天15:00</dd></div><div><dt>开始入住</dt><dd>16:00起</dd></div></dl>
+        <dl class="checkin-times">
+          <div><dt>共用大门密码</dt><dd>12:00</dd></div>
+          <div><dt>一楼入户门密码</dt><dd>15:00</dd></div>
+          <div><dt>开始入住</dt><dd>16:00起</dd></div>
+        </dl>
         <div class="door-steps">
           <article><div><span>01</span><h3>住宅大门</h3><p>向上推开盖子，输入密码后将盖子放下。</p></div><img src="assets/main-gate.webp" width="680" height="682" alt="住宅大门" loading="lazy"></article>
           <article><div><span>02</span><h3>PAUSE一楼入口</h3><p>触摸屏幕点亮数字键盘，然后输入密码。</p></div><img src="assets/first-floor-door.webp" width="568" height="568" alt="PAUSE一楼入口" loading="lazy"></article>
@@ -293,16 +297,23 @@
         <article class="waste-block" id="waste">
           <span class="sub-index">02 / WASTE</span><h3>垃圾分类</h3><p>请分别查看室内分类方法和室外投放位置。</p>
           <div class="waste-guides">
-            <details class="waste-guide" id="waste-inside"><summary>室内垃圾说明 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>厨余垃圾：盖好盖子，至少每两天清理一次</li><li>担心异味时，密封后放入冷冻室</li><li>普通垃圾与可回收物分开 · 备用垃圾袋在水槽对面抽屉最上层</li></ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/zh-cn.png" width="1080" height="1560"/></svg><figcaption>室内厨余垃圾桶</figcaption></figure><a class="waste-poster" href="../waste/images/zh-cn.png" target="_blank" rel="noopener noreferrer"><img src="../waste/images/zh-cn.png" width="1080" height="1560" alt="室内垃圾说明" loading="lazy" decoding="async"><span>放大查看图片 ↗</span></a></div></details>
-            <details class="waste-guide" id="waste-outside"><summary>室外垃圾投放说明 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>厨余垃圾每两天一次 · 其他垃圾装满或有异味时再拿出</li><li>厨余垃圾 → 玄关外的橙色桶</li><li>普通垃圾与可回收物 → 围墙前</li></ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/zh-cn.png" width="1080" height="1560"/></svg><figcaption>室外橙色桶与围墙前投放处</figcaption></figure><a class="waste-poster" href="../waste/outdoor/images/zh-cn.png" target="_blank" rel="noopener noreferrer"><img src="../waste/outdoor/images/zh-cn.png" width="1080" height="1560" alt="室外垃圾投放说明" loading="lazy" decoding="async"><span>放大查看图片 ↗</span></a></div></details>
+            <details class="waste-guide" id="waste-inside"><summary>室内垃圾说明 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>室内备有普通垃圾、可回收物和厨余垃圾桶。若不方便分类，保持原样即可。</li><li>请把剩饭剩菜倒入厨余垃圾桶。若不方便处理，可连同外卖容器一起放进冰箱冷藏室。</li><li>厨余垃圾袋不够时，请将剩饭剩菜密封后放进冷冻室。备用袋在水槽对面的最上层抽屉里。</li></ul><figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/zh-cn.png" width="1080" height="1560"/></svg><figcaption>室内厨余垃圾桶</figcaption></figure></div></details>
+            <details class="waste-guide" id="waste-outside"><summary>室外垃圾投放说明 <span aria-hidden="true">⌄</span></summary><div><ul class="waste-brief"><li>只有在垃圾桶装满或有异味时，才需要把垃圾拿到室外指定地点。</li><li>厨余垃圾 → 玄关外的橙色桶</li><li>普通垃圾与可回收物 → 围墙前</li></ul><figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/zh-cn.png" width="1080" height="1560"/></svg><figcaption>室外橙色桶与围墙前投放处</figcaption></figure></div></details>
           </div>
         </article>
       </div>
     </section>
 
     <section class="checkout-section section-pad" id="checkout" aria-labelledby="checkout-title">
-      <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">退房</h2><p>请在11:00前退房，并带走所有个人物品。</p></div></div>
-      <div class="checkout-body"><strong>11:00</strong><p>退房后不能把行李留在住宿内。离开后住宅大门密码也会更改。</p><p>如需寄存行李，请使用龙头站的行李柜。</p><p>龙头站1号与3号出口之间的通道设有行李寄存柜。</p></div>
+      <div class="section-heading"><span class="section-index">07 / CHECK-OUT</span><div><h2 id="checkout-title">退房</h2><p>请在11:00前退房。</p></div></div>
+      <div class="checkout-body">
+        <strong>11:00</strong>
+        <ul class="checkout-steps"><li>请将用过的毛巾放进浴室门外的洗衣篮。</li><li>请尽量分类垃圾。若不方便分类，保持原样即可。</li><li>确认没有遗漏任何随身物品。</li><li>请关好窗户并锁好入户门。</li></ul>
+        <p>退房后无法在住宿内寄存行李。</p>
+        <p>如在清洁时发现遗留物品，我们会立即联系您。通知发出后两周内未收到回复，物品将被处理。</p>
+        <p>如需寄存行李，请使用龙头站的行李柜。</p>
+        <p>龙头站1号与3号出口之间的通道设有行李寄存柜。</p>
+      </div>
     </section>
 
     <section class="space section-pad" id="space" aria-labelledby="space-title">
