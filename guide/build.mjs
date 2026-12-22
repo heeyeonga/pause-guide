@@ -79,8 +79,6 @@ ${header}${body}
 }
 
 function qrPicker(appliance, base) {
-  const [primaryLanguage, secondaryLanguage] = appliance.route === 'waste/outdoor' ? ['en', 'ko'] : ['ko', 'en'];
-  const headingLanguage = primaryLanguage === 'ko' ? '' : ` lang="${primaryLanguage}"`;
   const links = ['ko', 'en', 'ja', 'zh-cn'].map((key) => {
     const { name, tag } = languages.find((language) => language.key === key);
     return `          <a href="${key}/?v=${qrGuideStyle}" lang="${tag}" hreflang="${tag}">${name}<span aria-hidden="true">↗</span></a>`;
@@ -91,7 +89,7 @@ function qrPicker(appliance, base) {
     </div>
     <div class="dryer-cover-panel">
       <p class="dryer-cover-wordmark" lang="en">PAUSE</p>
-      <h1${headingLanguage}>${escape(appliance.titles[primaryLanguage])} <span lang="${secondaryLanguage}">${escape(appliance.titles[secondaryLanguage])}</span></h1>
+      <h1 lang="en">${escape(appliance.titles.en)} <span lang="ko">${escape(appliance.titles.ko)}</span></h1>
       <div class="dryer-cover-choice">
         <p id="dryer-choose-language">언어를 선택하세요 <span lang="en">/ Choose your language</span></p>
         <nav class="dryer-cover-languages" aria-labelledby="dryer-choose-language">
