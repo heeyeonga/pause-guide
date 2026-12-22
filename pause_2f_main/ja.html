@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
-  <link rel="stylesheet" href="floor.css?v=appliance-guide-2f-1">
+  <link rel="stylesheet" href="floor.css?v=shared-appliance-guide-2f-1">
   <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-refresh-2f-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="言語を選択">JA <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=appliance-guide-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=appliance-guide-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=appliance-guide-2f-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
-          <a href="zh-cn.html?v=appliance-guide-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=shared-appliance-guide-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=shared-appliance-guide-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=shared-appliance-guide-2f-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
+          <a href="zh-cn.html?v=shared-appliance-guide-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -206,25 +206,11 @@
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
-      <div class="section-heading"><span class="section-index" lang="en">05 / FACILITIES</span><div><h2 id="facilities-title">設備の使い方</h2><p>使いたい機器の案内を開いてください。床暖房は、お部屋に合った操作パネルの案内をご確認ください。</p></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">05 / FACILITIES</span><div><h2 id="facilities-title">設備の使い方</h2><p>機器ごとの写真付き案内をご確認ください。</p></div></div>
       <div class="facility-guides">
-        <details class="facility-guide" id="facility-ac">
-          <summary><span aria-hidden="true">01</span><strong>エアコン</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>リモコンで冷房をつける</h3>
-              <ol><li>リモコンの電源ボタンを押してください。</li><li>雪の結晶マークの冷房モードを選んでください。</li><li>温度の上下ボタンでお好みの温度に設定してください。</li></ol>
-              <p class="facility-guide-note">引き戸のお部屋では、床暖房とエアコンの同時使用はお控えください。</p>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>2階寝室の壁掛けエアコン</figcaption>
-              <a href="assets/room-double.jpg" target="_blank" rel="noopener noreferrer" aria-label="写真を拡大 · エアコン">
-                <img src="assets/room-double.jpg" width="1200" height="900" alt="2階寝室の壁掛けエアコン" loading="lazy" decoding="async">
-                <span>写真を拡大 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
+        <details class="facility-guide" id="facility-ac"><summary><span>01</span><strong>エアコン</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>リモコンで冷房をつける</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--1"><svg viewBox="55 535 410 440" aria-hidden="true" focusable="false"><image href="../ac/images/ja.png" width="1080" height="1560"/></svg></div><figcaption>実際の操作部</figcaption></figure><ol><li>オレンジ色の電源ボタンを押して、エアコンをつけます。</li>
+        <li>運転モードで冷房（❄）を選びます。</li>
+        <li>▲ / ▼ で温度を設定し、風量ボタン（바람 세기）で風の強さを調整します。</li></ol><p class="facility-guide-note">推奨室温は 24〜26°C です。</p></div><figure class="facility-diagram"><figcaption>リモコンの図解</figcaption><a href="../ac/images/ja.png" target="_blank" rel="noopener noreferrer" aria-label="画像を拡大 · リモコンの図解"><img src="../ac/images/ja.png" width="1080" height="1560" alt="リモコンの図解" loading="lazy" decoding="async"><span>画像を拡大 ↗</span></a></figure></div></details>
         <details class="facility-guide" id="facility-heating">
           <summary><span aria-hidden="true">02</span><strong>床暖房</strong><b aria-hidden="true">⌄</b></summary>
           <div class="heating-options">
@@ -232,7 +218,7 @@
               <summary><strong>床暖房 · 引き戸の部屋</strong><b aria-hidden="true">⌄</b></summary>
               <div class="heat-grid">
                 <div>
-                  <p class="heat-control">洗濯機の隣の部屋 · SiHAS TCM-300</p>
+                  <p class="heat-control">ランドリースペースの隣の部屋 · SiHAS TCM-300</p>
                   <p class="heat-warning">床暖房とエアコンを同時に使用しないでください。</p>
                   <p class="heat-mode">モード（M）は変更しないでください。</p>
                   <ol class="heat-steps"><li>電源ボタンを押してコントローラーを入れます。</li><li>▲ / ▼ボタンで設定温度を20〜24°Cに調整してください。</li><li>床が暖まるまで約1〜3時間かかります。</li></ol>
@@ -263,72 +249,20 @@
             </details>
           </div>
         </details>
-        <details class="facility-guide" id="facility-ceiling-fan">
-          <summary><span aria-hidden="true">03</span><strong>シーリングファン・照明</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>ダイニングのシーリングファンを使う</h3>
-              <ol><li>リモコンの電源ボタンでファンのオン・オフを切り替えます。</li><li>風量ボタンで風の強さを調整してください。</li><li>ファンの照明は、電球マークのボタンでオン・オフを切り替えます。</li></ol>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>ダイニングテーブルの上のシーリングファン</figcaption>
-              <a href="assets/dining.jpg" target="_blank" rel="noopener noreferrer" aria-label="写真を拡大 · シーリングファン・照明">
-                <img src="assets/dining.jpg" width="1300" height="975" alt="ダイニングテーブルの上のシーリングファン" loading="lazy" decoding="async">
-                <span>写真を拡大 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
-        <details class="facility-guide" id="facility-tv">
-          <summary><span aria-hidden="true">04</span><strong>テレビのリモコン</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>ダイニングのテレビを見る</h3>
-              <ol><li>テレビのリモコンの電源ボタンを押してください。</li><li>ホーム画面で視聴したいアプリを選んでください。</li><li>音量の＋／－ボタンで音量を調整してください。</li></ol>
-              <p class="facility-guide-note">配信アプリへのログインが必要な場合は、ご自身のアカウントをご利用ください。</p>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>ダイニングの壁掛けテレビ</figcaption>
-              <a href="assets/dining.jpg" target="_blank" rel="noopener noreferrer" aria-label="写真を拡大 · テレビのリモコン">
-                <img src="assets/dining.jpg" width="1300" height="975" alt="ダイニングの壁掛けテレビ" loading="lazy" decoding="async">
-                <span>写真を拡大 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
-        <details class="facility-guide" id="facility-washer">
-          <summary><span aria-hidden="true">05</span><strong>洗濯機</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>下段のLG洗濯機を使う</h3>
-              <ol><li>洗濯物を入れてドアを閉め、洗剤ケースの洗剤投入口にドラム式洗濯機用の洗剤を入れてください。</li><li>電源を入れ、ダイヤルで衣類に合ったコースを選んでください。普段着には標準コースをご利用ください。</li><li>スタート／一時停止ボタンを押してください。</li></ol>
-              <p class="facility-guide-note">運転が終わり、ドアのロックが解除されてから開けてください。</p>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>下段が洗濯機です。</figcaption>
-              <a href="assets/laundry-2f.jpg" target="_blank" rel="noopener noreferrer" aria-label="写真を拡大 · 洗濯機">
-                <div class="laundry-photo"><img src="assets/laundry-2f.jpg" width="1200" height="900" alt="下段が洗濯機です。" loading="lazy" decoding="async"></div>
-                <span>写真を拡大 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
-        <details class="facility-guide" id="facility-dryer">
-          <summary><span aria-hidden="true">06</span><strong>乾燥機</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>上段のLG乾燥機を使う</h3>
-              <ol><li>衣類の取り扱い表示を確認し、タンブル乾燥できる衣類を入れてドアを閉めてください。</li><li>電源を入れ、衣類に合ったコースを選んでください。普段着には標準コースをご利用ください。</li><li>スタート／一時停止ボタンを押してください。</li></ol>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>上段が乾燥機です。</figcaption>
-              <a href="assets/laundry-2f.jpg" target="_blank" rel="noopener noreferrer" aria-label="写真を拡大 · 乾燥機">
-                <div class="laundry-photo"><img src="assets/laundry-2f.jpg" width="1200" height="900" alt="上段が乾燥機です。" loading="lazy" decoding="async"></div>
-                <span>写真を拡大 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
+        <details class="facility-guide" id="facility-ceiling-fan"><summary><span>03</span><strong>シーリングファン・照明</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>シーリングファンの操作</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--1"><svg viewBox="565 510 255 350" aria-hidden="true" focusable="false"><image href="../ceiling-fan/images/ja.png" width="1080" height="1560"/></svg></div><figcaption>実際の操作部</figcaption></figure><ol><li>赤い電源ボタンでファンをつけたり止めたりできます。</li>
+        <li>右上の電球マーク付き ON/OFF ボタンで照明をつけたり消したりできます。</li>
+        <li>中央の丸いボタンの上側にある風マークで風量を強くし、下側の風マークで弱くします。</li></ol></div><figure class="facility-diagram"><figcaption>ファンのリモコン図解</figcaption><a href="../ceiling-fan/images/ja.png" target="_blank" rel="noopener noreferrer" aria-label="画像を拡大 · ファンのリモコン図解"><img src="../ceiling-fan/images/ja.png" width="1080" height="1560" alt="ファンのリモコン図解" loading="lazy" decoding="async"><span>画像を拡大 ↗</span></a></figure></div></details>
+        <details class="facility-guide" id="facility-tv"><summary><span>04</span><strong>テレビのリモコン</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>テレビの見方</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--2"><svg viewBox="125 345 250 460" aria-hidden="true" focusable="false"><image href="../tv/images/ja.png" width="1080" height="1560"/></svg><svg viewBox="120 810 275 355" aria-hidden="true" focusable="false"><image href="../tv/images/ja.png" width="1080" height="1560"/></svg></div><figcaption>実際の操作部</figcaption></figure><ol><li>リモコン左上の赤い電源ボタンでテレビをつけたり消したりできます。</li>
+        <li>NETFLIX または YouTube ボタンで、見たいアプリを開きます。</li>
+        <li>音量ボタン（음량）の ＋ / − で音量を調節します。</li></ol><p class="facility-guide-note">動画配信サービスはご自身のアカウントでログインしてご利用ください。</p></div><figure class="facility-diagram"><figcaption>テレビのリモコン図解</figcaption><a href="../tv/images/ja.png" target="_blank" rel="noopener noreferrer" aria-label="画像を拡大 · テレビのリモコン図解"><img src="../tv/images/ja.png" width="1080" height="1560" alt="テレビのリモコン図解" loading="lazy" decoding="async"><span>画像を拡大 ↗</span></a></figure></div></details>
+        <details class="facility-guide" id="facility-washer"><summary><span>05</span><strong>洗濯機</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>標準コースで洗濯する</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--2"><svg viewBox="175 390 400 275" aria-hidden="true" focusable="false"><image href="../washer/images/ja.png" width="1080" height="1560"/></svg><svg viewBox="620 380 400 290" aria-hidden="true" focusable="false"><image href="../washer/images/ja.png" width="1080" height="1560"/></svg></div><figcaption>実際の操作部</figcaption></figure><ol><li>洗濯物をドラムに入れ、ドアを閉めます。</li>
+        <li>電源ボタン（전원）を押します。</li>
+        <li>ダイヤルを回して標準洗濯（표준세탁）を選びます。</li>
+        <li>スタート／一時停止ボタン（동작 일시정지）を押します。</li></ol><p class="facility-guide-note">運転中はドアを閉めたままにしてください。</p></div><figure class="facility-diagram"><figcaption>洗濯機の操作パネル図解</figcaption><a href="../washer/images/ja.png" target="_blank" rel="noopener noreferrer" aria-label="画像を拡大 · 洗濯機の操作パネル図解"><img src="../washer/images/ja.png" width="1080" height="1560" alt="洗濯機の操作パネル図解" loading="lazy" decoding="async"><span>画像を拡大 ↗</span></a></figure></div></details>
+        <details class="facility-guide" id="facility-dryer"><summary><span>06</span><strong>乾燥機</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>標準コースで乾燥する</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--2"><svg viewBox="175 390 400 275" aria-hidden="true" focusable="false"><image href="../dryer/images/ja.png" width="1080" height="1560"/></svg><svg viewBox="620 380 400 290" aria-hidden="true" focusable="false"><image href="../dryer/images/ja.png" width="1080" height="1560"/></svg></div><figcaption>実際の操作部</figcaption></figure><ol><li>洗濯物と乾燥機用シート1枚をドラムに入れ、ドアを閉めます。</li>
+        <li>電源ボタン（전원）を押します。</li>
+        <li>ダイヤルを回して標準乾燥（표준건조）を選びます。</li>
+        <li>スタート／一時停止ボタン（동작 일시정지）を押します。</li></ol></div><figure class="facility-diagram"><figcaption>乾燥機の操作パネル図解</figcaption><a href="../dryer/images/ja.png" target="_blank" rel="noopener noreferrer" aria-label="画像を拡大 · 乾燥機の操作パネル図解"><img src="../dryer/images/ja.png" width="1080" height="1560" alt="乾燥機の操作パネル図解" loading="lazy" decoding="async"><span>画像を拡大 ↗</span></a></figure></div></details>
       </div>
       <dialog class="heat-dialog" aria-labelledby="zoom-title">
         <div class="heat-dialog-toolbar">

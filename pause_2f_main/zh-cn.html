@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
-  <link rel="stylesheet" href="floor.css?v=appliance-guide-2f-1">
+  <link rel="stylesheet" href="floor.css?v=shared-appliance-guide-2f-1">
   <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=parking-refresh-2f-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="选择语言">简中 <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=appliance-guide-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=appliance-guide-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=appliance-guide-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=appliance-guide-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
+          <a href="ko.html?v=shared-appliance-guide-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=shared-appliance-guide-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=shared-appliance-guide-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=shared-appliance-guide-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" aria-current="page">简体中文</a>
         </div>
       </details>
     </nav>
@@ -206,25 +206,11 @@
     </section>
 
     <section class="facilities section-pad" id="facilities" aria-labelledby="facilities-title">
-      <div class="section-heading"><span class="section-index" lang="en">05 / FACILITIES</span><div><h2 id="facilities-title">设施使用指南</h2><p>点开所需设备的使用指南。地暖请根据房间选择对应的控制器说明。</p></div></div>
+      <div class="section-heading"><span class="section-index" lang="en">05 / FACILITIES</span><div><h2 id="facilities-title">设施使用指南</h2><p>需要时可查看每台设备的图文说明。</p></div></div>
       <div class="facility-guides">
-        <details class="facility-guide" id="facility-ac">
-          <summary><span aria-hidden="true">01</span><strong>空调</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>使用遥控器开启制冷</h3>
-              <ol><li>按下遥控器上的电源键。</li><li>选择带雪花图标的制冷模式。</li><li>用温度升降键调到所需温度。</li></ol>
-              <p class="facility-guide-note">推拉门房间的地暖和空调请分开使用。</p>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>二楼卧室的壁挂式空调</figcaption>
-              <a href="assets/room-double.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · 空调">
-                <img src="assets/room-double.jpg" width="1200" height="900" alt="二楼卧室的壁挂式空调" loading="lazy" decoding="async">
-                <span>查看大图 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
+        <details class="facility-guide" id="facility-ac"><summary><span>01</span><strong>空调</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>使用遥控器开启制冷</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--1"><svg viewBox="55 535 410 440" aria-hidden="true" focusable="false"><image href="../ac/images/zh-cn.png" width="1080" height="1560"/></svg></div><figcaption>实际控制面板</figcaption></figure><ol><li>按下橙色电源键，开启空调。</li>
+        <li>选择制冷（❄）模式。</li>
+        <li>使用 ▲ / ▼ 调节温度，按风量键（바람 세기）调节风量。</li></ol><p class="facility-guide-note">建议室内温度设为 24–26°C。</p></div><figure class="facility-diagram"><figcaption>遥控器图解</figcaption><a href="../ac/images/zh-cn.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看图片 · 遥控器图解"><img src="../ac/images/zh-cn.png" width="1080" height="1560" alt="遥控器图解" loading="lazy" decoding="async"><span>放大查看图片 ↗</span></a></figure></div></details>
         <details class="facility-guide" id="facility-heating">
           <summary><span aria-hidden="true">02</span><strong>地暖</strong><b aria-hidden="true">⌄</b></summary>
           <div class="heating-options">
@@ -232,7 +218,7 @@
               <summary><strong>地暖 · 推拉门卧室</strong><b aria-hidden="true">⌄</b></summary>
               <div class="heat-grid">
                 <div>
-                  <p class="heat-control">洗衣机旁的房间 · SiHAS TCM-300</p>
+                  <p class="heat-control">洗衣区旁的房间 · SiHAS TCM-300</p>
                   <p class="heat-warning">请勿同时开启地暖和空调。</p>
                   <p class="heat-mode">请勿更改模式（M）。</p>
                   <ol class="heat-steps"><li>按电源键开启温控器。</li><li>使用 ▲ / ▼ 键将设定温度保持在 20–24°C。</li><li>地面升温约需 1–3 小时。</li></ol>
@@ -263,72 +249,20 @@
             </details>
           </div>
         </details>
-        <details class="facility-guide" id="facility-ceiling-fan">
-          <summary><span aria-hidden="true">03</span><strong>吊扇和照明</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>使用用餐区的吊扇</h3>
-              <ol><li>用遥控器上的电源键开关吊扇。</li><li>用风速键调节风量。</li><li>按带灯泡图标的按键开关吊扇灯。</li></ol>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>餐桌上方的吊扇</figcaption>
-              <a href="assets/dining.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · 吊扇和照明">
-                <img src="assets/dining.jpg" width="1300" height="975" alt="餐桌上方的吊扇" loading="lazy" decoding="async">
-                <span>查看大图 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
-        <details class="facility-guide" id="facility-tv">
-          <summary><span aria-hidden="true">04</span><strong>电视遥控器</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>观看用餐区的电视</h3>
-              <ol><li>按下电视遥控器的电源键。</li><li>在主界面选择您要使用的应用。</li><li>使用音量 + / – 键调节声音。</li></ol>
-              <p class="facility-guide-note">如果流媒体应用要求登录，请使用您自己的账号。</p>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>用餐区的壁挂电视</figcaption>
-              <a href="assets/dining.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · 电视遥控器">
-                <img src="assets/dining.jpg" width="1300" height="975" alt="用餐区的壁挂电视" loading="lazy" decoding="async">
-                <span>查看大图 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
-        <details class="facility-guide" id="facility-washer">
-          <summary><span aria-hidden="true">05</span><strong>洗衣机</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>使用下方的 LG 洗衣机</h3>
-              <ol><li>放入衣物并关门，在洗涤剂盒的洗涤剂格内加入滚筒洗衣机专用洗涤剂。</li><li>打开电源，用旋钮选择适合衣物的程序。日常衣物可选标准程序。</li><li>按启动／暂停键开始洗涤。</li></ol>
-              <p class="facility-guide-note">请在洗涤结束、门锁解除后再开门。</p>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>下方是洗衣机。</figcaption>
-              <a href="assets/laundry-2f.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · 洗衣机">
-                <div class="laundry-photo"><img src="assets/laundry-2f.jpg" width="1200" height="900" alt="下方是洗衣机。" loading="lazy" decoding="async"></div>
-                <span>查看大图 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
-        <details class="facility-guide" id="facility-dryer">
-          <summary><span aria-hidden="true">06</span><strong>烘干机</strong><b aria-hidden="true">⌄</b></summary>
-          <div class="facility-guide-body">
-            <div class="facility-guide-copy">
-              <h3>使用上方的 LG 烘干机</h3>
-              <ol><li>查看衣物洗护标签，只放入可滚筒烘干的衣物，然后关门。</li><li>打开电源，选择适合面料的程序。日常衣物可选标准程序。</li><li>按启动／暂停键开始烘干。</li></ol>
-            </div>
-            <figure class="facility-diagram">
-              <figcaption>上方是烘干机。</figcaption>
-              <a href="assets/laundry-2f.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · 烘干机">
-                <div class="laundry-photo"><img src="assets/laundry-2f.jpg" width="1200" height="900" alt="上方是烘干机。" loading="lazy" decoding="async"></div>
-                <span>查看大图 ↗</span>
-              </a>
-            </figure>
-          </div>
-        </details>
+        <details class="facility-guide" id="facility-ceiling-fan"><summary><span>03</span><strong>吊扇与照明</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>使用吊扇遥控器</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--1"><svg viewBox="565 510 255 350" aria-hidden="true" focusable="false"><image href="../ceiling-fan/images/zh-cn.png" width="1080" height="1560"/></svg></div><figcaption>实际控制面板</figcaption></figure><ol><li>按红色电源键开启或关闭吊扇。</li>
+        <li>按右上角带灯泡图标的 ON/OFF 键开启或关闭照明。</li>
+        <li>按中央圆环上方的风量键提高风速，按下方的风量键降低风速。</li></ol></div><figure class="facility-diagram"><figcaption>吊扇遥控器图解</figcaption><a href="../ceiling-fan/images/zh-cn.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看图片 · 吊扇遥控器图解"><img src="../ceiling-fan/images/zh-cn.png" width="1080" height="1560" alt="吊扇遥控器图解" loading="lazy" decoding="async"><span>放大查看图片 ↗</span></a></figure></div></details>
+        <details class="facility-guide" id="facility-tv"><summary><span>04</span><strong>电视遥控器</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>使用电视遥控器</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--2"><svg viewBox="125 345 250 460" aria-hidden="true" focusable="false"><image href="../tv/images/zh-cn.png" width="1080" height="1560"/></svg><svg viewBox="120 810 275 355" aria-hidden="true" focusable="false"><image href="../tv/images/zh-cn.png" width="1080" height="1560"/></svg></div><figcaption>实际控制面板</figcaption></figure><ol><li>按遥控器左上角的红色电源键开启或关闭电视。</li>
+        <li>按 NETFLIX 或 YouTube 键打开对应的应用。</li>
+        <li>用标有「음량」的 ＋ / − 键调节音量。</li></ol><p class="facility-guide-note">请使用自己的账号登录流媒体服务。</p></div><figure class="facility-diagram"><figcaption>电视遥控器图解</figcaption><a href="../tv/images/zh-cn.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看图片 · 电视遥控器图解"><img src="../tv/images/zh-cn.png" width="1080" height="1560" alt="电视遥控器图解" loading="lazy" decoding="async"><span>放大查看图片 ↗</span></a></figure></div></details>
+        <details class="facility-guide" id="facility-washer"><summary><span>05</span><strong>洗衣机</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>开始标准洗涤</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--2"><svg viewBox="175 390 400 275" aria-hidden="true" focusable="false"><image href="../washer/images/zh-cn.png" width="1080" height="1560"/></svg><svg viewBox="620 380 400 290" aria-hidden="true" focusable="false"><image href="../washer/images/zh-cn.png" width="1080" height="1560"/></svg></div><figcaption>实际控制面板</figcaption></figure><ol><li>将衣物放入滚筒并关上门。</li>
+        <li>按下电源键（전원）。</li>
+        <li>转动旋钮，选择标准洗涤（표준세탁）。</li>
+        <li>按开始／暂停键（동작 일시정지），启动洗涤。</li></ol><p class="facility-guide-note">洗衣机运行时，请保持机门关闭。</p></div><figure class="facility-diagram"><figcaption>洗衣机按键图解</figcaption><a href="../washer/images/zh-cn.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看图片 · 洗衣机按键图解"><img src="../washer/images/zh-cn.png" width="1080" height="1560" alt="洗衣机按键图解" loading="lazy" decoding="async"><span>放大查看图片 ↗</span></a></figure></div></details>
+        <details class="facility-guide" id="facility-dryer"><summary><span>06</span><strong>烘干机</strong><b aria-hidden="true">⌄</b></summary><div class="facility-guide-body"><div class="facility-guide-copy"><h3>开始标准烘干</h3><figure class="facility-mobile-visual"><div class="device-crops device-crops--2"><svg viewBox="175 390 400 275" aria-hidden="true" focusable="false"><image href="../dryer/images/zh-cn.png" width="1080" height="1560"/></svg><svg viewBox="620 380 400 290" aria-hidden="true" focusable="false"><image href="../dryer/images/zh-cn.png" width="1080" height="1560"/></svg></div><figcaption>实际控制面板</figcaption></figure><ol><li>将衣物和一张烘干机专用柔顺纸放入滚筒，然后关上门。</li>
+        <li>按下电源键（전원）。</li>
+        <li>转动旋钮，选择标准烘干（표준건조）。</li>
+        <li>按开始／暂停键（동작 일시정지），启动烘干。</li></ol></div><figure class="facility-diagram"><figcaption>烘干机按键图解</figcaption><a href="../dryer/images/zh-cn.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看图片 · 烘干机按键图解"><img src="../dryer/images/zh-cn.png" width="1080" height="1560" alt="烘干机按键图解" loading="lazy" decoding="async"><span>放大查看图片 ↗</span></a></figure></div></details>
       </div>
       <dialog class="heat-dialog" aria-labelledby="zoom-title">
         <div class="heat-dialog-toolbar">
