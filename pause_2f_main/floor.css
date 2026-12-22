@@ -127,3 +127,21 @@ body:has(.heat-dialog[open]){overflow:hidden}
   .floor-gallery .gallery-feature img{aspect-ratio:4/3}
   .heat-dialog-content img{min-width:34rem}
 }
+
+.daily .delivery-block{
+  max-width:76rem;
+  margin:0 auto clamp(2.25rem,5vw,4rem);
+}
+.delivery-block h3{margin-bottom:.65rem}
+.delivery-block .delivery-steps,.delivery-block .intercom-photo,
+.delivery-block .delivery-note,.delivery-block .delivery-app-guide{
+  max-width:42rem;
+}
+.delivery-block .delivery-note{
+  color:var(--soft);
+  font-size:.92rem;
+  line-height:1.7;
+}
+@media(max-width:600px){
+  .quick-index .quick-group a[href="#delivery"]{grid-column:1/-1}
+}

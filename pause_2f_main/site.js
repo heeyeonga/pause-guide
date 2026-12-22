@@ -29,7 +29,7 @@ if (wifi) {
 
 document.querySelectorAll('button[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
-    const area = button.closest('.address-block, .wifi-connect');
+    const area = button.closest('.address-block, .wifi-connect, .delivery-app-address');
     const status = area?.querySelector('[role="status"]');
     if (!status) return;
     const copiedMessage = area.dataset.copied ?? document.body.dataset.copied;
