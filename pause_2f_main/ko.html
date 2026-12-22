@@ -9,23 +9,24 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=house-rules-1">
+  <link rel="stylesheet" href="floor.css?v=house-visuals-2f-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=1">
   <script src="site.js?v=room-heating-1" defer></script>
 </head>
 <body id="top" data-copied="주소를 복사했어요." data-copy-error="주소를 길게 눌러 복사해 주세요.">
   <header class="site-header">
-    <a class="brand" href="index.html?choose=1&amp;v=house-rules-1" aria-label="PAUSE 2F · 언어 선택"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="index.html?choose=1&amp;v=house-visuals-2f-1" aria-label="PAUSE 2F · 언어 선택"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="숙소 안내">
       <a class="nav-space" href="#space">공간</a>
       <a class="nav-overview" href="#essentials">전체 안내</a>
-      <a class="nav-guide" href="index.html?choose=1&amp;v=house-rules-1"><span aria-hidden="true">‹</span> 언어 선택</a>
+      <a class="nav-guide" href="index.html?choose=1&amp;v=house-visuals-2f-1"><span aria-hidden="true">‹</span> 언어 선택</a>
       <details class="language-switch">
         <summary aria-label="언어 선택">KO <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=house-rules-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
-          <a href="en.html?v=house-rules-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=house-rules-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=house-rules-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=house-visuals-2f-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
+          <a href="en.html?v=house-visuals-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=house-visuals-2f-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=house-visuals-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -205,15 +206,15 @@
         <h3 id="house-rules-title">숙소 이용수칙</h3>
         <dl class="stay-rules-list">
           <div>
-            <dt>신발·슬리퍼</dt>
+            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>신발·슬리퍼</span></dt>
             <dd>숙소에 들어올 때는 신발을 벗고 실내용 슬리퍼를 신어 주세요. 욕실 슬리퍼는 욕실 안에서만 사용해 주세요. 밖에 나갈 때는 실외용 슬리퍼나 개인 신발로 갈아 신어 주세요.</dd>
           </div>
           <div>
-            <dt>실내·실외 전 구역 금연</dt>
+            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>실내·실외 전 구역 금연</span></dt>
             <dd>숙소 실내와 대문 안쪽 마당 등 모든 실외 공간은 전자담배를 포함해 금연입니다. 공용 실외 구역에는 CCTV가 작동 중입니다.</dd>
           </div>
           <div>
-            <dt>야간 초인종</dt>
+            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>야간 초인종</span></dt>
             <dd>밤 9시부터 다음 날 오전 8시까지는 초인종을 누르지 말아 주세요. 도움이 필요하면 에어비앤비 메시지로 연락해 주세요.</dd>
           </div>
         </dl>
@@ -238,19 +239,23 @@
             </ul>
           </div>
         </div>
-        <details class="waste-guide">
-          <summary>쓰레기통 사진 보기 <span aria-hidden="true">⌄</span></summary>
-          <div class="waste-photos">
-            <figure class="waste-location">
-            <svg viewBox="85 264 270 340" aria-hidden="true" focusable="false"><image href="assets/food-waste.png" width="1300" height="918"/></svg>
-            <figcaption>객실 안 음식물 쓰레기통</figcaption>
-          </figure>
-            <figure class="waste-location">
-            <svg viewBox="798 278 466 580" aria-hidden="true" focusable="false"><image href="assets/recycling.png" width="1300" height="918"/></svg>
-            <figcaption>객실 안 분리수거함</figcaption>
-          </figure>
-          </div>
-        </details>
+        <details class="waste-guide waste-photo-guide">
+            <summary>주방·공용 대문 앞 골목 사진 보기 <span aria-hidden="true">⌄</span></summary>
+            <div class="waste-photos">
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-2f-kitchen.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-2f-kitchen.jpg" width="1160" height="870" alt="2층 주방 싱크대" loading="lazy" decoding="async">
+                </a>
+                <figcaption>2층 주방 싱크대</figcaption>
+              </figure>
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-shared-alley.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-shared-alley.jpg" width="1160" height="870" alt="공용 대문으로 이어지는 골목" loading="lazy" decoding="async">
+                </a>
+                <figcaption>공용 대문으로 이어지는 골목</figcaption>
+              </figure>
+            </div>
+          </details>
       </div>
     </section>
 

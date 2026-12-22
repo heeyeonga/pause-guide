@@ -144,8 +144,8 @@
       "음식물 → 현관 밖 주황색 통",
       "일반·재활용 → 담벼락 앞"
     ],
-    "waste_inside_photo_caption": "객실 안 음식물 쓰레기통",
-    "waste_outside_photo_caption": "현관 밖 주황색 통과 담벼락 앞 배출 장소",
+    "waste_inside_photo_caption": "1층 주방 싱크대",
+    "waste_outside_photo_caption": "공용 대문으로 이어지는 골목",
     "device_photo_caption": "실제 조작부",
     "checkout_no_luggage": "체크아웃 후에는 숙소에 짐을 맡길 수 없어요.",
     "checkout_station": "짐을 더 맡겨야 한다면 용두역 물품보관함을 이용해 주세요.",
@@ -213,7 +213,7 @@
       "재활용품은 플라스틱·종이·캔처럼 재질별로 나눠 표시된 분리수거함에 넣어 주세요.",
       "각 방의 일반 쓰레기는 모아서 일반 쓰레기봉투에 담아 주세요. 여분 봉투는 싱크대 맞은편 서랍장 맨 위 칸에 있어요."
     ],
-    "waste_photos_label": "쓰레기통·외부 배출 위치 사진 보기"
+    "waste_photos_label": "주방·공용 대문 앞 골목 사진 보기"
   },
   "en": {
     "file": "en.html",
@@ -360,8 +360,8 @@
       "Food waste → orange bin just outside the entrance",
       "General waste and recycling → by the wall"
     ],
-    "waste_inside_photo_caption": "Food waste bin inside the stay",
-    "waste_outside_photo_caption": "Orange bin and disposal space by the wall",
+    "waste_inside_photo_caption": "1F kitchen sink",
+    "waste_outside_photo_caption": "Alley leading to the shared gate",
     "device_photo_caption": "Actual controls",
     "checkout_no_luggage": "Luggage storage is unavailable after checkout.",
     "checkout_station": "If you need storage, use the lockers at Yongdu Station.",
@@ -429,7 +429,7 @@
       "Sort recyclables such as plastic, paper, and cans by material and use the marked bins.",
       "Collect general waste from the rooms in a general waste bag. Spare bags are in the top drawer across from the sink."
     ],
-    "waste_photos_label": "See the bin and outdoor disposal photos"
+    "waste_photos_label": "See photos of the kitchen and gate approach"
   },
   "ja": {
     "file": "ja.html",
@@ -576,8 +576,8 @@
       "生ごみ → 玄関のすぐ外のオレンジ色の容器",
       "一般ごみ・資源ごみ → 塀の前"
     ],
-    "waste_inside_photo_caption": "室内の生ごみ容器",
-    "waste_outside_photo_caption": "屋外のオレンジ色の容器と塀の前の置き場",
+    "waste_inside_photo_caption": "1階の台所のシンク",
+    "waste_outside_photo_caption": "共用門へ続く路地",
     "device_photo_caption": "実際の操作部",
     "checkout_no_luggage": "チェックアウト後のお荷物のお預かりはできません。",
     "checkout_station": "荷物を預ける場合は龍頭駅のコインロッカーをご利用ください。",
@@ -645,7 +645,7 @@
       "プラスチック・紙・缶などの資源ごみは、材質ごとに表示のある容器へ入れてください。",
       "各部屋の一般ごみはまとめて一般ごみ用の袋に入れてください。予備の袋はシンク向かいの引き出しの一番上にあります。"
     ],
-    "waste_photos_label": "ごみ箱と屋外の排出場所の写真を見る"
+    "waste_photos_label": "台所と共用門までの路地の写真を見る"
   },
   "zh-cn": {
     "file": "zh-cn.html",
@@ -792,8 +792,8 @@
       "厨余垃圾 → 玄关外的橙色桶",
       "普通垃圾与可回收物 → 围墙前"
     ],
-    "waste_inside_photo_caption": "室内厨余垃圾桶",
-    "waste_outside_photo_caption": "室外橙色桶与围墙前投放处",
+    "waste_inside_photo_caption": "一楼厨房水槽",
+    "waste_outside_photo_caption": "通往共用大门的小巷",
     "device_photo_caption": "实际控制面板",
     "checkout_no_luggage": "退房后无法在住宿内寄存行李。",
     "checkout_station": "如需寄存行李，请使用龙头站的行李柜。",
@@ -861,6 +861,6 @@
       "请将塑料、纸张和金属罐等可回收物按材质分类，放入相应的标识桶。",
       "请将各房间的普通垃圾集中装入普通垃圾袋。备用袋在水槽对面的最上层抽屉里。"
     ],
-    "waste_photos_label": "查看垃圾桶和室外投放地点照片"
+    "waste_photos_label": "查看厨房和通往共用大门的小巷照片"
   }
 }

@@ -9,23 +9,24 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="floor.css?v=house-rules-1">
+  <link rel="stylesheet" href="floor.css?v=house-visuals-2f-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=1">
   <script src="site.js?v=room-heating-1" defer></script>
 </head>
 <body id="top" data-copied="住所をコピーしました。" data-copy-error="住所を長押ししてコピーしてください。">
   <header class="site-header">
-    <a class="brand" href="index.html?choose=1&amp;v=house-rules-1" aria-label="PAUSE 2F · 言語を選択"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
+    <a class="brand" href="index.html?choose=1&amp;v=house-visuals-2f-1" aria-label="PAUSE 2F · 言語を選択"><img src="assets/pause-logo.png" width="440" height="414" alt="PAUSE" fetchpriority="high" decoding="async"></a>
     <nav class="header-nav" aria-label="宿泊ガイド">
       <a class="nav-space" href="#space">お部屋</a>
       <a class="nav-overview" href="#essentials">案内一覧</a>
-      <a class="nav-guide" href="index.html?choose=1&amp;v=house-rules-1"><span aria-hidden="true">‹</span> 言語選択</a>
+      <a class="nav-guide" href="index.html?choose=1&amp;v=house-visuals-2f-1"><span aria-hidden="true">‹</span> 言語選択</a>
       <details class="language-switch">
         <summary aria-label="言語を選択">JA <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=house-rules-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=house-rules-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=house-rules-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
-          <a href="zh-cn.html?v=house-rules-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=house-visuals-2f-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=house-visuals-2f-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=house-visuals-2f-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
+          <a href="zh-cn.html?v=house-visuals-2f-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -205,15 +206,15 @@
         <h3 id="house-rules-title">宿泊時のルール</h3>
         <dl class="stay-rules-list">
           <div>
-            <dt>靴とスリッパ</dt>
+            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>靴とスリッパ</span></dt>
             <dd>玄関で靴を脱ぎ、室内用スリッパに履き替えてください。浴室用スリッパは浴室内でのみご使用ください。外出時は屋外用スリッパかご自身の靴に履き替えてください。</dd>
           </div>
           <div>
-            <dt>屋内・屋外は全面禁煙</dt>
+            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>屋内・屋外は全面禁煙</span></dt>
             <dd>室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。</dd>
           </div>
           <div>
-            <dt>夜間のインターホン</dt>
+            <dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>夜間のインターホン</span></dt>
             <dd>午後9時から翌朝8時まではインターホンを鳴らさないでください。お困りの際はAirbnbのメッセージでご連絡ください。</dd>
           </div>
         </dl>
@@ -238,19 +239,23 @@
             </ul>
           </div>
         </div>
-        <details class="waste-guide">
-          <summary>ごみ箱の写真を見る <span aria-hidden="true">⌄</span></summary>
-          <div class="waste-photos">
-            <figure class="waste-location">
-            <svg viewBox="85 264 270 340" aria-hidden="true" focusable="false"><image href="assets/food-waste.png" width="1300" height="918"/></svg>
-            <figcaption>室内の生ごみ容器</figcaption>
-          </figure>
-            <figure class="waste-location">
-            <svg viewBox="798 278 466 580" aria-hidden="true" focusable="false"><image href="assets/recycling.png" width="1300" height="918"/></svg>
-            <figcaption>室内の資源ごみ用のごみ箱</figcaption>
-          </figure>
-          </div>
-        </details>
+        <details class="waste-guide waste-photo-guide">
+            <summary>台所と共用門までの路地の写真を見る <span aria-hidden="true">⌄</span></summary>
+            <div class="waste-photos">
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-2f-kitchen.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-2f-kitchen.jpg" width="1160" height="870" alt="2階の台所のシンク" loading="lazy" decoding="async">
+                </a>
+                <figcaption>2階の台所のシンク</figcaption>
+              </figure>
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-shared-alley.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-shared-alley.jpg" width="1160" height="870" alt="共用門へ続く路地" loading="lazy" decoding="async">
+                </a>
+                <figcaption>共用門へ続く路地</figcaption>
+              </figure>
+            </div>
+          </details>
       </div>
     </section>
 

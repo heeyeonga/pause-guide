@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=house-rules-1f-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=1">
   <script src="site.js?v=house-rules-1f-1" defer></script>
 </head>
 <body id="top" data-copied="コピーしました" data-copy-error="コピーできませんでした。住所を選択してコピーしてください。">
@@ -265,9 +266,9 @@
         <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
           <h3 id="house-rules-title">宿泊時のルール</h3>
           <dl class="stay-rules-list">
-            <div><dt>靴とスリッパ</dt><dd>玄関で靴を脱ぎ、室内用スリッパに履き替えてください。浴室用スリッパは浴室内でのみご使用ください。外出時は屋外用スリッパかご自身の靴に履き替えてください。</dd></div>
-            <div><dt>屋内・屋外は全面禁煙</dt><dd>室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。</dd></div>
-            <div><dt>夜間のインターホン</dt><dd>午後9時から翌朝8時まではインターホンを鳴らさないでください。お困りの際はAirbnbのメッセージでご連絡ください。</dd></div>
+            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>靴とスリッパ</span></dt><dd>玄関で靴を脱ぎ、室内用スリッパに履き替えてください。浴室用スリッパは浴室内でのみご使用ください。外出時は屋外用スリッパかご自身の靴に履き替えてください。</dd></div>
+            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>屋内・屋外は全面禁煙</span></dt><dd>室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。</dd></div>
+            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>夜間のインターホン</span></dt><dd>午後9時から翌朝8時まではインターホンを鳴らさないでください。お困りの際はAirbnbのメッセージでご連絡ください。</dd></div>
           </dl>
         </section>
         <article class="delivery-block" id="delivery">
@@ -320,13 +321,23 @@
             </div>
           </div>
           <div class="waste-guides">
-            <details class="waste-guide">
-              <summary>ごみ箱と屋外の排出場所の写真を見る <span aria-hidden="true">⌄</span></summary>
-              <div class="waste-photos">
-                <figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/ja.png" width="1080" height="1560"/></svg><figcaption>室内の生ごみ容器</figcaption></figure>
-                <figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/ja.png" width="1080" height="1560"/></svg><figcaption>屋外のオレンジ色の容器と塀の前の置き場</figcaption></figure>
-              </div>
-            </details>
+            <details class="waste-guide waste-photo-guide">
+            <summary>台所と共用門までの路地の写真を見る <span aria-hidden="true">⌄</span></summary>
+            <div class="waste-photos">
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-1f-kitchen.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-1f-kitchen.jpg" width="1160" height="870" alt="1階の台所のシンク" loading="lazy" decoding="async">
+                </a>
+                <figcaption>1階の台所のシンク</figcaption>
+              </figure>
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-shared-alley.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-shared-alley.jpg" width="1160" height="870" alt="共用門へ続く路地" loading="lazy" decoding="async">
+                </a>
+                <figcaption>共用門へ続く路地</figcaption>
+              </figure>
+            </div>
+          </details>
           </div>
         </article>
       </div>

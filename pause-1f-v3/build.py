@@ -153,8 +153,8 @@ def build(code, c):
         "38-2, 1층", '<span class="nowrap">38-2, 1층</span>'
     )
     house_rules = "\n".join(
-        f"            <div><dt>{escape(title)}</dt><dd>{escape(description)}</dd></div>"
-        for title, description in c["house_rules"]
+        f'            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#{icon}"></use></svg><span>{escape(title)}</span></dt><dd>{escape(description)}</dd></div>'
+        for icon, (title, description) in zip(("slippers", "no-smoking", "quiet-bell"), c["house_rules"])
     )
     quick_groups = [
         ("quick_before", [
@@ -193,6 +193,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=1">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -353,13 +354,23 @@ def build(code, c):
             </div>
           </div>
           <div class="waste-guides">
-            <details class="waste-guide">
-              <summary>{t('waste_photos_label')} <span aria-hidden="true">⌄</span></summary>
-              <div class="waste-photos">
-                <figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_inside_photo_caption')}</figcaption></figure>
-                <figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/{code}.png" width="1080" height="1560"/></svg><figcaption>{t('waste_outside_photo_caption')}</figcaption></figure>
-              </div>
-            </details>
+            <details class="waste-guide waste-photo-guide">
+            <summary>{t('waste_photos_label')} <span aria-hidden="true">⌄</span></summary>
+            <div class="waste-photos">
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-1f-kitchen.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-1f-kitchen.jpg" width="1160" height="870" alt="{t('waste_inside_photo_caption')}" loading="lazy" decoding="async">
+                </a>
+                <figcaption>{t('waste_inside_photo_caption')}</figcaption>
+              </figure>
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-shared-alley.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-shared-alley.jpg" width="1160" height="870" alt="{t('waste_outside_photo_caption')}" loading="lazy" decoding="async">
+                </a>
+                <figcaption>{t('waste_outside_photo_caption')}</figcaption>
+              </figure>
+            </div>
+          </details>
           </div>
         </article>
       </div>

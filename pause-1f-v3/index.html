@@ -9,6 +9,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=house-rules-1f-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=1">
   <script src="site.js?v=house-rules-1f-1" defer></script>
 </head>
 <body id="top" data-copied="복사했어요" data-copy-error="복사할 수 없어요. 주소를 길게 눌러 복사해 주세요.">
@@ -264,9 +265,9 @@
         <section class="stay-rules" id="house-rules" aria-labelledby="house-rules-title">
           <h3 id="house-rules-title">숙소 이용수칙</h3>
           <dl class="stay-rules-list">
-            <div><dt>신발·슬리퍼</dt><dd>숙소에 들어올 때는 신발을 벗고 실내용 슬리퍼를 신어 주세요. 욕실 슬리퍼는 욕실 안에서만 사용해 주세요. 밖에 나갈 때는 실외용 슬리퍼나 개인 신발로 갈아 신어 주세요.</dd></div>
-            <div><dt>실내·실외 전 구역 금연</dt><dd>숙소 실내와 대문 안쪽 마당 등 모든 실외 공간은 전자담배를 포함해 금연입니다. 공용 실외 구역에는 CCTV가 작동 중입니다.</dd></div>
-            <div><dt>야간 초인종</dt><dd>밤 9시부터 다음 날 오전 8시까지는 초인종을 누르지 말아 주세요. 도움이 필요하면 에어비앤비 메시지로 연락해 주세요.</dd></div>
+            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#slippers"></use></svg><span>신발·슬리퍼</span></dt><dd>숙소에 들어올 때는 신발을 벗고 실내용 슬리퍼를 신어 주세요. 욕실 슬리퍼는 욕실 안에서만 사용해 주세요. 밖에 나갈 때는 실외용 슬리퍼나 개인 신발로 갈아 신어 주세요.</dd></div>
+            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#no-smoking"></use></svg><span>실내·실외 전 구역 금연</span></dt><dd>숙소 실내와 대문 안쪽 마당 등 모든 실외 공간은 전자담배를 포함해 금연입니다. 공용 실외 구역에는 CCTV가 작동 중입니다.</dd></div>
+            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#quiet-bell"></use></svg><span>야간 초인종</span></dt><dd>밤 9시부터 다음 날 오전 8시까지는 초인종을 누르지 말아 주세요. 도움이 필요하면 에어비앤비 메시지로 연락해 주세요.</dd></div>
           </dl>
         </section>
         <article class="delivery-block" id="delivery">
@@ -319,13 +320,23 @@
             </div>
           </div>
           <div class="waste-guides">
-            <details class="waste-guide">
-              <summary>쓰레기통·외부 배출 위치 사진 보기 <span aria-hidden="true">⌄</span></summary>
-              <div class="waste-photos">
-                <figure class="waste-quick-photo waste-quick-photo--inside"><svg viewBox="65 385 360 435" aria-hidden="true" focusable="false"><image href="../waste/images/ko.png" width="1080" height="1560"/></svg><figcaption>객실 안 음식물 쓰레기통</figcaption></figure>
-                <figure class="waste-quick-photo waste-quick-photo--outside"><svg viewBox="48 395 982 425" aria-hidden="true" focusable="false"><image href="../waste/outdoor/images/ko.png" width="1080" height="1560"/></svg><figcaption>현관 밖 주황색 통과 담벼락 앞 배출 장소</figcaption></figure>
-              </div>
-            </details>
+            <details class="waste-guide waste-photo-guide">
+            <summary>주방·공용 대문 앞 골목 사진 보기 <span aria-hidden="true">⌄</span></summary>
+            <div class="waste-photos">
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-1f-kitchen.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-1f-kitchen.jpg" width="1160" height="870" alt="1층 주방 싱크대" loading="lazy" decoding="async">
+                </a>
+                <figcaption>1층 주방 싱크대</figcaption>
+              </figure>
+              <figure class="waste-location">
+                <a href="../assets/guide/pause-waste-shared-alley.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-shared-alley.jpg" width="1160" height="870" alt="공용 대문으로 이어지는 골목" loading="lazy" decoding="async">
+                </a>
+                <figcaption>공용 대문으로 이어지는 골목</figcaption>
+              </figure>
+            </div>
+          </details>
           </div>
         </article>
       </div>

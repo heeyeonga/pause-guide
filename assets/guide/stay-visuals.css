@@ -1,0 +1,43 @@
+.stay-rules-list dt{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  min-width:0;
+}
+.stay-rule-icon{
+  display:block;
+  flex:0 0 1.6rem;
+  width:1.6rem;
+  height:1.6rem;
+  color:#78573f;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.45;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.waste-guide .waste-photos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  align-items:start;
+  gap:1.2rem;
+}
+.waste-photos>.waste-location{
+  max-width:none;
+  margin:0;
+}
+.waste-photos .waste-location a{
+  display:block;
+  margin:0;
+}
+.waste-photos .waste-location img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.waste-photos .waste-location figcaption{
+  margin-top:.45rem;
+  color:var(--soft);
+  font-size:.8rem;
+  line-height:1.5;
+}
