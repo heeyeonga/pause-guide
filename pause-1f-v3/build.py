@@ -193,7 +193,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=2">
   <script src="site.js" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -358,14 +358,14 @@ def build(code, c):
             <summary>{t('waste_photos_label')} <span aria-hidden="true">⌄</span></summary>
             <div class="waste-photos">
               <figure class="waste-location">
-                <a href="../assets/guide/pause-waste-1f-kitchen.jpg" target="_blank" rel="noopener noreferrer">
-                  <img src="../assets/guide/pause-waste-1f-kitchen.jpg" width="1160" height="870" alt="{t('waste_inside_photo_caption')}" loading="lazy" decoding="async">
+                <a href="../assets/guide/pause-waste-1f-food-reference.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-1f-food-reference.jpg" width="342" height="293" alt="{t('waste_inside_photo_caption')}" loading="lazy" decoding="async">
                 </a>
                 <figcaption>{t('waste_inside_photo_caption')}</figcaption>
               </figure>
-              <figure class="waste-location">
-                <a href="../assets/guide/pause-waste-shared-alley.jpg" target="_blank" rel="noopener noreferrer">
-                  <img src="../assets/guide/pause-waste-shared-alley.jpg" width="1160" height="870" alt="{t('waste_outside_photo_caption')}" loading="lazy" decoding="async">
+              <figure class="waste-location waste-location--outdoor">
+                <a href="../assets/guide/pause-waste-shared-disposal.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="../assets/guide/pause-waste-shared-disposal.jpg" width="905" height="419" alt="{t('waste_outside_photo_caption')}" loading="lazy" decoding="async">
                 </a>
                 <figcaption>{t('waste_outside_photo_caption')}</figcaption>
               </figure>
