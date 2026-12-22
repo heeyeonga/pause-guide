@@ -206,10 +206,6 @@
       [
         "실내·실외 전 구역 금연",
         "숙소 실내와 대문 안쪽 마당 등 모든 실외 공간은 전자담배를 포함해 금연입니다. 공용 실외 구역에는 CCTV가 작동 중입니다."
-      ],
-      [
-        "야간 초인종",
-        "밤 9시부터 다음 날 오전 8시까지는 초인종을 누르지 말아 주세요. 도움이 필요하면 에어비앤비 메시지로 연락해 주세요."
       ]
     ],
     "waste_sorting_title": "재활용·일반 쓰레기",
@@ -426,10 +422,6 @@
       [
         "No smoking or vaping",
         "Smoking and vaping are prohibited indoors and in all outdoor areas inside the gate, including the courtyard. CCTV operates in shared outdoor areas."
-      ],
-      [
-        "Doorbell at night",
-        "Please avoid ringing the doorbell from 9 p.m. to 8 a.m. If you need help, contact us through Airbnb messages."
       ]
     ],
     "waste_sorting_title": "Recycling and general waste",
@@ -646,10 +638,6 @@
       [
         "屋内・屋外は全面禁煙",
         "室内や門の内側の庭など、屋外を含む全域で喫煙と電子たばこの使用を禁止しています。屋外の共用スペースには防犯カメラが設置されています。"
-      ],
-      [
-        "夜間のインターホン",
-        "午後9時から翌朝8時まではインターホンを鳴らさないでください。お困りの際はAirbnbのメッセージでご連絡ください。"
       ]
     ],
     "waste_sorting_title": "資源ごみと一般ごみ",
@@ -866,10 +854,6 @@
       [
         "室内外全面禁烟",
         "客房内及大门内的院子等所有室外区域均禁止吸烟，包括电子烟。室外公共区域设有监控摄像头。"
-      ],
-      [
-        "夜间门铃",
-        "晚上 9 点至次日早上 8 点请勿按门铃。如需帮助，请通过 Airbnb 消息联系我们。"
       ]
     ],
     "waste_sorting_title": "可回收物和普通垃圾",

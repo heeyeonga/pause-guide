@@ -627,7 +627,7 @@ footer>span{letter-spacing:.1em}
 
 .stay-rules{grid-column:1/-1}
 .stay-rules h3{margin-bottom:.7rem}
-.stay-rules-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,1.8rem)}
+.stay-rules-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,1.8rem)}
 .stay-rules-list>div{border-top:1px solid var(--line);padding-top:.8rem}
 .stay-rules-list dt,.waste-groups h4{font-weight:700;line-height:1.45}
 .stay-rules-list dd,.waste-groups ul{color:var(--soft);font-size:.9rem;line-height:1.7}
@@ -637,9 +637,6 @@ footer>span{letter-spacing:.1em}
 .waste-groups li+li{margin-top:.35rem}
 .waste-photos{display:grid;gap:1.25rem}
 .stay-rules:lang(ko),.waste-groups:lang(ko){word-break:keep-all}
-@media(max-width:760px){
-  .stay-rules-list{grid-template-columns:minmax(0,1fr)}
-}
 @media(max-width:600px){
   .stay-rules{margin-bottom:2rem}
   .quick-index .quick-group a[href="#house-rules"]{grid-column:1/-1}

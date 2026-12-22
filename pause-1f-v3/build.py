@@ -169,7 +169,7 @@ def build(code, c):
     )
     house_rules = "\n".join(
         f'            <div><dt><svg class="stay-rule-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/house-rules-icons.svg#{icon}"></use></svg><span>{escape(title)}</span></dt><dd>{escape(description)}</dd></div>'
-        for icon, (title, description) in zip(("slippers", "no-smoking", "quiet-bell"), c["house_rules"])
+        for icon, (title, description) in zip(("slippers", "no-smoking"), c["house_rules"])
     )
     quick_groups = [
         ("quick_before", [
