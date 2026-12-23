@@ -12,4 +12,10 @@
     <path d="m7.8 8.5 2.6-4.2a1.8 1.8 0 0 1 3.1 0L16 8.4m-3.1-.5 3.1.5.7-3.1" transform="rotate(120 12 12)"/>
     <path d="m7.8 8.5 2.6-4.2a1.8 1.8 0 0 1 3.1 0L16 8.4m-3.1-.5 3.1.5.7-3.1" transform="rotate(240 12 12)"/>
   </symbol>
+  <symbol id="inside" viewBox="0 0 24 24">
+    <path d="M3 10.7 12 3l9 7.7M5.5 9.6v10.7h13V9.6M9.8 20.3v-6.5h4.4v6.5"/>
+  </symbol>
+  <symbol id="outside" viewBox="0 0 24 24">
+    <path d="M13 8V4H4.5v16H13v-4M8.5 12h12m-3.8-3.8 3.8 3.8-3.8 3.8"/>
+  </symbol>
 </svg>
