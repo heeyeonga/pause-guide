@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
   <link rel="stylesheet" href="floor.css?v=heating-room-labels-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-table-tone-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-mobile-stack-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
 <body id="top" data-copied="주소를 복사했어요." data-copy-error="주소를 길게 눌러 복사해 주세요.">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="언어 선택">KO <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=waste-table-tone-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
-          <a href="en.html?v=waste-table-tone-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=waste-table-tone-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=waste-table-tone-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=waste-mobile-stack-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
+          <a href="en.html?v=waste-mobile-stack-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=waste-mobile-stack-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=waste-mobile-stack-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -349,14 +349,14 @@
 
         <article class="waste-block" id="waste" aria-labelledby="waste-title">
           <span class="sub-index">02 / WASTE</span><h3 id="waste-title">쓰레기 배출</h3>
-          <table class="waste-placement" id="waste-inside" aria-labelledby="waste-title">
-            <thead>
-              <tr><th scope="col">종류</th><th scope="col">숙소 안</th><th scope="col">외부 배출</th></tr>
+          <table class="waste-placement" role="table" id="waste-inside" aria-labelledby="waste-title">
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">종류</th><th scope="col" role="columnheader">숙소 안</th><th scope="col" role="columnheader">외부 배출</th></tr>
             </thead>
-            <tbody>
-              <tr><th scope="row">음식물 쓰레기</th><td>싱크대 옆 음식물통</td><td>공용 대문 밖 주황색 통</td></tr>
-              <tr><th scope="row">일반 쓰레기</th><td>일반 쓰레기봉투</td><td>담벼락 앞</td></tr>
-              <tr><th scope="row">재활용</th><td>표시된 분리수거함</td><td>담벼락 앞</td></tr>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">음식물 쓰레기</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">숙소 안</span>싱크대 옆 음식물통</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">외부 배출</span>공용 대문 밖 주황색 통</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">일반 쓰레기</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">숙소 안</span>일반 쓰레기봉투</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">외부 배출</span>담벼락 앞</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">재활용</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">숙소 안</span>표시된 분리수거함</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">외부 배출</span>담벼락 앞</td></tr>
             </tbody>
           </table>
           <p class="waste-outside-note" id="waste-outside">쓰레기통이 가득 차거나 냄새가 날 때만 외부 지정 장소에 버려 주세요.</p>

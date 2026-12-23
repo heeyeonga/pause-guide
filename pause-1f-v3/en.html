@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=two-stay-rules-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-table-tone-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-mobile-stack-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="Copied" data-copy-error="Could not copy. Please select the address manually.">
@@ -350,14 +350,14 @@
         </article>
         <article class="waste-block" id="waste" aria-labelledby="waste-title">
           <span class="sub-index">02 / WASTE</span><h3 id="waste-title">Waste disposal</h3>
-          <table class="waste-placement" id="waste-inside" aria-labelledby="waste-title">
-            <thead>
-              <tr><th scope="col">Type</th><th scope="col">Inside</th><th scope="col">Outside</th></tr>
+          <table class="waste-placement" role="table" id="waste-inside" aria-labelledby="waste-title">
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Inside</th><th scope="col" role="columnheader">Outside</th></tr>
             </thead>
-            <tbody>
-              <tr><th scope="row">Food waste</th><td>Food waste bin by the sink</td><td>Orange bin outside the entrance</td></tr>
-              <tr><th scope="row">General waste</th><td>General waste bag</td><td>By the wall</td></tr>
-              <tr><th scope="row">Recycling</th><td>Marked recycling bins</td><td>By the wall</td></tr>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Food waste</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">Inside</span>Food waste bin by the sink</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">Outside</span>Orange bin outside the entrance</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">General waste</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">Inside</span>General waste bag</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">Outside</span>By the wall</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Recycling</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">Inside</span>Marked recycling bins</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">Outside</span>By the wall</td></tr>
             </tbody>
           </table>
           <p class="waste-outside-note" id="waste-outside">Only take rubbish to the designated outdoor spots when the bins are full or starting to smell.</p>
