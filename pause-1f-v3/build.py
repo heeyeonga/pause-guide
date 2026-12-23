@@ -212,7 +212,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=intercom-photo-markers-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-type-icons-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -392,9 +392,9 @@ def build(code, c):
               <tr role="row"><th scope="col" role="columnheader">{t('waste_column_type')}</th><th scope="col" role="columnheader">{t('waste_column_inside')}</th><th scope="col" role="columnheader">{t('waste_column_outside')}</th></tr>
             </thead>
             <tbody role="rowgroup">
-              <tr role="row"><th scope="row" role="rowheader">{t('waste_type_food')}</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_inside')}</span>{t('waste_food_inside')}</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_outside')}</span>{t('waste_food_outside')}</td></tr>
-              <tr role="row"><th scope="row" role="rowheader">{t('waste_type_general')}</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_inside')}</span>{t('waste_general_inside')}</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_outside')}</span>{t('waste_wall')}</td></tr>
-              <tr role="row"><th scope="row" role="rowheader">{t('waste_type_recycling')}</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_inside')}</span>{t('waste_recycling_inside')}</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_outside')}</span>{t('waste_wall')}</td></tr>
+              <tr role="row"><th scope="row" role="rowheader"><svg class="waste-kind-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/waste-icons.svg#food-waste"></use></svg>{t('waste_type_food')}</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_inside')}</span>{t('waste_food_inside')}</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_outside')}</span>{t('waste_food_outside')}</td></tr>
+              <tr role="row"><th scope="row" role="rowheader"><svg class="waste-kind-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/waste-icons.svg#general-waste"></use></svg>{t('waste_type_general')}</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_inside')}</span>{t('waste_general_inside')}</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_outside')}</span>{t('waste_wall')}</td></tr>
+              <tr role="row"><th scope="row" role="rowheader"><svg class="waste-kind-icon" aria-hidden="true" focusable="false"><use href="../assets/guide/waste-icons.svg#recycling"></use></svg>{t('waste_type_recycling')}</th><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_inside')}</span>{t('waste_recycling_inside')}</td><td role="cell"><span class="waste-mobile-label" aria-hidden="true">{t('waste_column_outside')}</span>{t('waste_wall')}</td></tr>
             </tbody>
           </table>
           <p class="waste-outside-note" id="waste-outside">{t('waste_outside_note')}</p>

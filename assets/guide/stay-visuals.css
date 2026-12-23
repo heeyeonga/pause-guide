@@ -118,6 +118,20 @@
 .waste-block .waste-outside-note{margin-top:.65rem;font-size:.9rem;line-height:1.6}
 .waste-sorting-guide .waste-groups{gap:.5rem;margin-top:0}
 .waste-sorting-guide .waste-groups :is(ul,p){margin:0}
+.waste-kind-icon{
+  display:inline-block;
+  width:1.05rem;
+  height:1.05rem;
+  margin-inline-end:.35rem;
+  vertical-align:-.2em;
+  color:#78573f;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
 .waste-mobile-label{display:none}
 @media(max-width:600px){
   .waste-placement{display:block;position:relative}
