@@ -208,7 +208,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-location-table-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-table-tone-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">

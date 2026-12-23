@@ -64,10 +64,8 @@
   text-align:start;
   vertical-align:top;
 }
-.waste-placement thead{background:var(--sand)}
 .waste-placement thead th:first-child{width:26%}
 .waste-placement thead th:nth-child(2){width:36%}
-.waste-placement tbody{background:var(--ivory)}
 .waste-placement tbody td{color:var(--soft)}
 .waste-block .waste-outside-note{margin-top:.65rem;font-size:.9rem;line-height:1.6}
 .waste-sorting-guide .waste-groups{gap:.5rem;margin-top:0}
