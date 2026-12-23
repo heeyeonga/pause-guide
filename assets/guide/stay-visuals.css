@@ -47,6 +47,17 @@
   .stay-rules-list{grid-template-columns:minmax(0,1fr)}
 }
 
+.delivery-step-title{display:none}
+@media(max-width:600px){
+  .delivery-step-title{
+    display:block;
+    margin-bottom:.15rem;
+    font-weight:700;
+  }
+  .delivery-step-key{font-weight:700}
+  .delivery-steps:lang(ko){word-break:keep-all}
+}
+
 .waste-placement{
   width:100%;
   table-layout:fixed;

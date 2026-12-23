@@ -171,6 +171,10 @@ def build(code, c):
         f'                  <div><dt>{escape(label)}</dt><dd>{escape(description)}</dd></div>'
         for label, description in c["footwear_steps"]
     )
+    delivery_button = t("delivery_button_label")
+    delivery_open_step = t("delivery_step2").replace(
+        delivery_button, f'<span class="delivery-step-key">{delivery_button}</span>', 1
+    )
     quick_groups = [
         ("quick_before", [
             ("address", "quick_address"), ("transport", "quick_transport"),
@@ -208,7 +212,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-mobile-stack-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=delivery-mobile-steps-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -366,7 +370,10 @@ def build(code, c):
         </section>
         <article class="delivery-block" id="delivery">
           <span class="sub-index">01 / DELIVERY</span><h3>{t('delivery_title')}</h3>
-          <ol class="delivery-steps"><li>{t('delivery_step1')}</li><li>{t('delivery_step2')}</li></ol>
+          <ol class="delivery-steps" role="list">
+            <li><div><strong class="delivery-step-title">{t('delivery_step1_title')}</strong>{t('delivery_step1')}</div></li>
+            <li><div><strong class="delivery-step-title">{t('delivery_step2_title')}</strong>{delivery_open_step}</div></li>
+          </ol>
           <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><span class="intercom-image"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><i class="intercom-target" aria-hidden="true"></i></span><span class="intercom-caption">{t('delivery_photo_caption')} ↗</span></a>
           <p>{t('delivery_intro')}</p>
           <details class="delivery-app-guide" id="delivery-apps">
