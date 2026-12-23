@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appliances, languages } from './catalog.mjs';
 import { homePath, nearbyPath, renderHome, renderLanguagePicker, renderNearby } from './home.mjs';
@@ -102,7 +102,7 @@ ${links}
 
 function imageViewer(title, language, image) {
   if (!image) return `    <p class="notice">${language.pending}</p>`;
-  const src = `../images/${image.url}`;
+  const src = image.src ?? `../images/${image.url}`;
   return `    <a class="sheet" href="${src}" id="open-zoom">
       <span class="zoom-label"><span aria-hidden="true" class="zoom-icon"></span>${language.zoom}</span>
       <img id="guide-image" src="${src}"${image.dimensions} alt="${escape(title)}" decoding="async" fetchpriority="high">
@@ -156,7 +156,12 @@ for (const appliance of appliances) {
   seenRoutes.add(appliance.route);
   for (const language of languages) {
     if (!appliance.titles[language.key]) throw new Error(`Missing ${language.key} title for ${appliance.route}`);
-    const image = await imageAsset(`${appliance.route}/images`, language.key);
+    const image = appliance.images
+      ? {
+          src: posix.relative(`${appliance.route}/${language.key}`, `${appliance.images.stem}-${language.key}.webp`),
+          dimensions: ` width="${appliance.images.width}" height="${appliance.images.height}"`,
+        }
+      : await imageAsset(`${appliance.route}/images`, language.key);
     guides.push({ appliance, language, image });
   }
 }
@@ -193,7 +198,7 @@ for (const appliance of appliances) {
         <h1>${escape(title)}</h1>
       </div>
     </div>
-    <div class="dryer-frame dryer-guide-content">
+    <div class="dryer-frame dryer-guide-content"${appliance.instructionsFirst ? ' style="grid-template-columns: minmax(0, 1fr); max-width: 42rem;"' : ''}>
 ${instructionsHtml.replace(/^(?=.)/gm, '  ')}      <section class="dryer-diagram"${instructions ? ' aria-labelledby="dryer-diagram-title"' : ''}>
 ${(diagramTitle + diagram).replace(/^(?=.)/gm, '    ')}${nextLink}
       </section>

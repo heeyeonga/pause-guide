@@ -44,6 +44,44 @@ export const facilityInstructions = {
       imageTitle: '暖房リモコンの図解',
     },
   },
+  'heating/2f-room': {
+    ko: {
+      stepsTitle: '바닥난방 켜기',
+      steps: [
+        '조절기의 전원 버튼(⏻)을 눌러 난방을 켜세요.',
+        '▲(올림)와 ▼(내림) 버튼으로 온도를 20–24°C 사이로 맞춰 주세요.',
+      ],
+      note: '모드(M)는 변경하지 말아 주세요. 온도 조절이 필요하면 호스트에게 메시지를 보내 주세요.',
+      imageTitle: 'TCM-300 조절기 그림 안내',
+    },
+    en: {
+      stepsTitle: 'Turn on the floor heating',
+      steps: [
+        'Press the power button (⏻) on the controller to turn on the heating.',
+        'Use the ▲ (up) and ▼ (down) buttons to set the temperature between 20 and 24°C.',
+      ],
+      note: 'Please leave the mode (M) unchanged. Message your host if you need help adjusting the temperature.',
+      imageTitle: 'Illustrated TCM-300 controller guide',
+    },
+    'zh-cn': {
+      stepsTitle: '开启地暖',
+      steps: [
+        '按下控制器上的电源键（⏻），开启地暖。',
+        '使用 ▲（升高）和 ▼（降低）键，将温度设在 20–24°C。',
+      ],
+      note: '请保持模式（M）不变。如需帮助调节温度，请给房东发消息。',
+      imageTitle: 'TCM-300 控制器图解',
+    },
+    ja: {
+      stepsTitle: '床暖房をつける',
+      steps: [
+        'コントローラーの電源ボタン（⏻）を押して、床暖房をつけます。',
+        '▲（上げる）と ▼（下げる）で、設定温度を20〜24°Cに調整してください。',
+      ],
+      note: 'モード（M）は変更しないでください。温度調整でお困りのときは、ホストにメッセージをお送りください。',
+      imageTitle: 'TCM-300コントローラーの図解',
+    },
+  },
   'ceiling-fan': {
     ko: {
       stepsTitle: '실링팬 리모컨 조작',

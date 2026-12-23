@@ -46,10 +46,12 @@ export const appliances = [
     },
   },
   {
-    route: 'heating/2f-room', type: 'heating', floor: 2, label: '2층 객실 난방 · 2F room heating',
+    route: 'heating/2f-room', type: 'heating', floor: 2, label: '2층 미닫이문 방 난방 · 2F sliding-door bedroom',
+    images: { stem: 'pause_2f_main/assets/heating/sliding', width: 1300, height: 1839 },
+    instructionsFirst: true,
     titles: {
-      ko: '2층 객실 난방 사용 안내', 'zh-cn': '二楼客房地暖使用指南',
-      ja: '2階客室の床暖房ガイド', en: '2F room floor heating controls',
+      ko: '2층 미닫이문 방 바닥난방 안내', 'zh-cn': '二楼推拉门卧室地暖指南',
+      ja: '2階の引き戸の部屋・床暖房ガイド', en: '2F floor heating · sliding-door bedroom',
     },
   },
   {
