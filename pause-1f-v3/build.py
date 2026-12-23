@@ -208,7 +208,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-mobile-stack-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-location-table-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -378,23 +378,19 @@ def build(code, c):
             </div>
           </details>
         </article>
-        <article class="waste-block" id="waste">
-          <span class="sub-index">02 / WASTE</span><h3>{t('waste_title')}</h3>
-          <p>{t('waste_intro')}</p>
-          <div class="waste-groups">
-            <div id="waste-inside">
-              <h4>{t('waste_inside')}</h4>
-              <ul>{rules('waste_inside_rules')}</ul>
-            </div>
-            <div>
-              <h4>{t('waste_sorting_title')}</h4>
-              <ul>{rules('waste_sorting_rules')}</ul>
-            </div>
-            <div id="waste-outside">
-              <h4>{t('waste_outside')}</h4>
-              <ul>{rules('waste_outside_rules')}</ul>
-            </div>
-          </div>
+        <article class="waste-block" id="waste" aria-labelledby="waste-title">
+          <span class="sub-index">02 / WASTE</span><h3 id="waste-title">{t('waste_title')}</h3>
+          <table class="waste-placement" id="waste-inside" aria-labelledby="waste-title">
+            <thead>
+              <tr><th scope="col">{t('waste_column_type')}</th><th scope="col">{t('waste_column_inside')}</th><th scope="col">{t('waste_column_outside')}</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">{t('waste_type_food')}</th><td>{t('waste_food_inside')}</td><td>{t('waste_food_outside')}</td></tr>
+              <tr><th scope="row">{t('waste_type_general')}</th><td>{t('waste_general_inside')}</td><td>{t('waste_wall')}</td></tr>
+              <tr><th scope="row">{t('waste_type_recycling')}</th><td>{t('waste_recycling_inside')}</td><td>{t('waste_wall')}</td></tr>
+            </tbody>
+          </table>
+          <p class="waste-outside-note" id="waste-outside">{t('waste_outside_note')}</p>
           <div class="waste-guides">
             <details class="waste-guide waste-photo-guide">
             <summary>{t('waste_photos_label')} <span aria-hidden="true">⌄</span></summary>
@@ -413,6 +409,13 @@ def build(code, c):
               </figure>
             </div>
           </details>
+            <details class="waste-guide waste-sorting-guide">
+              <summary>{t('waste_more')} <span aria-hidden="true">⌄</span></summary>
+              <div class="waste-groups">
+                <ul>{rules('waste_handling')}</ul>
+                <p>{t('waste_help')}</p>
+              </div>
+            </details>
           </div>
         </article>
       </div>

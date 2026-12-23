@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
   <link rel="stylesheet" href="floor.css?v=heating-room-labels-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-mobile-stack-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-location-table-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
 <body id="top" data-copied="住所をコピーしました。" data-copy-error="住所を長押ししてコピーしてください。">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="言語を選択">JA <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=house-rules-mobile-stack-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
-          <a href="en.html?v=house-rules-mobile-stack-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=house-rules-mobile-stack-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
-          <a href="zh-cn.html?v=house-rules-mobile-stack-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=waste-location-table-1" lang="ko" hreflang="ko" data-site-language="ko" >한국어</a>
+          <a href="en.html?v=waste-location-table-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=waste-location-table-1" lang="ja" hreflang="ja" data-site-language="ja" aria-current="page">日本語</a>
+          <a href="zh-cn.html?v=waste-location-table-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -349,31 +349,17 @@
 
         <article class="waste-block" id="waste" aria-labelledby="waste-title">
           <span class="sub-index">02 / WASTE</span><h3 id="waste-title">ゴミ出し</h3>
-          <p class="waste-intro">以下の方法で分別をお願いします。分別が難しい場合は、そのままで大丈夫です。</p>
-          <div class="waste-groups">
-            <div id="waste-inside">
-              <h4>生ごみ</h4>
-              <ul>
-                <li>食べ残しはシンク横の生ごみ用のごみ箱へ入れてください。生ごみと一般ごみは分けてください。処理が難しい場合は、配達時の容器のまま冷蔵庫に入れてください。</li>
-                <li>生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。</li>
-              </ul>
-            </div>
-            <div>
-              <h4>資源ごみと一般ごみ</h4>
-              <ul>
-                <li>プラスチック・紙・缶などの資源ごみは、材質ごとに表示のある容器へ入れてください。</li>
-                <li>各部屋の一般ごみはまとめて一般ごみ用の袋に入れてください。予備の袋はシンク向かいの収納棚にあります。</li>
-              </ul>
-            </div>
-            <div id="waste-outside">
-              <h4>屋外のゴミ出し案内</h4>
-              <ul>
-                <li>ごみ箱がいっぱいになったときや、においが気になるときだけ、屋外の指定場所へお出しください。</li>
-                <li>生ごみは共用門の外にあるオレンジ色の容器へ入れてください。</li>
-                <li>一般ごみと資源ごみは塀の前に置いてください。</li>
-              </ul>
-            </div>
-          </div>
+          <table class="waste-placement" id="waste-inside" aria-labelledby="waste-title">
+            <thead>
+              <tr><th scope="col">種類</th><th scope="col">室内</th><th scope="col">屋外</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">生ごみ</th><td>シンク横の生ごみ用の容器</td><td>共用門の外のオレンジ色の容器</td></tr>
+              <tr><th scope="row">一般ごみ</th><td>一般ごみ用の袋</td><td>塀の前</td></tr>
+              <tr><th scope="row">資源ごみ</th><td>表示のある分別用容器</td><td>塀の前</td></tr>
+            </tbody>
+          </table>
+          <p class="waste-outside-note" id="waste-outside">ごみ箱がいっぱいになったときや、においが気になるときだけ、屋外の指定場所へお出しください。</p>
           <div class="waste-guides">
             <details class="waste-guide waste-photo-guide">
             <summary>ごみ箱と屋外の排出場所の写真を見る <span aria-hidden="true">⌄</span></summary>
@@ -398,6 +384,13 @@
               </figure>
             </div>
           </details>
+            <details class="waste-guide waste-sorting-guide">
+              <summary>分別・保管方法 <span aria-hidden="true">⌄</span></summary>
+              <div class="waste-groups">
+                <ul><li>食べ残しの処理が難しい場合は、配達時の容器のまま冷蔵庫に入れてください。</li><li>生ごみ用の袋が足りない場合は、食べ残しを密封して冷凍室に入れてください。</li><li>プラスチック・紙・缶などの資源ごみは、材質ごとに分けてください。</li><li>各部屋の一般ごみをまとめてください。予備の袋はシンク向かいの収納棚にあります。</li></ul>
+                <p>分別が難しい場合は、そのままで大丈夫です。</p>
+              </div>
+            </details>
           </div>
         </article>
       </div>

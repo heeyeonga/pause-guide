@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=two-stay-rules-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-mobile-stack-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-location-table-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="已复制" data-copy-error="无法复制。请手动选择地址。">
@@ -348,23 +348,19 @@
             </div>
           </details>
         </article>
-        <article class="waste-block" id="waste">
-          <span class="sub-index">02 / WASTE</span><h3>垃圾分类</h3>
-          <p>请按以下方法分类。若不方便分类，保持原样即可。</p>
-          <div class="waste-groups">
-            <div id="waste-inside">
-              <h4>厨余垃圾</h4>
-              <ul><li>请把剩饭剩菜倒入水槽旁的厨余垃圾桶。厨余垃圾和普通垃圾请分开。若不方便处理，可连同外卖容器一起放进冰箱冷藏室。</li><li>厨余垃圾袋不够时，请将剩饭剩菜密封后放进冷冻室。</li></ul>
-            </div>
-            <div>
-              <h4>可回收物和普通垃圾</h4>
-              <ul><li>请将塑料、纸张和金属罐等可回收物按材质分类，放入相应的标识桶。</li><li>请将各房间的普通垃圾集中装入普通垃圾袋。备用袋在水槽对面的最上层抽屉里。</li></ul>
-            </div>
-            <div id="waste-outside">
-              <h4>室外垃圾投放说明</h4>
-              <ul><li>只有在垃圾桶装满或有异味时，才需要把垃圾拿到室外指定地点。</li><li>厨余垃圾 → 玄关外的橙色桶</li><li>普通垃圾与可回收物 → 围墙前</li></ul>
-            </div>
-          </div>
+        <article class="waste-block" id="waste" aria-labelledby="waste-title">
+          <span class="sub-index">02 / WASTE</span><h3 id="waste-title">垃圾分类</h3>
+          <table class="waste-placement" id="waste-inside" aria-labelledby="waste-title">
+            <thead>
+              <tr><th scope="col">类别</th><th scope="col">室内</th><th scope="col">室外</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">厨余垃圾</th><td>水槽旁的厨余垃圾桶</td><td>玄关外的橙色桶</td></tr>
+              <tr><th scope="row">普通垃圾</th><td>普通垃圾袋</td><td>围墙前</td></tr>
+              <tr><th scope="row">可回收物</th><td>有标识的分类回收桶</td><td>围墙前</td></tr>
+            </tbody>
+          </table>
+          <p class="waste-outside-note" id="waste-outside">只有在垃圾桶装满或有异味时，才需要把垃圾拿到室外指定地点。</p>
           <div class="waste-guides">
             <details class="waste-guide waste-photo-guide">
             <summary>查看垃圾桶和室外投放地点的照片 <span aria-hidden="true">⌄</span></summary>
@@ -383,6 +379,13 @@
               </figure>
             </div>
           </details>
+            <details class="waste-guide waste-sorting-guide">
+              <summary>分类和存放方法 <span aria-hidden="true">⌄</span></summary>
+              <div class="waste-groups">
+                <ul><li>若不方便处理剩饭剩菜，可连同外卖容器一起放入冰箱冷藏室。</li><li>厨余垃圾袋不够时，请将剩饭剩菜密封后放进冷冻室。</li><li>请将塑料、纸张和金属罐等可回收物按材质分类。</li><li>请收集各房间的普通垃圾。备用垃圾袋在水槽对面的最上层抽屉里。</li></ul>
+                <p>若不方便分类，保持原样即可。</p>
+              </div>
+            </details>
           </div>
         </article>
       </div>

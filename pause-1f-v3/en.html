@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=two-stay-rules-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-mobile-stack-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-location-table-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="Copied" data-copy-error="Could not copy. Please select the address manually.">
@@ -348,23 +348,19 @@
             </div>
           </details>
         </article>
-        <article class="waste-block" id="waste">
-          <span class="sub-index">02 / WASTE</span><h3>Waste disposal</h3>
-          <p>Use the bins below to sort your waste. If sorting is difficult, you can leave it as it is.</p>
-          <div class="waste-groups">
-            <div id="waste-inside">
-              <h4>Food waste</h4>
-              <ul><li>Put leftovers in the food waste bin next to the sink. Keep food waste and general waste separate. If you have trouble disposing of leftovers, leave them in the fridge in their takeaway containers.</li><li>If you run out of food waste bags, seal the leftovers and put them in the freezer.</li></ul>
-            </div>
-            <div>
-              <h4>Recycling and general waste</h4>
-              <ul><li>Sort recyclables such as plastic, paper, and cans by material and use the marked bins.</li><li>Collect general waste from the rooms in a general waste bag. Spare bags are in the top drawer across from the sink.</li></ul>
-            </div>
-            <div id="waste-outside">
-              <h4>Outdoor disposal</h4>
-              <ul><li>Only take rubbish to the designated outdoor spots when the bins are full or starting to smell.</li><li>Food waste → orange bin just outside the entrance</li><li>General waste and recycling → by the wall</li></ul>
-            </div>
-          </div>
+        <article class="waste-block" id="waste" aria-labelledby="waste-title">
+          <span class="sub-index">02 / WASTE</span><h3 id="waste-title">Waste disposal</h3>
+          <table class="waste-placement" id="waste-inside" aria-labelledby="waste-title">
+            <thead>
+              <tr><th scope="col">Type</th><th scope="col">Inside</th><th scope="col">Outside</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Food waste</th><td>Food waste bin by the sink</td><td>Orange bin outside the entrance</td></tr>
+              <tr><th scope="row">General waste</th><td>General waste bag</td><td>By the wall</td></tr>
+              <tr><th scope="row">Recycling</th><td>Marked recycling bins</td><td>By the wall</td></tr>
+            </tbody>
+          </table>
+          <p class="waste-outside-note" id="waste-outside">Only take rubbish to the designated outdoor spots when the bins are full or starting to smell.</p>
           <div class="waste-guides">
             <details class="waste-guide waste-photo-guide">
             <summary>See the bins and outdoor disposal location <span aria-hidden="true">⌄</span></summary>
@@ -383,6 +379,13 @@
               </figure>
             </div>
           </details>
+            <details class="waste-guide waste-sorting-guide">
+              <summary>Sorting and storage instructions <span aria-hidden="true">⌄</span></summary>
+              <div class="waste-groups">
+                <ul><li>If you have trouble disposing of leftovers, leave them in the fridge in their takeaway containers.</li><li>If you run out of food waste bags, seal the leftovers and put them in the freezer.</li><li>Sort recyclables by material, such as plastic, paper, and cans.</li><li>Collect general waste from the rooms. Spare bags are in the top drawer across from the sink.</li></ul>
+                <p>If sorting is difficult, you can leave the waste as it is.</p>
+              </div>
+            </details>
           </div>
         </article>
       </div>

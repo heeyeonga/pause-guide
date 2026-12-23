@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=appliance-guide-2f-1">
   <link rel="stylesheet" href="floor.css?v=heating-room-labels-2f-1">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=house-rules-mobile-stack-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=waste-location-table-1">
   <script src="site.js?v=appliance-guide-2f-1" defer></script>
 </head>
 <body id="top" data-copied="주소를 복사했어요." data-copy-error="주소를 길게 눌러 복사해 주세요.">
@@ -23,10 +23,10 @@
       <details class="language-switch">
         <summary aria-label="언어 선택">KO <span aria-hidden="true">⌄</span></summary>
         <div class="language-options">
-          <a href="ko.html?v=house-rules-mobile-stack-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
-          <a href="en.html?v=house-rules-mobile-stack-1" lang="en" hreflang="en" data-site-language="en" >English</a>
-          <a href="ja.html?v=house-rules-mobile-stack-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
-          <a href="zh-cn.html?v=house-rules-mobile-stack-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
+          <a href="ko.html?v=waste-location-table-1" lang="ko" hreflang="ko" data-site-language="ko" aria-current="page">한국어</a>
+          <a href="en.html?v=waste-location-table-1" lang="en" hreflang="en" data-site-language="en" >English</a>
+          <a href="ja.html?v=waste-location-table-1" lang="ja" hreflang="ja" data-site-language="ja" >日本語</a>
+          <a href="zh-cn.html?v=waste-location-table-1" lang="zh-Hans" hreflang="zh-Hans" data-site-language="zh-cn" >简体中文</a>
         </div>
       </details>
     </nav>
@@ -349,31 +349,17 @@
 
         <article class="waste-block" id="waste" aria-labelledby="waste-title">
           <span class="sub-index">02 / WASTE</span><h3 id="waste-title">쓰레기 배출</h3>
-          <p class="waste-intro">아래 방법으로 분리해 주세요. 분리수거가 어려우시면 그대로 두셔도 괜찮아요.</p>
-          <div class="waste-groups">
-            <div id="waste-inside">
-              <h4>음식물 쓰레기</h4>
-              <ul>
-                <li>남은 음식은 싱크대 옆 음식물 쓰레기통에 넣어 주세요. 일반 쓰레기와 음식물은 따로 버려 주세요. 음식물을 버리기 어려우시면 배달 용기 그대로 냉장고에 넣어 주세요.</li>
-                <li>음식물 쓰레기봉투가 부족하면 남은 음식을 밀봉해 냉동실에 보관해 주세요.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>재활용·일반 쓰레기</h4>
-              <ul>
-                <li>재활용품은 플라스틱·종이·캔처럼 재질별로 나눠 표시된 분리수거함에 넣어 주세요.</li>
-                <li>각 방의 일반 쓰레기는 모아서 일반 쓰레기봉투에 담아 주세요. 여분 봉투는 싱크대 맞은편 수납장에 있어요.</li>
-              </ul>
-            </div>
-            <div id="waste-outside">
-              <h4>외부 쓰레기 배출 안내</h4>
-              <ul>
-                <li>쓰레기통이 가득 차거나 냄새가 날 때만 외부 지정 장소에 버려 주세요.</li>
-                <li>공용 대문 밖 주황색 통에 음식물을 넣어 주세요.</li>
-                <li>일반 쓰레기와 재활용품은 담벼락 앞에 놓아 주세요.</li>
-              </ul>
-            </div>
-          </div>
+          <table class="waste-placement" id="waste-inside" aria-labelledby="waste-title">
+            <thead>
+              <tr><th scope="col">종류</th><th scope="col">숙소 안</th><th scope="col">외부 배출</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">음식물 쓰레기</th><td>싱크대 옆 음식물통</td><td>공용 대문 밖 주황색 통</td></tr>
+              <tr><th scope="row">일반 쓰레기</th><td>일반 쓰레기봉투</td><td>담벼락 앞</td></tr>
+              <tr><th scope="row">재활용</th><td>표시된 분리수거함</td><td>담벼락 앞</td></tr>
+            </tbody>
+          </table>
+          <p class="waste-outside-note" id="waste-outside">쓰레기통이 가득 차거나 냄새가 날 때만 외부 지정 장소에 버려 주세요.</p>
           <div class="waste-guides">
             <details class="waste-guide waste-photo-guide">
             <summary>쓰레기통·외부 배출 위치 사진 보기 <span aria-hidden="true">⌄</span></summary>
@@ -398,6 +384,13 @@
               </figure>
             </div>
           </details>
+            <details class="waste-guide waste-sorting-guide">
+              <summary>분리·보관 방법 <span aria-hidden="true">⌄</span></summary>
+              <div class="waste-groups">
+                <ul><li>음식물을 버리기 어려우시면 배달 용기 그대로 냉장고에 넣어 주세요.</li><li>음식물 쓰레기봉투가 부족하면 남은 음식을 밀봉해 냉동실에 보관해 주세요.</li><li>재활용품은 플라스틱·종이·캔 등 재질별로 나눠 주세요.</li><li>각 방의 일반 쓰레기를 모아 주세요. 여분 봉투는 싱크대 맞은편 수납장에 있어요.</li></ul>
+                <p>분리수거가 어려우시면 그대로 두셔도 괜찮아요.</p>
+              </div>
+            </details>
           </div>
         </article>
       </div>
