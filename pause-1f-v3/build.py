@@ -212,7 +212,7 @@ def build(code, c):
   <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/MaruBuri-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v={STYLE_VERSION}">
-  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=delivery-mobile-steps-1">
+  <link rel="stylesheet" href="../assets/guide/stay-visuals.css?v=intercom-photo-markers-1">
   <script src="site.js?v=parking-cards-1" defer></script>
 </head>
 <body id="top" data-copied="{t("copied")}" data-copy-error="{t("copy_error")}">
@@ -374,7 +374,7 @@ def build(code, c):
             <li><div><strong class="delivery-step-title">{t('delivery_step1_title')}</strong>{t('delivery_step1')}</div></li>
             <li><div><strong class="delivery-step-title">{t('delivery_step2_title')}</strong>{delivery_open_step}</div></li>
           </ol>
-          <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><span class="intercom-image"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><i class="intercom-target" aria-hidden="true"></i></span><span class="intercom-caption">{t('delivery_photo_caption')} ↗</span></a>
+          <a class="intercom-photo" href="../assets/guide/intercom-with-sign.webp" target="_blank" rel="noopener noreferrer"><span class="intercom-image"><img src="../assets/guide/intercom-with-sign.webp" width="1448" height="1086" alt="{t('delivery_photo_alt')}" loading="lazy"><i class="intercom-screen-mark" aria-hidden="true"></i><i class="intercom-target" aria-hidden="true"></i><span class="intercom-step-marker intercom-step-marker--screen" aria-hidden="true">1</span><span class="intercom-step-marker intercom-step-marker--button" aria-hidden="true">2</span></span><span class="intercom-caption">{t('delivery_photo_caption')} ↗</span></a>
           <p>{t('delivery_intro')}</p>
           <details class="delivery-app-guide" id="delivery-apps">
             <summary>{t('delivery_app_link')} <span aria-hidden="true">⌄</span></summary>

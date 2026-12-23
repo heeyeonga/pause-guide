@@ -47,6 +47,43 @@
   .stay-rules-list{grid-template-columns:minmax(0,1fr)}
 }
 
+.intercom-screen-mark{
+  position:absolute;
+  inset:51.8% auto auto 41.8%;
+  width:33.2%;
+  height:29%;
+  border:2px solid #f7e8b3;
+  border-radius:3px;
+  box-shadow:0 0 0 1px #5b3827;
+  pointer-events:none;
+}
+.intercom-photo .intercom-step-marker{
+  display:grid;
+  position:absolute;
+  place-items:center;
+  width:1.45rem;
+  height:1.45rem;
+  margin:0;
+  border:1px solid #f7e8b3;
+  border-radius:50%;
+  background:#5b3827;
+  color:#fff7e6;
+  font-size:.8rem;
+  font-weight:700;
+  line-height:1;
+  pointer-events:none;
+}
+.intercom-step-marker--screen{
+  top:51.8%;
+  left:75%;
+  transform:translate(-50%,-50%);
+}
+.intercom-step-marker--button{
+  top:50.65%;
+  left:24%;
+  transform:translate(-100%,-50%);
+}
+
 .delivery-step-title{display:none}
 @media(max-width:600px){
   .delivery-step-title{
